@@ -111,23 +111,23 @@ describe("ConnectedAgentModal", () => {
       />,
     );
 
-    expect(screen.getByRole("tab", { name: "Status" })).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByRole("tab", { name: "状态" })).toHaveAttribute("aria-selected", "true");
     expect(screen.queryByText("Open terminal")).not.toBeInTheDocument();
     expect(screen.getByTitle("claude_new")).toBeInTheDocument();
     expect(screen.getByTitle("claude_old")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /show details|hide details/i })).not.toBeInTheDocument();
-    expect(screen.getByText("Sessions (2)")).toBeInTheDocument();
+    expect(screen.getByText("会话 (2)")).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("tab", { name: "Setup" }));
-    expect(screen.queryByText("Sessions (2)")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("tab", { name: "设置" }));
+    expect(screen.queryByText("会话 (2)")).not.toBeInTheDocument();
     expect(screen.getByText("Connection confirmed")).toBeInTheDocument();
     expect(screen.getByText("Find your terminal").closest("[aria-hidden]")).toHaveAttribute("aria-hidden", "true");
     expect(screen.getByText("Run the install command").closest("[aria-hidden]")).toHaveAttribute("aria-hidden", "true");
 
     fireEvent.click(screen.getByText("Open terminal"));
     expect(screen.getByText("Find your terminal").closest("[aria-hidden]")).toHaveAttribute("aria-hidden", "false");
-    fireEvent.click(screen.getByRole("tab", { name: "Status" }));
-    expect(screen.getByText("Sessions (2)")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("tab", { name: "状态" }));
+    expect(screen.getByText("会话 (2)")).toBeInTheDocument();
   });
 
   it("keeps the confirmation visible when an agent connects during setup", () => {
@@ -147,7 +147,7 @@ describe("ConnectedAgentModal", () => {
       />,
     );
 
-    expect(screen.getByRole("tab", { name: "Setup" })).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByRole("tab", { name: "设置" })).toHaveAttribute("aria-selected", "true");
     expect(screen.getByRole("status")).toHaveTextContent("Connected successfully");
   });
 
@@ -167,7 +167,7 @@ describe("ConnectedAgentModal", () => {
       />,
     );
 
-    expect(screen.getByText("Active now")).toBeInTheDocument();
+    expect(screen.getByText("当前活跃")).toBeInTheDocument();
   });
 
   it("does not claim Active now for a session still reading running but quiet past the threshold", () => {
@@ -186,8 +186,8 @@ describe("ConnectedAgentModal", () => {
       />,
     );
 
-    expect(screen.queryByText("Active now")).not.toBeInTheDocument();
-    expect(screen.getByText("Running · last activity 24m ago")).toBeInTheDocument();
+    expect(screen.queryByText("当前活跃")).not.toBeInTheDocument();
+    expect(screen.getByText("运行中 · 上次活动 24 分钟前")).toBeInTheDocument();
   });
 
   it("shows a relative last-seen line when nothing is running", () => {
@@ -206,7 +206,7 @@ describe("ConnectedAgentModal", () => {
       />,
     );
 
-    expect(screen.getByText("Last seen 5m ago")).toBeInTheDocument();
+    expect(screen.getByText("上次在线 5 分钟前")).toBeInTheDocument();
   });
 
   it("lists running sessions before finished ones, most recent first within each group", () => {
@@ -233,7 +233,7 @@ describe("ConnectedAgentModal", () => {
     // the ordering assertion.
     const order = screen.getAllByTitle(/^cc_(old-run|finished|new-run)$/).map((el) => el.getAttribute("title"));
     expect(order).toEqual(["cc_new-run", "cc_old-run", "cc_finished"]);
-    expect(screen.getByText("Sessions (3)")).toBeInTheDocument();
+    expect(screen.getByText("会话 (3)")).toBeInTheDocument();
   });
 
   it("shows only the newest 5 sessions in the list while the header keeps the true total", () => {
@@ -255,7 +255,7 @@ describe("ConnectedAgentModal", () => {
       />,
     );
 
-    expect(screen.getByText("Sessions (8)")).toBeInTheDocument();
+    expect(screen.getByText("会话 (8)")).toBeInTheDocument();
     expect(screen.getAllByTitle(/^cc_s\d$/)).toHaveLength(5);
     // Newest (s7, last_activity_at 17:00) is in the visible page, oldest (s0) is not.
     expect(screen.getByTitle("cc_s7")).toBeInTheDocument();
@@ -299,8 +299,8 @@ describe("ConnectedAgentModal", () => {
       />,
     );
 
-    expect(screen.getByText("Sessions (0)")).toBeInTheDocument();
-    expect(screen.getByText("No sessions yet.")).toBeInTheDocument();
+    expect(screen.getByText("会话 (0)")).toBeInTheDocument();
+    expect(screen.getByText("暂无会话。")).toBeInTheDocument();
   });
 
   it("links View all sessions to the activity page filtered by this agent's channel", () => {
@@ -319,7 +319,7 @@ describe("ConnectedAgentModal", () => {
       />,
     );
 
-    expect(screen.getByText("View all sessions →")).toHaveAttribute(
+    expect(screen.getByText("查看全部会话 →")).toHaveAttribute(
       "href",
       "/activity?via=Claude%20Code",
     );
@@ -349,7 +349,7 @@ describe("ConnectedAgentModal", () => {
     );
 
     // The detail view lists every dataset, not one name plus a count.
-    expect(screen.getByText("Writes to 2 datasets")).toBeInTheDocument();
+    expect(screen.getByText("写入 2 个数据集")).toBeInTheDocument();
     expect(screen.getByText("contracts")).toBeInTheDocument();
     expect(screen.getByText("handbook")).toBeInTheDocument();
   });
@@ -370,7 +370,7 @@ describe("ConnectedAgentModal", () => {
       />,
     );
 
-    expect(screen.queryByText(/Writes to/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/写入/)).not.toBeInTheDocument();
   });
 
   it("keeps setup separate from status until its tab is opened", () => {
@@ -391,7 +391,7 @@ describe("ConnectedAgentModal", () => {
 
     expect(screen.queryByText("Install the plugin")).not.toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("tab", { name: "Setup" }));
+    fireEvent.click(screen.getByRole("tab", { name: "设置" }));
 
     expect(screen.getByText("Install the plugin")).toBeInTheDocument();
   });
@@ -414,7 +414,7 @@ describe("ConnectedAgentModal", () => {
 
     expect(screen.queryByLabelText("Operating system")).not.toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("tab", { name: "Setup" }));
+    fireEvent.click(screen.getByRole("tab", { name: "设置" }));
 
     expect(screen.getByLabelText("Operating system")).toBeInTheDocument();
   });
@@ -435,7 +435,7 @@ describe("ConnectedAgentModal", () => {
       />,
     );
 
-    fireEvent.click(screen.getByRole("tab", { name: "Setup" }));
+    fireEvent.click(screen.getByRole("tab", { name: "设置" }));
 
     expect(screen.queryByLabelText("Operating system")).not.toBeInTheDocument();
   });
@@ -461,11 +461,11 @@ describe("ConnectedAgentModal", () => {
         />,
       );
 
-      expect(screen.getByText("Loading recent memory...")).toBeInTheDocument();
+      expect(screen.getByText("正在加载最近记忆…")).toBeInTheDocument();
 
       await waitFor(() => expect(screen.getByText("What's the release date?")).toBeInTheDocument());
 
-      expect(screen.getByText("Most recent session only")).toBeInTheDocument();
+      expect(screen.getByText("仅显示最近会话")).toBeInTheDocument();
     });
 
     it("hides recent memory when both qas and traces come back empty", async () => {
@@ -486,7 +486,7 @@ describe("ConnectedAgentModal", () => {
         />,
       );
 
-      await waitFor(() => expect(screen.queryByText("Recent memory")).not.toBeInTheDocument());
+      await waitFor(() => expect(screen.queryByText("最近记忆")).not.toBeInTheDocument());
     });
 
     it("falls back to traces when there are no qas", async () => {
@@ -557,7 +557,7 @@ describe("ConnectedAgentModal", () => {
         />,
       );
 
-      await waitFor(() => expect(screen.getByText("Could not load recent memory")).toBeInTheDocument());
+      await waitFor(() => expect(screen.getByText("无法加载最近记忆")).toBeInTheDocument());
     });
 
     it("shows no recent memory section at all when no connection has a usable user_id", () => {
@@ -576,7 +576,7 @@ describe("ConnectedAgentModal", () => {
         />,
       );
 
-      expect(screen.queryByText("Recent memory")).not.toBeInTheDocument();
+      expect(screen.queryByText("最近记忆")).not.toBeInTheDocument();
     });
   });
 
@@ -600,7 +600,7 @@ describe("ConnectedAgentModal", () => {
         />,
       );
 
-      expect(screen.getByText(/First connected/)).toBeInTheDocument();
+      expect(screen.getByText(/首次连接/)).toBeInTheDocument();
     });
 
     it("omits First connected when the connections page is truncated", () => {
@@ -619,7 +619,7 @@ describe("ConnectedAgentModal", () => {
         />,
       );
 
-      expect(screen.queryByText(/First connected/)).not.toBeInTheDocument();
+      expect(screen.queryByText(/首次连接/)).not.toBeInTheDocument();
     });
   });
 
@@ -678,7 +678,7 @@ describe("ConnectedAgentModal", () => {
         />,
       );
 
-      expect(screen.getByText("Writes to 2 datasets")).toBeInTheDocument();
+      expect(screen.getByText("写入 2 个数据集")).toBeInTheDocument();
     });
   });
 
@@ -711,8 +711,8 @@ describe("ConnectedAgentModal", () => {
       // TZ is pinned to Europe/Berlin in jest.config.ts (CEST, UTC+2 in September).
       expect(screen.getByText(/Started 01:00 PM/)).toBeInTheDocument();
       expect(screen.getByText(/30m/)).toBeInTheDocument();
-      expect(screen.getByText(/last activity/)).toBeInTheDocument();
-      expect(screen.getByText(/2 errors/)).toBeInTheDocument();
+      expect(screen.getByText(/上次活动/)).toBeInTheDocument();
+      expect(screen.getByText(/2 个错误/)).toBeInTheDocument();
     });
 
     it("colors only the status word by state: running green, everything else muted", () => {
@@ -788,7 +788,7 @@ describe("ConnectedAgentModal", () => {
         />,
       );
 
-      expect(screen.queryByText(/error/)).not.toBeInTheDocument();
+      expect(screen.queryByText(/错误/)).not.toBeInTheDocument();
     });
 
     it("shows the full session id in the row, not a truncated one, including on a long id", () => {
@@ -828,10 +828,10 @@ describe("ConnectedAgentModal", () => {
         />,
       );
 
-      fireEvent.click(screen.getByLabelText("Copy session id"));
+      fireEvent.click(screen.getByLabelText("复制会话 ID"));
 
       expect(writeText).toHaveBeenCalledWith("claude_copyme");
-      await waitFor(() => expect(screen.getByLabelText("Copy session id")).toHaveTextContent("Copied"));
+      await waitFor(() => expect(screen.getByLabelText("复制会话 ID")).toHaveTextContent("已复制"));
     });
 
     it("does not crash when the clipboard write rejects", () => {
@@ -852,7 +852,7 @@ describe("ConnectedAgentModal", () => {
         />,
       );
 
-      expect(() => fireEvent.click(screen.getByLabelText("Copy session id"))).not.toThrow();
+      expect(() => fireEvent.click(screen.getByLabelText("复制会话 ID"))).not.toThrow();
     });
 
     it("does nothing when the clipboard API is unavailable", () => {
@@ -872,7 +872,7 @@ describe("ConnectedAgentModal", () => {
         />,
       );
 
-      expect(() => fireEvent.click(screen.getByLabelText("Copy session id"))).not.toThrow();
+      expect(() => fireEvent.click(screen.getByLabelText("复制会话 ID"))).not.toThrow();
     });
   });
 });

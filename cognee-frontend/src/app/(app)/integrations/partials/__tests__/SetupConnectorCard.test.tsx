@@ -35,8 +35,8 @@ describe("SetupConnectorCard", () => {
       />,
     );
 
-    expect(screen.getByText("Connected")).toBeInTheDocument();
-    expect(screen.getByText("Last seen 5m ago")).toBeInTheDocument();
+    expect(screen.getByText("已连接")).toBeInTheDocument();
+    expect(screen.getByText("上次在线 5 分钟前")).toBeInTheDocument();
   });
 
   it("shows Live, the same answer as the dashboard, while a session of the agent is running", () => {
@@ -52,7 +52,7 @@ describe("SetupConnectorCard", () => {
       />,
     );
 
-    expect(screen.getByText("Live")).toBeInTheDocument();
+    expect(screen.getByText("在线")).toBeInTheDocument();
   });
 
   it("shows Connected with no last-seen line when only the sticky registry knows about it", () => {
@@ -66,8 +66,8 @@ describe("SetupConnectorCard", () => {
       />,
     );
 
-    expect(screen.getByText("Connected")).toBeInTheDocument();
-    expect(screen.queryByText(/Last seen/)).not.toBeInTheDocument();
+    expect(screen.getByText("已连接")).toBeInTheDocument();
+    expect(screen.queryByText(/上次在线/)).not.toBeInTheDocument();
   });
 
   it("shows Not connected yet before any registration is seen", () => {
@@ -81,8 +81,8 @@ describe("SetupConnectorCard", () => {
       />,
     );
 
-    expect(screen.getByText("Not connected yet")).toBeInTheDocument();
-    expect(screen.queryByText("Connected")).not.toBeInTheDocument();
+    expect(screen.getByText("尚未连接")).toBeInTheDocument();
+    expect(screen.queryByText("已连接")).not.toBeInTheDocument();
   });
 
   it("shows the same Connected wording for a non-plugin (MCP) connector, with no last-seen line", () => {
@@ -99,8 +99,8 @@ describe("SetupConnectorCard", () => {
       />,
     );
 
-    expect(screen.getByText("Connected")).toBeInTheDocument();
-    expect(screen.queryByText(/Last seen/)).not.toBeInTheDocument();
+    expect(screen.getByText("已连接")).toBeInTheDocument();
+    expect(screen.queryByText(/上次在线/)).not.toBeInTheDocument();
   });
 
   it("shows View connection for a connected plugin agent, not the install cta", () => {
@@ -158,8 +158,8 @@ describe("SetupConnectorCard", () => {
       />,
     );
 
-    expect(screen.queryByText("Not connected yet")).not.toBeInTheDocument();
-    expect(screen.queryByText("Connected")).not.toBeInTheDocument();
+    expect(screen.queryByText("尚未连接")).not.toBeInTheDocument();
+    expect(screen.queryByText("已连接")).not.toBeInTheDocument();
   });
 
   it("shows Checking… instead of a confident Not connected yet while telemetry is loading", () => {
@@ -174,8 +174,8 @@ describe("SetupConnectorCard", () => {
       />,
     );
 
-    expect(screen.getByText("Checking…")).toBeInTheDocument();
-    expect(screen.queryByText("Not connected yet")).not.toBeInTheDocument();
+    expect(screen.getByText("检查中…")).toBeInTheDocument();
+    expect(screen.queryByText("尚未连接")).not.toBeInTheDocument();
   });
 
   it("keeps a real Connected reading even while loading", () => {
@@ -190,7 +190,7 @@ describe("SetupConnectorCard", () => {
       />,
     );
 
-    expect(screen.getByText("Connected")).toBeInTheDocument();
-    expect(screen.queryByText("Checking…")).not.toBeInTheDocument();
+    expect(screen.getByText("已连接")).toBeInTheDocument();
+    expect(screen.queryByText("检查中…")).not.toBeInTheDocument();
   });
 });

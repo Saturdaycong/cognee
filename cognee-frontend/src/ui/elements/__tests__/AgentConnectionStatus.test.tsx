@@ -68,13 +68,13 @@ describe("AgentConnectionStatus", () => {
     mockUseAgentConnectionState.mockReturnValue(state({ connected: connection() }));
     rerender(<AgentConnectionStatus agent="claude-code" cogniInstance={INSTANCE} pageName="Onboarding" onConnectedChange={onConnectedChange} />);
     expect(onConnectedChange).toHaveBeenLastCalledWith(true);
-    expect(screen.getByText("✓ Connected")).toBeInTheDocument();
+    expect(screen.getByText("✓ 已连接")).toBeInTheDocument();
   });
 
   it("shows a waiting message before any registration is seen", () => {
     render(<AgentConnectionStatus agent="claude-code" cogniInstance={INSTANCE} pageName="Onboarding" />);
 
-    expect(screen.getByText("Waiting for Claude Code to start...")).toBeInTheDocument();
+    expect(screen.getByText("正在等待 Claude Code 启动…")).toBeInTheDocument();
   });
 
   it("shows connected and running while a session of the agent is running", () => {
@@ -84,9 +84,9 @@ describe("AgentConnectionStatus", () => {
 
     render(<AgentConnectionStatus agent="claude-code" cogniInstance={INSTANCE} pageName="Onboarding" />);
 
-    expect(screen.getByText("✓ Connected")).toBeInTheDocument();
-    expect(screen.queryByText("✓ First memory saved")).not.toBeInTheDocument();
-    expect(screen.getByText("Running, last activity just now")).toBeInTheDocument();
+    expect(screen.getByText("✓ 已连接")).toBeInTheDocument();
+    expect(screen.queryByText("✓ 首条记忆已保存")).not.toBeInTheDocument();
+    expect(screen.getByText("运行中，上次活动 刚刚")).toBeInTheDocument();
   });
 
   it("never says Running off a registration alone, however active its row reads", () => {
@@ -96,8 +96,8 @@ describe("AgentConnectionStatus", () => {
 
     render(<AgentConnectionStatus agent="claude-code" cogniInstance={INSTANCE} pageName="Dashboard" />);
 
-    expect(screen.queryByText(/Running/)).not.toBeInTheDocument();
-    expect(screen.getByText("Last seen 5m ago")).toBeInTheDocument();
+    expect(screen.queryByText(/运行中/)).not.toBeInTheDocument();
+    expect(screen.getByText("上次在线 5 分钟前")).toBeInTheDocument();
   });
 
   it("adds the first memory saved checkpoint once it fires", () => {
@@ -113,7 +113,7 @@ describe("AgentConnectionStatus", () => {
 
     render(<AgentConnectionStatus agent="claude-code" cogniInstance={INSTANCE} pageName="Onboarding" />);
 
-    expect(screen.getByText("✓ First memory saved")).toBeInTheDocument();
+    expect(screen.getByText("✓ 首条记忆已保存")).toBeInTheDocument();
   });
 
   it("shows no activity line when nothing dates the connection", () => {
@@ -121,8 +121,8 @@ describe("AgentConnectionStatus", () => {
 
     render(<AgentConnectionStatus agent="codex" cogniInstance={INSTANCE} pageName="Dashboard" />);
 
-    expect(screen.getByText("✓ Connected")).toBeInTheDocument();
-    expect(screen.queryByText(/Last seen|Running/)).not.toBeInTheDocument();
+    expect(screen.getByText("✓ 已连接")).toBeInTheDocument();
+    expect(screen.queryByText(/上次在线|运行中/)).not.toBeInTheDocument();
   });
 
   it("shows Connected off the session signal alone, on a pod with no registration endpoint", () => {
@@ -133,8 +133,8 @@ describe("AgentConnectionStatus", () => {
 
     render(<AgentConnectionStatus agent="claude-code" cogniInstance={INSTANCE} pageName="Onboarding" />);
 
-    expect(screen.getByText("✓ Connected")).toBeInTheDocument();
-    expect(screen.queryByText("Waiting for Claude Code to start...")).not.toBeInTheDocument();
+    expect(screen.getByText("✓ 已连接")).toBeInTheDocument();
+    expect(screen.queryByText("正在等待 Claude Code 启动…")).not.toBeInTheDocument();
   });
 
   it("shows the timeout state with causes once the bound expires with nothing found", () => {
@@ -142,8 +142,8 @@ describe("AgentConnectionStatus", () => {
 
     render(<AgentConnectionStatus agent="claude-code" cogniInstance={INSTANCE} pageName="Onboarding" />);
 
-    expect(screen.getByText("Not seeing Claude Code yet")).toBeInTheDocument();
-    expect(screen.getByText(/not restarted after installing the plugin/)).toBeInTheDocument();
+    expect(screen.getByText("暂未看到 Claude Code")).toBeInTheDocument();
+    expect(screen.getByText(/安装插件后未重启/)).toBeInTheDocument();
   });
 
   it("offers Check again once expired, which starts a fresh run", () => {
@@ -151,7 +151,7 @@ describe("AgentConnectionStatus", () => {
     mockUseAgentConnectionState.mockReturnValue(state({ expired: true, retry }));
 
     render(<AgentConnectionStatus agent="claude-code" cogniInstance={INSTANCE} pageName="Onboarding" />);
-    fireEvent.click(screen.getByRole("button", { name: "Check again" }));
+    fireEvent.click(screen.getByRole("button", { name: "重新检查" }));
 
     expect(retry).toHaveBeenCalledTimes(1);
   });
@@ -161,8 +161,8 @@ describe("AgentConnectionStatus", () => {
 
     render(<AgentConnectionStatus agent="claude-code" cogniInstance={INSTANCE} pageName="Onboarding" />);
 
-    expect(screen.getByText("✓ Connected")).toBeInTheDocument();
-    expect(screen.queryByText("Not seeing Claude Code yet")).not.toBeInTheDocument();
+    expect(screen.getByText("✓ 已连接")).toBeInTheDocument();
+    expect(screen.queryByText("暂未看到 Claude Code")).not.toBeInTheDocument();
   });
 
   it("marks the status region for assistive tech", () => {

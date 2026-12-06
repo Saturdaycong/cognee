@@ -80,33 +80,32 @@ export function AgentConnectionStatus({
     <div role="status" aria-live="polite" style={{ marginTop: 12, fontSize: 13, lineHeight: 1.6 }}>
       {state.connectedVia ? (
         <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
-          <span style={{ color: GREEN }}>✓ Connected</span>
-          {state.firstMemorySaved && <span style={{ color: GREEN }}>✓ First memory saved</span>}
+          <span style={{ color: GREEN }}>✓ 已连接</span>
+          {state.firstMemorySaved && <span style={{ color: GREEN }}>✓ 首条记忆已保存</span>}
           {state.running ? (
             <span style={{ color: MUTED }}>
-              Running{state.lastSeenAt && `, last activity ${timeAgo(state.lastSeenAt)}`}
+              运行中{state.lastSeenAt && `，上次活动 ${timeAgo(state.lastSeenAt)}`}
             </span>
           ) : (
-            state.lastSeenAt && <span style={{ color: MUTED }}>Last seen {timeAgo(state.lastSeenAt)}</span>
+            state.lastSeenAt && <span style={{ color: MUTED }}>上次在线 {timeAgo(state.lastSeenAt)}</span>
           )}
         </div>
       ) : state.expired ? (
         <div style={{ display: "flex", flexDirection: "column", gap: 4, alignItems: "flex-start" }}>
-          <span style={{ color: TEXT }}>Not seeing {name} yet</span>
+          <span style={{ color: TEXT }}>暂未看到 {name}</span>
           <span style={{ color: MUTED }}>
-            Common causes: {name} was not restarted after installing the plugin, or the base URL / API key in
-            ~/.cognee/.env is wrong.
+            常见原因：安装插件后未重启 {name}，或 ~/.cognee/.env 中的基础 URL / API 密钥有误。
           </span>
           <button
             type="button"
             onClick={state.retry}
             style={{ marginTop: 4, padding: 0, background: "none", border: "none", color: TEXT, textDecoration: "underline", cursor: "pointer", font: "inherit" }}
           >
-            Check again
+            重新检查
           </button>
         </div>
       ) : (
-        <span style={{ color: MUTED }}>Waiting for {name} to start...</span>
+        <span style={{ color: MUTED }}>正在等待 {name} 启动…</span>
       )}
     </div>
   );

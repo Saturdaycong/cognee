@@ -58,10 +58,10 @@ function CopySessionIdButton({ sessionId }: { sessionId: string }): ReactElement
   return (
     <button
       onClick={handleCopy}
-      aria-label="Copy session id"
+      aria-label="复制会话 ID"
       style={{ background: "none", border: "none", color: "rgba(237,236,234,0.4)", cursor: "pointer", padding: 2, fontSize: 11, lineHeight: 1, flexShrink: 0 }}
     >
-      {copied ? "Copied" : (
+      {copied ? "已复制" : (
         <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <rect x="9" y="9" width="13" height="13" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
         </svg>
@@ -147,7 +147,7 @@ export function ConnectedAgentModal({
   const rolesDiffer = datasetRoles.size > 1;
   const memoryConnection = latestConnectionForAgent(agent, connections);
   const memoryLine = memoryConnection ? memoryLineText(memoryConnection.memory_mode, datasets) : null;
-  const writesToFallback = datasets.length > 0 ? `Writes to ${datasets.length === 1 ? "" : `${datasets.length} datasets`}` : null;
+  const writesToFallback = datasets.length > 0 ? `写入 ${datasets.length} 个数据集` : null;
   const headerLine = memoryLine ?? writesToFallback;
   const firstConnectedAt = connectionsTruncated ? null : earliestConnectionAt(agent, connections);
 
@@ -162,20 +162,20 @@ export function ConnectedAgentModal({
         <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "16px 20px", borderBottom: "1px solid rgba(255,255,255,0.1)" }}>
           <div style={{ width: 24, height: 24, flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center" }}>{cfg.icon}</div>
           <div style={{ flex: 1, minWidth: 0 }}>
-            <div style={{ fontSize: 15, fontWeight: 700, color: "#EDECEA", lineHeight: "20px" }}>{cfg.name} connected</div>
+            <div style={{ fontSize: 15, fontWeight: 700, color: "#EDECEA", lineHeight: "20px" }}>{cfg.name} 已连接</div>
             <div style={{ fontSize: 12, color: "#22C55E", marginTop: 1 }}>
-              {status.detail ? capitalize(status.detail) : "Connected"}
+              {status.detail ? capitalize(status.detail) : "已连接"}
             </div>
           </div>
-          <button onClick={onClose} aria-label="Close" style={{ background: "none", border: "none", color: "rgba(237,236,234,0.65)", cursor: "pointer", padding: 4, borderRadius: 0, lineHeight: 1 }}>
+          <button onClick={onClose} aria-label="关闭" style={{ background: "none", border: "none", color: "rgba(237,236,234,0.65)", cursor: "pointer", padding: 4, borderRadius: 0, lineHeight: 1 }}>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           </button>
         </div>
 
-        <div role="tablist" aria-label={`${cfg.name} connection`} style={{ display: "flex", borderBottom: "1px solid rgba(255,255,255,0.1)" }}>
+        <div role="tablist" aria-label={`${cfg.name} 连接`} style={{ display: "flex", borderBottom: "1px solid rgba(255,255,255,0.1)" }}>
           {(["status", "setup"] as const).map((item) => (
             <button key={item} type="button" role="tab" id={`agent-${item}-tab`} aria-controls={`agent-${item}-panel`} aria-selected={tab === item} onClick={() => setTab(item)} style={{ flex: 1, padding: "11px 20px", background: "none", border: "none", borderBottom: tab === item ? "2px solid var(--color-cognee-lavender)" : "2px solid transparent", color: tab === item ? "#EDECEA" : "rgba(237,236,234,0.5)", cursor: "pointer", font: "inherit", fontSize: 13 }}>
-              {item === "status" ? "Status" : "Setup"}
+              {item === "status" ? "状态" : "设置"}
             </button>
           ))}
         </div>
@@ -184,17 +184,17 @@ export function ConnectedAgentModal({
           <div>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 8 }}>
               <span style={{ fontSize: 12, fontWeight: 600, color: "rgba(237,236,234,0.55)", textTransform: "uppercase", letterSpacing: "0.04em" }}>
-                Sessions ({agentSessions.length})
+                会话 ({agentSessions.length})
               </span>
               <Link
                 href={`/activity?via=${encodeURIComponent(channel)}`}
                 style={{ fontSize: 12, color: "var(--color-cognee-lavender)", textDecoration: "underline" }}
               >
-                View all sessions →
+                查看全部会话 →
               </Link>
             </div>
             {visibleSessions.length === 0 ? (
-              <p style={{ fontSize: 13, color: "rgba(237,236,234,0.45)", margin: 0 }}>No sessions yet.</p>
+              <p style={{ fontSize: 13, color: "rgba(237,236,234,0.45)", margin: 0 }}>暂无会话。</p>
             ) : (
               <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                 {visibleSessions.map((session) => {
@@ -202,7 +202,7 @@ export function ConnectedAgentModal({
                   const statusText = sessionStatusLabel(session);
                   const startedLabel = sessionStartedLabel(session.started_at, now);
                   const duration = sessionDurationPhrase(session);
-                  const activityLabel = session.last_activity_at ? `last activity ${timeAgo(session.last_activity_at)}` : null;
+                  const activityLabel = session.last_activity_at ? `上次活动 ${timeAgo(session.last_activity_at)}` : null;
                   const errors = session.error_count ?? 0;
                   const restParts = [startedLabel, duration, activityLabel].filter((p): p is string => p !== null);
                   return (
@@ -214,7 +214,7 @@ export function ConnectedAgentModal({
                           {restParts.length > 0 && (statusText ? " · " : "") + restParts.join(" · ")}
                           {errors > 0 && (
                             <span style={{ color: "#F87171" }}>
-                              {(statusText || restParts.length > 0) ? " · " : ""}{errors} error{errors === 1 ? "" : "s"}
+                              {(statusText || restParts.length > 0) ? " · " : ""}{errors} 个错误
                             </span>
                           )}
                         </span>
@@ -264,7 +264,7 @@ export function ConnectedAgentModal({
           )}
 
           {firstConnectedAt && (
-            <div style={{ fontSize: 12, color: "rgba(237,236,234,0.5)" }}>First connected {formatClockTime(firstConnectedAt, now)}</div>
+            <div style={{ fontSize: 12, color: "rgba(237,236,234,0.5)" }}>首次连接 {formatClockTime(firstConnectedAt, now)}</div>
           )}
           {/* Newest few remembered exchanges from this agent's most recent
               session — never every session, since that's all the pod
@@ -272,9 +272,9 @@ export function ConnectedAgentModal({
           {detailAgentId && (memoryLoading || memoryFailed || memoryItems.length > 0) && (
             <div>
               <div style={{ fontSize: 12, fontWeight: 600, color: "rgba(237,236,234,0.55)", textTransform: "uppercase", letterSpacing: "0.04em", marginBottom: 8 }}>
-                Recent memory
+                最近记忆
               </div>
-              {memoryLoading ? <p style={{ fontSize: 13, color: "rgba(237,236,234,0.45)", margin: 0 }}>Loading recent memory...</p> : memoryFailed ? <p style={{ fontSize: 13, color: "rgba(237,236,234,0.45)", margin: 0 }}>Could not load recent memory</p> : (
+              {memoryLoading ? <p style={{ fontSize: 13, color: "rgba(237,236,234,0.45)", margin: 0 }}>正在加载最近记忆…</p> : memoryFailed ? <p style={{ fontSize: 13, color: "rgba(237,236,234,0.45)", margin: 0 }}>无法加载最近记忆</p> : (
                 <>
                   <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
                     {memoryItems.map((entry) => {
@@ -299,7 +299,7 @@ export function ConnectedAgentModal({
                       );
                     })}
                   </div>
-                  <p style={{ fontSize: 11, color: "rgba(237,236,234,0.35)", margin: "6px 0 0" }}>Most recent session only</p>
+                  <p style={{ fontSize: 11, color: "rgba(237,236,234,0.35)", margin: "6px 0 0" }}>仅显示最近会话</p>
                 </>
               )}
             </div>
