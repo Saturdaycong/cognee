@@ -73,7 +73,7 @@ export function AciCard({
   );
 
   const logoNode = buildLogoNode(card.key, card.name);
-  const ctaLabel = isUpload ? (connected ? "Add more data" : "Upload data") : "Connect";
+  const ctaLabel = isUpload ? (connected ? "添加更多数据" : "上传数据") : "连接";
 
   return (
     <button
@@ -129,7 +129,7 @@ export function AciCard({
         {isUploading && isUpload ? (
           <div style={{ display: "flex", alignItems: "center", gap: 6, height: 34 }}>
             <div style={{ width: 10, height: 10, borderRadius: "50%", border: `1.5px solid ${T.frameStrong}`, borderTopColor: T.lavender, animation: "aci-spin 0.8s linear infinite" }} />
-            <span style={{ ...FONT, fontSize: 12, fontWeight: 500, color: T.muted }}>Uploading…</span>
+            <span style={{ ...FONT, fontSize: 12, fontWeight: 500, color: T.muted }}>上传中…</span>
           </div>
         ) : (
           <span className="aci-cta-chip" style={{ ...FONT, display: "inline-flex", alignItems: "center", justifyContent: "center", height: 34, minWidth: 96, padding: "0 14px", background: "transparent", border: `1px solid ${T.frameStrong}`, borderRadius: 0, fontSize: 12.5, fontWeight: 500, color: T.text, whiteSpace: "nowrap", transition: "background 150ms, border-color 150ms, color 150ms" }}>

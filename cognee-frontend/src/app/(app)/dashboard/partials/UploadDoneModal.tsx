@@ -18,8 +18,8 @@ interface ActionRow {
 
 const ACTION_ROWS: ActionRow[] = [
   {
-    label: "Search your data",
-    sublabel: "Ask questions about your knowledge graph",
+    label: "搜索你的数据",
+    sublabel: "针对你的知识图谱提问",
     path: "/search",
     icon: (
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-cognee-lavender-tint-60)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -28,8 +28,8 @@ const ACTION_ROWS: ActionRow[] = [
     ),
   },
   {
-    label: "Explore the knowledge graph",
-    sublabel: "Open the full graph visualization",
+    label: "探索知识图谱",
+    sublabel: "打开完整的图谱可视化",
     path: "/knowledge-graph",
     icon: (
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-cognee-lavender-tint-60)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -74,8 +74,8 @@ export function UploadDoneModal({
             </svg>
           </div>
           <div>
-            <h2 id="upload-done-title" style={{ fontSize: 17, fontWeight: 700, color: "#EDECEA", margin: 0 }}>Knowledge graph built</h2>
-            <p style={{ fontSize: 13, color: "rgba(237,236,234,0.65)", margin: 0 }}>&ldquo;{datasetName}&rdquo; is now searchable.</p>
+            <h2 id="upload-done-title" style={{ fontSize: 17, fontWeight: 700, color: "#EDECEA", margin: 0 }}>知识图谱已构建</h2>
+            <p style={{ fontSize: 13, color: "rgba(237,236,234,0.65)", margin: 0 }}>&ldquo;{datasetName}&rdquo; 现在可搜索。</p>
           </div>
         </div>
 
@@ -125,8 +125,8 @@ export function UploadDoneModal({
               <line x1="8.5" y1="7.5" x2="10.5" y2="16" /><line x1="15.5" y1="7.5" x2="13.5" y2="16" />
             </svg>
             <div>
-              <div style={{ fontSize: 14, fontWeight: 500, color: "#EDECEA" }}>Inspect the knowledge graph</div>
-              <div style={{ fontSize: 12, color: "rgba(237,236,234,0.65)" }}>View entities and relationships</div>
+              <div style={{ fontSize: 14, fontWeight: 500, color: "#EDECEA" }}>检查知识图谱</div>
+              <div style={{ fontSize: 12, color: "rgba(237,236,234,0.65)" }}>查看实体与关系</div>
             </div>
           </button>
         </div>
@@ -146,7 +146,7 @@ export function UploadDoneModal({
             alignSelf: "flex-end",
           }}
         >
-          Stay here
+          留在此页
         </button>
       </div>
     </Modal>

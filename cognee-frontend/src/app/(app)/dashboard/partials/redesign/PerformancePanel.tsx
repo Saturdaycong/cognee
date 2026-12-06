@@ -26,13 +26,13 @@ interface PerformancePanelProps {
 
 export function PerformancePanel(_props: PerformancePanelProps): React.ReactElement {
   return (
-    <AsciiFrame label="Memory Coverage" minHeight={260}>
+    <AsciiFrame label="记忆覆盖率" minHeight={260}>
       <div style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 10, textAlign: "center", padding: 20 }}>
         <span style={{ ...FONT, fontSize: 14, fontWeight: 500, color: T.text }}>
-          Memory Coverage is a Cognee Cloud feature
+          记忆覆盖率是 Cognee Cloud 功能
         </span>
         <span style={{ ...FONT, fontSize: 13, color: T.muted, maxWidth: 320 }}>
-          Build your own dashboard from the API, or use the hosted one in Cognee Cloud.
+          使用 API 构建你自己的仪表盘，或使用 Cognee Cloud 中的托管版本。
         </span>
         <a
           href="https://www.cognee.ai"
@@ -40,7 +40,7 @@ export function PerformancePanel(_props: PerformancePanelProps): React.ReactElem
           rel="noopener noreferrer"
           style={{ ...FONT, marginTop: 4, background: T.lavender, color: "#000000", borderRadius: 8, padding: "8px 20px", fontSize: 13, fontWeight: 600, textDecoration: "none" }}
         >
-          Open Cognee Cloud
+          打开 Cognee Cloud
         </a>
       </div>
     </AsciiFrame>

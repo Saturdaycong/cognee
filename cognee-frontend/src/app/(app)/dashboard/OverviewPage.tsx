@@ -121,8 +121,8 @@ export default function OverviewPage(): React.ReactElement {
   useEffect(() => {
     if (!prevWorkspaceReady.current && workspaceReady) {
       notifications.show({
-        title: "Your workspace is ready",
-        message: "All features are now available.",
+        title: "工作区已就绪",
+        message: "所有功能现已可用。",
         color: "teal",
         autoClose: 5000,
       });
@@ -268,7 +268,7 @@ export default function OverviewPage(): React.ReactElement {
   // built yet live in the Integrations page's notify-me list, not here — the
   // graph never advertises a source nobody can connect.
   const flowSources: FlowSource[] = [
-    { name: "Company Dataset", logo: "company-brain", status: datasets.length > 0 ? "connected" : "disconnected" },
+    { name: "公司数据集", logo: "company-brain", status: datasets.length > 0 ? "connected" : "disconnected" },
     ...shownCards.flatMap((card): FlowSource[] => {
       const status = sourceStatuses[card.key];
       // A connector this deployment does not ship draws no node at all: a
@@ -331,7 +331,7 @@ export default function OverviewPage(): React.ReactElement {
         {/* Greeting — standard page-header type (matches every other page). */}
         <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
           <h1 style={{ ...FONT, margin: 0, fontSize: 20, fontWeight: 300, color: T.text, lineHeight: "28px" }}>
-            {greetingForTime()}{greetingName ? `, ${greetingName}` : ""}
+            {greetingForTime()}{greetingName ? `，${greetingName}` : ""}
           </h1>
           {selectedAgent && (
             <span style={{ ...FONT, background: "var(--color-cognee-lavender-tint-10)", borderRadius: 100, padding: "2px 10px", fontSize: 11, fontWeight: 500, color: T.lavender }}>
@@ -352,7 +352,7 @@ export default function OverviewPage(): React.ReactElement {
 
         {/* Get started — collapsed connection strip */}
         <GetStartedBar
-          subtitle="Connect your AI agents to give them persistent memory"
+          subtitle="连接你的 AI agent，赋予其持久记忆"
           connectors={connectedAgentCount}
           connectorsLoading={connectorsLoading}
         >
@@ -374,9 +374,9 @@ export default function OverviewPage(): React.ReactElement {
         {/* Overview header — the range toggle lives in the Balance card, which
             is the only panel whose figures it scopes. */}
         <div>
-          <h2 style={{ ...FONT, margin: 0, fontSize: 19, fontWeight: 600, color: T.text, letterSpacing: "-0.01em" }}>Overview</h2>
+          <h2 style={{ ...FONT, margin: 0, fontSize: 19, fontWeight: 600, color: T.text, letterSpacing: "-0.01em" }}>概览</h2>
           <p style={{ ...FONT, margin: "5px 0 0", fontSize: 13, color: T.muted }}>
-            Balance, spend, and usage across your workspace
+            工作区内的余额、支出与用量
           </p>
         </div>
 
@@ -460,20 +460,19 @@ export default function OverviewPage(): React.ReactElement {
             to `waitForPodReady` giving up at mount, not to a 500 afterwards. */}
         {telemetryError && (
           <div role="alert" style={{ ...FONT, fontSize: 12, color: T.red }}>
-            Couldn&apos;t load workspace activity, so the panels above may be
-            incomplete or empty. We&apos;ll keep trying in the background.
+            无法加载工作区动态，因此上方面板可能不完整或为空。
+            我们会在后台继续重试。
           </div>
         )}
 
         {!telemetryError && sessionsFailed && (
           <div role="alert" style={{ ...FONT, fontSize: 12, color: T.amber }}>
-            Sessions couldn&apos;t be loaded, so activity from before your workspace
-            started recording operations is missing from these panels.
+            无法加载会话，因此这些面板缺少工作区开始记录操作之前的动态。
           </div>
         )}
 
         {dataLoading && (
-          <div style={{ ...FONT, fontSize: 11, color: T.faint }}>refreshing telemetry…</div>
+          <div style={{ ...FONT, fontSize: 11, color: T.faint }}>正在刷新遥测数据…</div>
         )}
 
         {upload.showUploadDoneModal && (
@@ -492,7 +491,7 @@ export default function OverviewPage(): React.ReactElement {
 
 function greetingForTime(): string {
   const h = new Date().getHours();
-  if (h < 12) return "Good morning";
-  if (h < 18) return "Good afternoon";
-  return "Good evening";
+  if (h < 12) return "早上好";
+  if (h < 18) return "下午好";
+  return "晚上好";
 }

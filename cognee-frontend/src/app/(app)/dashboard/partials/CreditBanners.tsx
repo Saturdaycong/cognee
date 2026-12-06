@@ -36,7 +36,7 @@ export function CreditBanners({
 }: CreditBannersProps): React.ReactElement | null {
   if (showLowBalanceBanner && creditsRemainingUsd !== null) {
     const balanceLabel = `$${creditsRemainingUsd.toFixed(2)}`;
-    const failureLabel = creditsRemainingUsd <= 0 ? "will fail" : "may fail";
+    const failureLabel = creditsRemainingUsd <= 0 ? "会失败" : "可能失败";
     return (
       <div style={{
         display: "flex", alignItems: "center", justifyContent: "space-between",
@@ -48,20 +48,20 @@ export function CreditBanners({
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
           <span style={{ color: "#EF4444" }}>{WARN_ICON}</span>
           <span style={{ fontSize: 13, color: "#FCA5A5" }}>
-            Your workspace credit balance is {balanceLabel}. Agent requests {failureLabel}.
+            你的工作区积分余额为 {balanceLabel}。Agent 请求{failureLabel}。
           </span>
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
           {isOwner ? (
             <a href="/billing" style={{ fontSize: 13, fontWeight: 500, color: "#FCA5A5", textDecoration: "underline", textUnderlineOffset: 3 }}>
-              Top up credits →
+              充值积分 →
             </a>
           ) : (
-            <span style={{ fontSize: 13, color: "rgba(237,236,234,0.5)" }}>Ask the workspace owner to top up.</span>
+            <span style={{ fontSize: 13, color: "rgba(237,236,234,0.5)" }}>请联系工作区所有者充值。</span>
           )}
           <button
             onClick={onDismiss}
-            aria-label="Dismiss"
+            aria-label="忽略"
             style={{ background: "none", border: "none", cursor: "pointer", padding: 2, color: "rgba(237,236,234,0.4)", lineHeight: 1 }}
           >
             {CLOSE_ICON}
@@ -85,7 +85,7 @@ export function CreditBanners({
             <path d="M20 12a2 2 0 0 1 2-2V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v3a2 2 0 0 1 0 4v3a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-3a2 2 0 0 1-2-2z" />
             <line x1="13" y1="5" x2="13" y2="19" />
           </svg>
-          <span style={{ fontSize: 13, color: "#D9C7FF" }}>You have a voucher? Redeem it here.</span>
+          <span style={{ fontSize: 13, color: "#D9C7FF" }}>你有优惠券？在此兑换。</span>
         </div>
         <a
           href="/billing"
@@ -101,7 +101,7 @@ export function CreditBanners({
             whiteSpace: "nowrap",
           }}
         >
-          Redeem voucher →
+          兑换优惠券 →
         </a>
       </div>
     );

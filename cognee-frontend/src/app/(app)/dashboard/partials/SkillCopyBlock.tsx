@@ -68,7 +68,7 @@ export function SkillCopyBlock({ path, content, card }: SkillCopyBlockProps): Re
               <rect x="5" y="5" width="8" height="8" rx="1.5" stroke="var(--color-cognee-lavender-text)" strokeWidth="1.5" />
               <path d="M11 3H4.5A1.5 1.5 0 003 4.5V11" stroke="var(--color-cognee-lavender-text)" strokeWidth="1.5" strokeLinecap="round" />
             </svg>
-            Copy install command
+            复制安装命令
           </>
         )}
         {phase === "copying" && (
@@ -76,7 +76,7 @@ export function SkillCopyBlock({ path, content, card }: SkillCopyBlockProps): Re
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--color-cognee-lavender-text)" strokeWidth="2.5" strokeLinecap="round" style={{ animation: "aci-spin 0.7s linear infinite" }}>
               <path d="M21 12a9 9 0 11-6.219-8.56" />
             </svg>
-            Copying to clipboard…
+            正在复制到剪贴板…
           </>
         )}
         {phase === "done" && (
@@ -84,7 +84,7 @@ export function SkillCopyBlock({ path, content, card }: SkillCopyBlockProps): Re
             <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
               <path d="M3 8.5L6.5 12L13 5" stroke="#22C55E" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
-            Copied — paste &amp; run in your local terminal
+            已复制——在你的本地终端粘贴并运行
           </>
         )}
       </button>
@@ -99,8 +99,8 @@ export function SkillCopyBlock({ path, content, card }: SkillCopyBlockProps): Re
           fontSize: 11,
           lineHeight: "18px",
         }}>
-          <div style={{ color: "#585B70" }}>$ <span style={{ color: "#CDD6F4" }}>paste &amp; run the command in your terminal</span></div>
-          <div style={{ color: "#A6E3A1", marginTop: 3 }}>↳ writes {path} on your local machine</div>
+          <div style={{ color: "#585B70" }}>$ <span style={{ color: "#CDD6F4" }}>在你的终端中粘贴并运行该命令</span></div>
+          <div style={{ color: "#A6E3A1", marginTop: 3 }}>↳ 会在你的本地机器上写入 {path}</div>
         </div>
       )}
     </div>

@@ -63,7 +63,7 @@ export function GettingStartedChecklist({ items }: { items: ChecklistItem[] }) {
   return (
     <div style={{ background: "rgba(188,155,255,0.06)", border: "1px solid rgba(188,155,255,0.25)", borderRadius: 0, padding: "18px 20px" }}>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 12 }}>
-        <span style={{ fontSize: 15, fontWeight: 700, color: "#EDECEA" }}>Set up your workspace</span>
+        <span style={{ fontSize: 15, fontWeight: 700, color: "#EDECEA" }}>设置你的工作区</span>
         <span style={{ fontSize: 12, fontWeight: 600, color: "#BC9BFF", fontVariantNumeric: "tabular-nums" }}>
           {doneCount} / {items.length}
         </span>

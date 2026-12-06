@@ -40,10 +40,10 @@ export function DatasetPickerModal({
         }}
       >
         <h2 id="dataset-picker-title" style={{ fontSize: 18, fontWeight: 700, color: "#EDECEA", margin: 0 }}>
-          Upload to which dataset?
+          上传到哪个数据集？
         </h2>
         <p style={{ fontSize: 13, color: "rgba(237,236,234,0.65)", margin: 0 }}>
-          {pendingFiles.length} file{pendingFiles.length !== 1 ? "s" : ""} selected. Choose a dataset to upload to.
+          已选择 {pendingFiles.length} 个文件。请选择要上传到的数据集。
         </p>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 4, maxHeight: 300, overflow: "auto" }}>
@@ -86,7 +86,7 @@ export function DatasetPickerModal({
               fontFamily: "inherit",
             }}
           >
-            Cancel
+            取消
           </button>
         </div>
       </div>

@@ -124,12 +124,12 @@ export function AgentConnectionSection({
             <img src={logoSrc} alt={activeCfg.name} style={{ width: 24, height: 24, objectFit: "contain", flexShrink: 0 }} />
           )}
           <div style={{ flex: 1, minWidth: 0 }}>
-            <div id="aci-popup-title" style={{ fontSize: 15, fontWeight: 700, color: "#EDECEA", lineHeight: "20px" }}>Connect {activeCfg.name}</div>
-            <div style={{ fontSize: 12, color: "rgba(237,236,234,0.45)", marginTop: 1 }}>Step {currentStep + 1} of {activeSteps.length}</div>
+            <div id="aci-popup-title" style={{ fontSize: 15, fontWeight: 700, color: "#EDECEA", lineHeight: "20px" }}>连接 {activeCfg.name}</div>
+            <div style={{ fontSize: 12, color: "rgba(237,236,234,0.45)", marginTop: 1 }}>第 {currentStep + 1} 步，共 {activeSteps.length} 步</div>
           </div>
           <button
             onClick={() => setActiveKey(null)}
-            aria-label="Close"
+            aria-label="关闭"
             style={{ background: "none", border: "none", color: "rgba(237,236,234,0.65)", cursor: "pointer", padding: 4, borderRadius: 0, lineHeight: 1, flexShrink: 0 }}
           >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">

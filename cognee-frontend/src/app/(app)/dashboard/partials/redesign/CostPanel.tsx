@@ -29,13 +29,13 @@ interface CostPanelProps {
 
 export function CostPanel(_props: CostPanelProps): React.ReactElement {
   return (
-    <AsciiFrame label="Cost Savings" minHeight={260}>
+    <AsciiFrame label="费用节省" minHeight={260}>
       <div style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 10, textAlign: "center", padding: 20 }}>
         <span style={{ ...FONT, fontSize: 14, fontWeight: 500, color: T.text }}>
-          Cost Savings is a Cognee Cloud feature
+          费用节省是 Cognee Cloud 功能
         </span>
         <span style={{ ...FONT, fontSize: 13, color: T.muted, maxWidth: 320 }}>
-          Build your own dashboard from the API, or use the hosted one in Cognee Cloud.
+          使用 API 构建你自己的仪表盘，或使用 Cognee Cloud 中的托管版本。
         </span>
         <a
           href="https://www.cognee.ai"
@@ -43,7 +43,7 @@ export function CostPanel(_props: CostPanelProps): React.ReactElement {
           rel="noopener noreferrer"
           style={{ ...FONT, marginTop: 4, background: T.lavender, color: "#000000", borderRadius: 8, padding: "8px 20px", fontSize: 13, fontWeight: 600, textDecoration: "none" }}
         >
-          Open Cognee Cloud
+          打开 Cognee Cloud
         </a>
       </div>
     </AsciiFrame>

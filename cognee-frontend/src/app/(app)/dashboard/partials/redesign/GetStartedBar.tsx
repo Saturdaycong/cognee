@@ -44,15 +44,15 @@ export function GetStartedBar({ subtitle, connectors, connectorsLoading = false,
         }}
       >
         <span style={{ color: T.lavender, display: "inline-block", width: 12, transition: "transform 140ms", transform: open ? "rotate(90deg)" : "none" }}>➤</span>
-        <span style={{ fontSize: 14, fontWeight: 700, color: T.text }}>Get started</span>
+        <span style={{ fontSize: 14, fontWeight: 700, color: T.text }}>快速开始</span>
         <span style={{ marginLeft: 4, fontSize: 13, color: "rgba(237,236,234,0.48)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{subtitle}</span>
         {/* One compact control group: connector count + expand/collapse toggle. */}
         <span style={{ marginLeft: "auto", display: "inline-flex", alignItems: "center", gap: 9, flexShrink: 0, background: "rgba(255,255,255,0.04)", border: `1px solid ${T.frame}`, borderRadius: 0, padding: "5px 10px" }}>
           <span style={{ fontSize: 12, color: T.muted }}>
-            {connectorsLoading ? "Checking connectors…" : `${connectors} connector${connectors === 1 ? "" : "s"}`}
+            {connectorsLoading ? "正在检查连接器…" : `${connectors} 个连接器`}
           </span>
           <span style={{ width: 1, height: 12, background: T.frameStrong }} />
-          <span style={{ fontSize: 12, fontWeight: 500, color: T.lavender }}>{open ? "Collapse ▴" : "Expand ▾"}</span>
+          <span style={{ fontSize: 12, fontWeight: 500, color: T.lavender }}>{open ? "收起 ▴" : "展开 ▾"}</span>
         </span>
       </button>
 

@@ -75,10 +75,10 @@ export function MemoryFlowDiagram(_props: MemoryFlowDiagramProps): React.ReactEl
         }}
       >
         <span style={{ ...FONT, fontSize: 14, fontWeight: 500, color: T.text }}>
-          Live memory graph is a Cognee Cloud feature
+          实时记忆图谱是 Cognee Cloud 功能
         </span>
         <span style={{ ...FONT, fontSize: 13, color: T.muted, maxWidth: 360 }}>
-          Build your own dashboard from the API, or use the hosted one in Cognee Cloud.
+          使用 API 构建你自己的仪表盘，或使用 Cognee Cloud 中的托管版本。
         </span>
         <a
           href="https://www.cognee.ai"
@@ -96,7 +96,7 @@ export function MemoryFlowDiagram(_props: MemoryFlowDiagramProps): React.ReactEl
             textDecoration: "none",
           }}
         >
-          Open Cognee Cloud
+          打开 Cognee Cloud
         </a>
       </div>
     </div>

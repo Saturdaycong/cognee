@@ -79,8 +79,8 @@ export default function DashboardSkeleton() {
             copy talk over each other. */}
         <p style={{ margin: 0, fontSize: 13, color: "rgba(237,236,234,0.5)" }}>
           {takingLonger
-            ? "Still going — this can take a couple of minutes on a brand-new account."
-            : "Your workspace is being set up — usually takes under a minute."}
+            ? "仍在进行中——全新账号可能需要几分钟。"
+            : "正在设置你的工作区——通常不到一分钟。"}
         </p>
 
         {/* Greeting */}
@@ -96,8 +96,8 @@ export default function DashboardSkeleton() {
         {/* Get started */}
         <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
           <div>
-            <div style={{ fontSize: 18, fontWeight: 700, color: "#EDECEA", lineHeight: "24px" }}>Get started</div>
-            <div style={{ fontSize: 13, color: "rgba(237,236,234,0.65)", marginTop: 3 }}>Connect your AI agents to give them persistent memory</div>
+            <div style={{ fontSize: 18, fontWeight: 700, color: "#EDECEA", lineHeight: "24px" }}>快速开始</div>
+            <div style={{ fontSize: 13, color: "rgba(237,236,234,0.65)", marginTop: 3 }}>连接你的 AI agent，赋予其持久记忆</div>
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: 12 }}>
             {Array.from({ length: 4 }).map((_, i) => (
@@ -109,8 +109,8 @@ export default function DashboardSkeleton() {
         {/* Memory Activity */}
         <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
           <div>
-            <h2 style={{ margin: 0, fontSize: 18, fontWeight: 700, color: "#EDECEA", letterSpacing: "-0.01em", lineHeight: "24px" }}>Memory Activity</h2>
-            <p style={{ margin: "3px 0 0", fontSize: 13, color: "rgba(237,236,234,0.55)" }}>A live log of every search against your memory — by your agents and by you.</p>
+            <h2 style={{ margin: 0, fontSize: 18, fontWeight: 700, color: "#EDECEA", letterSpacing: "-0.01em", lineHeight: "24px" }}>记忆活动</h2>
+            <p style={{ margin: "3px 0 0", fontSize: 13, color: "rgba(237,236,234,0.55)" }}>每一次对你的记忆发起搜索的实时日志——来自你的 agent 和你自己。</p>
           </div>
           <div
             style={{

@@ -47,11 +47,11 @@ export function InlineCodeBlock({ code, toCopy, loading, card, block }: InlineCo
         textOverflow: "ellipsis",
         flex: 1,
       }}>
-        {loading ? "Loading…" : code}
+        {loading ? "加载中…" : code}
       </pre>
       <button
         onClick={(e) => { e.stopPropagation(); doCopy(); }}
-        aria-label={copied ? "Copied" : "Copy"}
+        aria-label={copied ? "已复制" : "复制"}
         style={{
           background: "none",
           border: "none",
