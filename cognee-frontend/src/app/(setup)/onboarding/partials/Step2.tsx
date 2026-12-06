@@ -67,7 +67,6 @@ export function Step2({ files, datasetId, onNext, onBack, onDatasetCreated, inge
     if (tenantReady) return;
     const stop = smoothTo(0, 95, 0.02); // slow creep over the ~180s provisioning window
     return stop;
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tenantReady]);
 
   // In StrictMode, React mounts → unmounts → remounts every component.

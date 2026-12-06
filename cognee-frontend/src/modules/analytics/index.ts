@@ -4,8 +4,6 @@
  * without requiring any analytics dependency.
  */
 
-/* eslint-disable @typescript-eslint/no-unused-vars */
-
 // Param shape mirrors the SaaS trackPageEvent input — synced callers derive
 // their own types from `Parameters<typeof trackEvent>[0]` and spread it, so
 // it must be an object type (not unknown[]). The index signature absorbs

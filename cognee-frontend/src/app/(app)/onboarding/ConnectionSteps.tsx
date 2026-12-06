@@ -36,7 +36,7 @@ function colorizeLine(line: string): React.ReactNode {
   }
   // Try to highlight keywords, strings, and the rest
   const parts: React.ReactNode[] = [];
-  let remaining = line;
+  const remaining = line;
   let key = 0;
   const pattern = /(import |from |await |async |def |for |if |return |export |pip install |curl |cognee\.\w+|"[^"]*"|'[^']*')/g;
   let match;
@@ -107,32 +107,6 @@ function MultiLineCode({ lines, step }: { lines: string[]; step?: string }) {
   );
 }
 
-function TokenDisplay({ label, token, step }: { label: string; token: string; step?: string }) {
-  const masked = token.length > 8 ? token.slice(0, 6) + "****" + token.slice(-4) : token || "sk-cog-****3f8a";
-  const [copied, setCopied] = useState(false);
-  return (
-    <div style={{ alignItems: "center", backgroundColor: "#F4F4F5", borderRadius: 8, display: "flex", gap: 12, paddingBlock: 12, paddingInline: 16 }}>
-      <span style={{ color: "#71717A", fontFamily: '"Inter", system-ui, sans-serif', fontSize: 13, flexShrink: 0 }}>{label}:</span>
-      <span style={{ color: "#18181B", fontFamily: '"Fira Code", "Courier New", monospace', fontSize: 13 }}>{masked}</span>
-      <button onClick={() => { if (step) { trackEvent({ pageName: `Onboarding - ${step}`, eventName: "onboarding_code_copied", additionalProperties: { step: step.toLowerCase().replace(/ /g, "_"), snippet: (token || masked).slice(0, 30) } }); } navigator.clipboard.writeText(token || masked); setCopied(true); setTimeout(() => setCopied(false), 2000); }} className="cursor-pointer" style={{ background: "none", border: "none", padding: 0, marginLeft: "auto", flexShrink: 0 }}>
-        {copied ? <span style={{ color: "#22C55E", fontSize: 11 }}>Copied</span> : (
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="5" y="5" width="8" height="8" rx="1.5" stroke="#71717A" strokeWidth="1.5" /><path d="M11 3H4.5A1.5 1.5 0 003 4.5V11" stroke="#71717A" strokeWidth="1.5" strokeLinecap="round" /></svg>
-        )}
-      </button>
-    </div>
-  );
-}
-
-function WaitingIndicator({ text }: { text: string }) {
-  return (
-    <div style={{ alignItems: "center", backgroundColor: "#F4F4F5", borderRadius: 8, display: "flex", gap: 12, paddingBlock: 12, paddingInline: 16 }}>
-      <div style={{ border: "2px solid", borderColor: "#6510F4 #E4E4E7 #E4E4E7 #E4E4E7", borderRadius: "50%", width: 16, height: 16, flexShrink: 0, animation: "spin 0.8s linear infinite" }} />
-      <span style={{ color: "#71717A", fontFamily: '"Inter", system-ui, sans-serif', fontSize: 13 }}>{text}</span>
-      <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
-    </div>
-  );
-}
-
 function NavButtons({ onBack, onContinue, continueDisabled, pageName }: { onBack: () => void; onContinue?: () => void; continueDisabled?: boolean; pageName?: string }) {
   return (
     <div style={{ display: "flex", gap: 12 }}>
@@ -145,14 +119,6 @@ function NavButtons({ onBack, onContinue, continueDisabled, pageName }: { onBack
         </button>
       )}
     </div>
-  );
-}
-
-function SkipLink({ onClick, pageName }: { onClick: () => void; pageName?: string }) {
-  return (
-    <button onClick={() => { if (pageName) { trackEvent({ pageName, eventName: "onboarding_skip_clicked" }); } onClick(); }} className="cursor-pointer" style={{ background: "none", border: "none", color: "#9CA3AF", fontFamily: '"Inter", system-ui, sans-serif', fontSize: 13, paddingTop: 16 }}>
-      Skip onboarding and go to dashboard
-    </button>
   );
 }
 
@@ -256,7 +222,7 @@ export function LocalCogneeStep({ onBack, onSkip, standalone }: { onBack: () => 
             {/* DIRECT: URL + API key */}
             <div style={{ display: "flex", gap: 10, background: "#F0EDFF", border: "1px solid #DDD6FE", borderRadius: 8, padding: "10px 14px" }}>
               <span style={{ fontSize: 12, color: "#52525B", lineHeight: "18px" }}>
-                Connect to any Cognee instance — self-hosted, another team member's machine, or a staging environment. Just provide the URL and an optional API key.
+                Connect to any Cognee instance — self-hosted, another team member&apos;s machine, or a staging environment. Just provide the URL and an optional API key.
               </span>
             </div>
 
@@ -503,7 +469,7 @@ export function AgentStep({ onBack, onSkip, standalone }: { onBack: () => void; 
             <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
               <span style={{ color: "#71717A", fontSize: 12, fontWeight: 500, letterSpacing: "0.04em", textTransform: "uppercase" }}>Works with any framework</span>
               <span style={{ color: "#A1A1AA", fontSize: 12, lineHeight: "18px" }}>
-                The SDK is framework-agnostic. Call <code style={{ fontSize: 11 }}>cognee.remember()</code> and <code style={{ fontSize: 11 }}>cognee.recall()</code> from within your agent's tool functions, hooks, or middleware — regardless of whether you use LangChain, LlamaIndex, raw OpenAI, or a custom framework.
+                The SDK is framework-agnostic. Call <code style={{ fontSize: 11 }}>cognee.remember()</code> and <code style={{ fontSize: 11 }}>cognee.recall()</code> from within your agent&apos;s tool functions, hooks, or middleware — regardless of whether you use LangChain, LlamaIndex, raw OpenAI, or a custom framework.
               </span>
             </div>
           </>

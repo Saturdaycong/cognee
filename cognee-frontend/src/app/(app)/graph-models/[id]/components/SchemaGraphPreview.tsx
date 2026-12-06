@@ -452,7 +452,6 @@ export default function SchemaGraphPreview({
                   const color = node.type === "missing" ? MISSING_COLOR : ENTITY_COLOR;
                   const r = isHovered || (isAdj && hoveredNodeId !== null) ? NODE_R + 2 : NODE_R;
                   const nodeOpacity = dimmed ? 0.2 : 1;
-                  const glowFilter = isHovered || isSelected ? "url(#sg-glow-strong)" : "url(#sg-glow)";
 
                   return (
                     <g
