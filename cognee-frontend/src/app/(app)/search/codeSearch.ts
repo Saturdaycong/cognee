@@ -11,15 +11,15 @@ import { codeIntentFor, FILE_LIMIT, type CodeIntent } from "@/app/(app)/search/c
 const MAX_EDGES_SHOWN = 40;
 
 const KIND_LABELS: Record<string, { one: string; many: string }> = {
-  module: { one: "module", many: "Modules" },
-  route: { one: "route", many: "Routes" },
-  service: { one: "service", many: "Services" },
-  storage: { one: "storage resource", many: "Storage" },
-  dependency: { one: "dependency", many: "Dependencies" },
-  symbol: { one: "symbol", many: "Symbols" },
-  test_ref: { one: "test", many: "Tests" },
-  insight: { one: "insight", many: "Insights" },
-  lint: { one: "lint finding", many: "Lint findings" },
+  module: { one: "模块", many: "模块" },
+  route: { one: "路由", many: "路由" },
+  service: { one: "服务", many: "服务" },
+  storage: { one: "存储资源", many: "存储" },
+  dependency: { one: "依赖", many: "依赖" },
+  symbol: { one: "符号", many: "符号" },
+  test_ref: { one: "测试", many: "测试" },
+  insight: { one: "洞察", many: "洞察" },
+  lint: { one: "Lint 问题", many: "Lint 问题" },
 };
 
 // Where a node sits rather than what it does — and a file view already says
@@ -63,38 +63,37 @@ function formatFacts(result: CodeFactsResult, intent: CodeIntent): string {
   const shown = result.facts.length;
   if (shown === 0) {
     if (intent.listing) {
-      return `This dataset's code graph has no ${KIND_LABELS[intent.listing]?.one ?? intent.listing} entries.`;
+      return `该数据集的代码图谱中没有${KIND_LABELS[intent.listing]?.one ?? intent.listing}条目。`;
     }
     return [
-      `No symbol, file or module name contains \`${intent.term ?? ""}\`.`,
-      "Code search matches names rather than answering questions — try a function, class or file name, or ask for the architecture.",
+      `没有符号、文件或模块名称包含 \`${intent.term ?? ""}\`。`,
+      "代码搜索按名称匹配，而不是回答问题 —— 请尝试函数、类或文件名，或询问架构。",
     ].join("\n\n");
   }
 
-  const more = result.total > shown ? `, showing the first ${shown}` : "";
+  const more = result.total > shown ? `，仅显示前 ${shown} 条` : "";
   // A structural listing stands in for the overview on a pod that cannot draw one.
   if (!intent.term && !intent.listing) {
-    return [`**Structure of this codebase** — ${result.total} entries${more}`, ...kindSections(result.facts)].join("\n\n");
+    return [`**该代码库的结构** — ${result.total} 个条目${more}`, ...kindSections(result.facts)].join("\n\n");
   }
   if (intent.listing) {
     const label = KIND_LABELS[intent.listing]?.many ?? intent.listing;
     return [`**${label}** — ${result.total}${more}`, result.facts.map((f) => factLine(f, false)).join("\n")].join("\n\n");
   }
-  const noun = result.total === 1 ? "match" : "matches";
   return [
-    `**${result.total} ${noun} for \`${intent.term ?? ""}\`**${more}`,
+    `**\`${intent.term ?? ""}\` 有 ${result.total} 个匹配**${more}`,
     result.facts.map((f) => factLine(f, true)).join("\n"),
   ].join("\n\n");
 }
 
 function formatArchitecture(result: CodeArchitectureResult): string {
   if (result.nodes.length === 0) {
-    return "This dataset has no code graph to draw. Code search works on datasets built from a repository.";
+    return "该数据集没有可用于绘制的代码图谱。代码搜索仅适用于从仓库构建的数据集。";
   }
   const repos = (result.repos ?? []).map((r) => `\`${r}\``).join(", ");
   const total = result.stats?.nodes_total ?? result.nodes.length;
-  const truncated = result.stats?.truncated ? `, showing ${result.nodes.length} of ${total}` : "";
-  const sections = [`**Architecture${repos ? ` of ${repos}` : ""}** — ${total} components${truncated}`, ...kindSections(result.nodes)];
+  const truncated = result.stats?.truncated ? `，显示 ${total} 中的 ${result.nodes.length} 个` : "";
+  const sections = [`**架构${repos ? `：${repos}` : ""}** — ${total} 个组件${truncated}`, ...kindSections(result.nodes)];
 
   const edges = (result.edges ?? []).filter((e) => e.source && e.target);
   if (edges.length > 0) {
@@ -102,8 +101,8 @@ function formatArchitecture(result: CodeArchitectureResult): string {
       const weight = e.count && e.count > 1 ? ` ×${e.count}` : "";
       return `- \`${e.source}\` → \`${e.target}\` (${e.type}${weight})`;
     });
-    const rest = edges.length > MAX_EDGES_SHOWN ? `\n- … and ${edges.length - MAX_EDGES_SHOWN} more` : "";
-    sections.push(`**How they depend on each other**\n${lines.join("\n")}${rest}`);
+    const rest = edges.length > MAX_EDGES_SHOWN ? `\n- … 还有 ${edges.length - MAX_EDGES_SHOWN} 个` : "";
+    sections.push(`**它们之间的依赖关系**\n${lines.join("\n")}${rest}`);
   }
   return sections.join("\n\n");
 }
@@ -114,7 +113,7 @@ function isEmpty(result: CodeSearchResult): boolean {
 
 export function formatCodeResults(results: CodeSearchResult[], intent: CodeIntent): string {
   if (results.length === 0) {
-    return "The workspace returned nothing for this dataset. Code search works on datasets built from a repository.";
+    return "工作区未针对该数据集返回任何内容。代码搜索仅适用于从仓库构建的数据集。";
   }
   // One payload per dataset searched. A dataset with no code graph answers
   // with an empty one, which is worth saying once if nothing matched anywhere
@@ -141,7 +140,7 @@ function relationsLine(fact: CodeFact): string {
   return [...byType]
     .map(([type, targets]) => {
       const shown = targets.slice(0, MAX_TARGETS_SHOWN).map((t) => `\`${t}\``).join(", ");
-      const rest = targets.length > MAX_TARGETS_SHOWN ? ` +${targets.length - MAX_TARGETS_SHOWN} more` : "";
+      const rest = targets.length > MAX_TARGETS_SHOWN ? ` +${targets.length - MAX_TARGETS_SHOWN} 个` : "";
       return `${type} ${shown}${rest}`;
     })
     .join(" · ");
@@ -150,7 +149,7 @@ function relationsLine(fact: CodeFact): string {
 function fileEntryLine(fact: CodeFact, file: string): string {
   const parts = [`\`${nameInFile(fact, file)}\``];
   if (fact.symbol_kind) parts.push(fact.symbol_kind);
-  if (typeof fact.line === "number") parts.push(`line ${fact.line}`);
+  if (typeof fact.line === "number") parts.push(`第 ${fact.line} 行`);
   const lines = [`- ${parts.join(" — ")}`];
   if (fact.description) lines.push(`  ${fact.description}`);
   const relations = relationsLine(fact);
@@ -165,14 +164,14 @@ export function formatFileContents(file: string, facts: CodeFact[], total: numbe
   const heading = `**\`${file}\`**${typeof language === "string" ? ` — ${language}` : ""}`;
   const entries = facts.filter((f) => f.kind !== "file_ref").sort((a, b) => (a.line ?? 0) - (b.line ?? 0));
   if (entries.length === 0) {
-    return `${heading}\n\nThe code graph has this file, but nothing was extracted from it — no functions, classes or other symbols.`;
+    return `${heading}\n\n代码图谱包含该文件，但未从中提取任何内容 —— 没有函数、类或其他符号。`;
   }
-  const more = total > facts.length ? `, showing the first ${facts.length}` : "";
+  const more = total > facts.length ? `，仅显示前 ${facts.length} 条` : "";
   const sections = [...groupByKind(entries)].map(
     ([kind, members]) =>
       `**${KIND_LABELS[kind]?.many ?? kind}** (${members.length})\n${members.map((f) => fileEntryLine(f, file)).join("\n")}`,
   );
-  return [`${heading} — ${entries.length} ${entries.length === 1 ? "entry" : "entries"}${more}`, ...sections].join("\n\n");
+  return [`${heading} — ${entries.length} 个条目${more}`, ...sections].join("\n\n");
 }
 
 function factsIn(results: CodeSearchResult[]): { facts: CodeFact[]; total: number } {
@@ -211,10 +210,10 @@ async function answerFileQuestion(
     return formatFileContents(paths[0], resolved.facts, resolved.total);
   }
   if (paths.length > 1) {
-    const more = found.total > paths.length ? ` (showing ${paths.length} of ${found.total})` : "";
-    return [`**Several files match \`${file}\`**${more} — ask about one by its full path:`, paths.map((path) => `- \`${path}\``).join("\n")].join("\n\n");
+    const more = found.total > paths.length ? `（显示 ${found.total} 中的 ${paths.length} 个）` : "";
+    return [`**有多个文件匹配 \`${file}\`**${more} — 请使用完整路径询问其中一个：`, paths.map((path) => `- \`${path}\``).join("\n")].join("\n\n");
   }
-  return `No file in this dataset's code graph matches \`${file}\`.`;
+  return `该数据集的代码图谱中没有文件匹配 \`${file}\`。`;
 }
 
 /**

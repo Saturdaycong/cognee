@@ -271,7 +271,7 @@ describe("DatasetDetailPage choice wiring", () => {
     expect(mockAssignOntology).not.toHaveBeenCalled();
     expect(screen.getByTestId("selected")).toHaveTextContent("m1|null|null");
     // The toast names the model, not its id.
-    expect(mockNotify).toHaveBeenCalledWith(expect.objectContaining({ message: '"Contracts" now uses "Model one".' }));
+    expect(mockNotify).toHaveBeenCalledWith(expect.objectContaining({ message: '"Contracts" 现在使用 "Model one"。' }));
   });
 
   it("stores the prompt choice with the prompt function and shows it", async () => {

@@ -40,7 +40,7 @@ describe("formatCodeResults", () => {
       lookup,
     );
 
-    expect(text).toContain("**2 matches for `retry`**");
+    expect(text).toContain("**`retry` 有 2 个匹配**");
     expect(text).toContain("- `retry_with_backoff` — symbol · function — `src/net.py:42`\n  Retries a call.");
     expect(text).toContain("- `net.retry` — module — `src/net/retry.py`");
   });
@@ -48,7 +48,7 @@ describe("formatCodeResults", () => {
   it("says how many there are when it shows only the first page", () => {
     const facts = [{ id: "1", kind: "symbol", name: "retry" }];
     expect(formatCodeResults([{ operation: "query_facts", total: 312, facts }], lookup)).toContain(
-      "**312 matches for `retry`**, showing the first 1",
+      "**`retry` 有 312 个匹配**，仅显示前 1 条",
     );
   });
 
@@ -57,13 +57,13 @@ describe("formatCodeResults", () => {
   it("explains a miss instead of reporting an empty workspace", () => {
     const text = formatCodeResults([{ operation: "query_facts", total: 0, facts: [] }], codeIntentFor("where is the flux capacitor"));
 
-    expect(text).toContain("No symbol, file or module name contains `capacitor`.");
-    expect(text).toMatch(/matches names rather than answering questions/);
+    expect(text).toContain("没有符号、文件或模块名称包含 `capacitor`。");
+    expect(text).toMatch(/按名称匹配，而不是回答问题/);
   });
 
   it("names the kind when a listing comes back empty", () => {
     expect(formatCodeResults([{ operation: "query_facts", total: 0, facts: [] }], codeIntentFor("List the API routes"))).toBe(
-      "This dataset's code graph has no route entries.",
+      "该数据集的代码图谱中没有路由条目。",
     );
   });
 
@@ -83,9 +83,9 @@ describe("formatCodeResults", () => {
       codeIntentFor("get the architecture"),
     );
 
-    expect(text).toContain("**Architecture of `acme/shop`** — 3 components");
-    expect(text).toContain("**Modules** (2)\n- `api` — `src/api`\n- `billing` — `src/billing`");
-    expect(text).toContain("**Routes** (1)\n- `GET /orders`");
+    expect(text).toContain("**架构：`acme/shop`** — 3 个组件");
+    expect(text).toContain("**模块** (2)\n- `api` — `src/api`\n- `billing` — `src/billing`");
+    expect(text).toContain("**路由** (1)\n- `GET /orders`");
     expect(text).toContain("- `api` → `billing` (imports ×3)");
   });
 
@@ -94,7 +94,7 @@ describe("formatCodeResults", () => {
       [{ operation: "architecture", nodes: [{ id: "1", kind: "module", name: "api" }], stats: { nodes_total: 400, truncated: true } }],
       codeIntentFor("get the architecture"),
     );
-    expect(text).toContain("400 components, showing 1 of 400");
+    expect(text).toContain("400 个组件，显示 400 中的 1 个");
   });
 
   it("groups the structural listing an older pod answers the overview with", () => {
@@ -107,9 +107,9 @@ describe("formatCodeResults", () => {
       codeIntentFor("get the architecture"),
     );
 
-    expect(text).toContain("**Structure of this codebase** — 2 entries");
-    expect(text).toContain("**Modules** (1)\n- `api`");
-    expect(text).toContain("**Storage** (1)\n- `orders`");
+    expect(text).toContain("**该代码库的结构** — 2 个条目");
+    expect(text).toContain("**模块** (1)\n- `api`");
+    expect(text).toContain("**存储** (1)\n- `orders`");
   });
 
   // One payload comes back per dataset searched, and most hold no code graph.
@@ -122,15 +122,15 @@ describe("formatCodeResults", () => {
       lookup,
     );
 
-    expect(text).toContain("**1 match for `retry`**");
-    expect(text).not.toContain("No symbol");
+    expect(text).toContain("**`retry` 有 1 个匹配**");
+    expect(text).not.toContain("没有符号");
   });
 
   it("reports the miss once when no dataset matched", () => {
     const miss = { operation: "query_facts" as const, total: 0, facts: [] };
     const text = formatCodeResults([miss, miss, miss], lookup);
 
-    expect(text.match(/No symbol, file or module name contains/g)).toHaveLength(1);
+    expect(text.match(/没有符号、文件或模块名称包含/g)).toHaveLength(1);
   });
 
   it.each([
@@ -138,7 +138,7 @@ describe("formatCodeResults", () => {
     ["an overview of nothing", [{ operation: "architecture" as const, nodes: [] }]],
   ])("points at the dataset when there is %s", (_case, results) => {
     expect(formatCodeResults(results, codeIntentFor("get the architecture"))).toMatch(
-      /Code search works on datasets built from a repository/,
+      /代码搜索仅适用于从仓库构建的数据集/,
     );
   });
 });
@@ -168,7 +168,7 @@ describe("answerCodeQuestion", () => {
 
     expect(sentCodeQuery(0)).toEqual({ operation: "architecture" });
     expect(sentCodeQuery(1)).toEqual(STRUCTURAL_FALLBACK);
-    expect(answer).toContain("**Structure of this codebase**");
+    expect(answer).toContain("**该代码库的结构**");
   });
 
   it("does not retry a failure that is not about the operation", async () => {
@@ -227,11 +227,11 @@ describe("formatFileContents", () => {
   it("lists what the file defines, in source order, by the names used inside it", () => {
     const text = formatFileContents(FILE, [FILE_REF, COMPONENT, PROPS], 3);
 
-    expect(text).toContain(`**\`${FILE}\`** — typescript — 2 entries`);
+    expect(text).toContain(`**\`${FILE}\`** — typescript — 2 个条目`);
     expect(text).toContain(
-      "**Symbols** (2)\n" +
-        "- `AddPaymentMethodModalProps` — interface — line 6\n" +
-        "- `AddPaymentMethodModal` — function — line 14\n" +
+      "**符号** (2)\n" +
+        "- `AddPaymentMethodModalProps` — interface — 第 6 行\n" +
+        "- `AddPaymentMethodModal` — function — 第 14 行\n" +
         "  calls `src/lib/stripe.createSetupIntent`, `useStripe` · imports `@stripe/react-stripe-js`",
     );
   });
@@ -248,15 +248,15 @@ describe("formatFileContents", () => {
   it("caps the targets of one relation", () => {
     const busy = { ...COMPONENT, relations: Array.from({ length: 9 }, (_, i) => ({ type: "calls", target: `f${i}` })) };
 
-    expect(formatFileContents(FILE, [busy], 1)).toContain("calls `f0`, `f1`, `f2`, `f3`, `f4`, `f5` +3 more");
+    expect(formatFileContents(FILE, [busy], 1)).toContain("calls `f0`, `f1`, `f2`, `f3`, `f4`, `f5` +3 个");
   });
 
   it("says when it shows only part of a large file", () => {
-    expect(formatFileContents(FILE, [FILE_REF, COMPONENT], 250)).toContain("1 entry, showing the first 2");
+    expect(formatFileContents(FILE, [FILE_REF, COMPONENT], 250)).toContain("1 个条目，仅显示前 2 条");
   });
 
   it("says so when the graph holds the file but nothing from inside it", () => {
-    expect(formatFileContents(FILE, [FILE_REF], 1)).toMatch(/nothing was extracted from it/);
+    expect(formatFileContents(FILE, [FILE_REF], 1)).toMatch(/未从中提取任何内容/);
   });
 });
 
@@ -274,7 +274,7 @@ describe("answerCodeQuestion on a file", () => {
       codeQuery: { operation: "query_facts", file: FILE, limit: 200 },
       datasetIds: ["ds-1"],
     });
-    expect(answer).toContain("`AddPaymentMethodModal` — function — line 14");
+    expect(answer).toContain("`AddPaymentMethodModal` — function — 第 14 行");
   });
 
   // The exact-path index needs the path the graph stores; typed without its
@@ -304,7 +304,7 @@ describe("answerCodeQuestion on a file", () => {
     const answer = await answerCodeQuestion(instance, "helper.py", ["ds-1"]);
 
     expect(mockSearchCode).toHaveBeenCalledTimes(2);
-    expect(answer).toContain("**Several files match `helper.py`** — ask about one by its full path:");
+    expect(answer).toContain("**有多个文件匹配 `helper.py`** — 请使用完整路径询问其中一个：");
     expect(answer).toContain("- `a/helper.py`\n- `b/helper.py`");
   });
 
@@ -314,6 +314,6 @@ describe("answerCodeQuestion on a file", () => {
     const answer = await answerCodeQuestion(instance, "missing.ts", ["ds-1"]);
 
     expect(mockSearchCode).toHaveBeenCalledTimes(2);
-    expect(answer).toBe("No file in this dataset's code graph matches `missing.ts`.");
+    expect(answer).toBe("该数据集的代码图谱中没有文件匹配 `missing.ts`。");
   });
 });

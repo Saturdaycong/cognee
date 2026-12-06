@@ -31,8 +31,8 @@ describe("AciCard", () => {
       />,
     );
 
-    expect(screen.getByText("Connected")).toBeInTheDocument();
-    expect(screen.getByText("Last seen 5m ago")).toBeInTheDocument();
+    expect(screen.getByText("已连接")).toBeInTheDocument();
+    expect(screen.getByText("上次在线 5 分钟前")).toBeInTheDocument();
   });
 
   it("shows Live, the same answer as the memory graph, while a session of the agent is running and fresh", () => {
@@ -49,8 +49,8 @@ describe("AciCard", () => {
       />,
     );
 
-    expect(screen.getByText("Live")).toBeInTheDocument();
-    expect(screen.getByText("Active now")).toBeInTheDocument();
+    expect(screen.getByText("在线")).toBeInTheDocument();
+    expect(screen.getByText("当前活跃")).toBeInTheDocument();
   });
 
   it("shows Live with the last-activity phrase, not Active now, once a running session has gone quiet past the threshold", () => {
@@ -67,9 +67,9 @@ describe("AciCard", () => {
       />,
     );
 
-    expect(screen.getByText("Live")).toBeInTheDocument();
-    expect(screen.queryByText("Active now")).not.toBeInTheDocument();
-    expect(screen.getByText("Running · last activity 24m ago")).toBeInTheDocument();
+    expect(screen.getByText("在线")).toBeInTheDocument();
+    expect(screen.queryByText("当前活跃")).not.toBeInTheDocument();
+    expect(screen.getByText("运行中 · 上次活动 24 分钟前")).toBeInTheDocument();
   });
 
   it("shows Connected with no last-seen line when only the sticky registry knows about it", () => {
@@ -84,8 +84,8 @@ describe("AciCard", () => {
       />,
     );
 
-    expect(screen.getByText("Connected")).toBeInTheDocument();
-    expect(screen.queryByText(/Last seen/)).not.toBeInTheDocument();
+    expect(screen.getByText("已连接")).toBeInTheDocument();
+    expect(screen.queryByText(/上次在线/)).not.toBeInTheDocument();
   });
 
   it("shows Not connected yet before any registration is seen", () => {
@@ -100,8 +100,8 @@ describe("AciCard", () => {
       />,
     );
 
-    expect(screen.getByText("Not connected yet")).toBeInTheDocument();
-    expect(screen.queryByText("Connected")).not.toBeInTheDocument();
+    expect(screen.getByText("尚未连接")).toBeInTheDocument();
+    expect(screen.queryByText("已连接")).not.toBeInTheDocument();
   });
 
   it("shows the same Connected wording for a non-plugin card (Openclaw), with no last-seen line", () => {
@@ -119,8 +119,8 @@ describe("AciCard", () => {
       />,
     );
 
-    expect(screen.getByText("Connected")).toBeInTheDocument();
-    expect(screen.queryByText(/Last seen/)).not.toBeInTheDocument();
+    expect(screen.getByText("已连接")).toBeInTheDocument();
+    expect(screen.queryByText(/上次在线/)).not.toBeInTheDocument();
   });
 
   it("renders no status line at all for an unconnected non-plugin card", () => {
@@ -135,8 +135,8 @@ describe("AciCard", () => {
       />,
     );
 
-    expect(screen.queryByText("Not connected yet")).not.toBeInTheDocument();
-    expect(screen.queryByText("Connected")).not.toBeInTheDocument();
+    expect(screen.queryByText("尚未连接")).not.toBeInTheDocument();
+    expect(screen.queryByText("已连接")).not.toBeInTheDocument();
   });
 
   it("shows Checking… instead of a confident Not connected yet while telemetry is loading", () => {
@@ -152,8 +152,8 @@ describe("AciCard", () => {
       />,
     );
 
-    expect(screen.getByText("Checking…")).toBeInTheDocument();
-    expect(screen.queryByText("Not connected yet")).not.toBeInTheDocument();
+    expect(screen.getByText("检查中…")).toBeInTheDocument();
+    expect(screen.queryByText("尚未连接")).not.toBeInTheDocument();
   });
 
   it("keeps a real Connected reading even while loading", () => {
@@ -169,8 +169,8 @@ describe("AciCard", () => {
       />,
     );
 
-    expect(screen.getByText("Connected")).toBeInTheDocument();
-    expect(screen.queryByText("Checking…")).not.toBeInTheDocument();
+    expect(screen.getByText("已连接")).toBeInTheDocument();
+    expect(screen.queryByText("检查中…")).not.toBeInTheDocument();
   });
 
   it("does not apply loading to the upload card, which reads hasDocuments rather than telemetry", () => {
@@ -186,6 +186,6 @@ describe("AciCard", () => {
       />,
     );
 
-    expect(screen.queryByText("Checking…")).not.toBeInTheDocument();
+    expect(screen.queryByText("检查中…")).not.toBeInTheDocument();
   });
 });

@@ -47,6 +47,6 @@ describe("GroupRail", () => {
     expect(screen.getByRole("button", { name: /All datasets/ })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /Personal/ })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /Engineering/ })).not.toBeInTheDocument();
-    expect(screen.getByText(/Groups could not be loaded/)).toBeInTheDocument();
+    expect(screen.getByText(/无法加载分组/)).toBeInTheDocument();
   });
 });

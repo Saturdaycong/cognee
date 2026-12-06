@@ -30,21 +30,21 @@ export interface SearchTypeOption {
 const OPTIONS: Record<SearchTypeId, SearchTypeOption> = {
   text: {
     id: "text",
-    label: "Text",
-    hint: "Ask a question about documents and the knowledge graph.",
-    placeholder: "Ask a question about your data...",
+    label: "文本",
+    hint: "针对文档和知识图谱提问。",
+    placeholder: "针对你的数据提问...",
     suggestions: [
-      "What are the main entities?",
-      "Summarize the uploaded documents",
-      "What relationships exist in the data?",
+      "主要实体有哪些？",
+      "总结已上传的文档",
+      "数据中存在哪些关系？",
     ],
   },
   code: {
     id: "code",
-    label: "Code",
-    hint: "Look up a function, class or file by name in a connected repository.",
-    placeholder: "Search a function, class or file name...",
-    suggestions: ["Show the architecture", "List the API routes", "List the modules"],
+    label: "代码",
+    hint: "在已连接的仓库中按名称查找函数、类或文件。",
+    placeholder: "搜索函数、类或文件名...",
+    suggestions: ["显示架构", "列出 API 路由", "列出模块"],
   },
 };
 
@@ -53,7 +53,7 @@ export const SEARCH_TYPES: readonly SearchTypeOption[] = [OPTIONS.text, OPTIONS.
 
 export const DEFAULT_SEARCH_TYPE: SearchTypeId = "text";
 
-export const GITHUB_HINT = "For GitHub repositories, use Code — it looks up functions, classes and files by name.";
+export const GITHUB_HINT = "对于 GitHub 仓库，请使用代码模式 —— 它按名称查找函数、类和文件。";
 
 export function searchTypeOption(id: SearchTypeId): SearchTypeOption {
   return OPTIONS[id];

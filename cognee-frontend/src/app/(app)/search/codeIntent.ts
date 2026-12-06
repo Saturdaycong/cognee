@@ -37,14 +37,14 @@ const SOURCE_FILE = /\.(tsx?|jsx?|mjs|cjs|py|go|rs|java|kt|rb|php|cs|cc|cpp|c|h|
 const STRUCTURAL_KINDS: CodeFactKind[] = ["module", "route", "service", "storage"];
 
 const ARCHITECTURE_PATTERN =
-  /\b(architecture|overview|structure|diagram)\b|\bhow\b.*\b(built|organi[sz]ed|structured|laid out)\b/i;
+  /\b(architecture|overview|structure|diagram)\b|\bhow\b.*\b(built|organi[sz]ed|structured|laid out)\b|架构|概览|结构|组成/i;
 
 const LISTING_PATTERNS: ReadonlyArray<{ kind: CodeFactKind; pattern: RegExp }> = [
-  { kind: "route", pattern: /\b(routes?|endpoints?|apis?)\b/i },
-  { kind: "module", pattern: /\bmodules?\b/i },
-  { kind: "service", pattern: /\bservices?\b/i },
-  { kind: "storage", pattern: /\b(storage|tables?|databases?)\b/i },
-  { kind: "dependency", pattern: /\b(dependenc(y|ies)|librar(y|ies))\b/i },
+  { kind: "route", pattern: /\b(routes?|endpoints?|apis?)\b|路由|接口/i },
+  { kind: "module", pattern: /\bmodules?\b|模块/i },
+  { kind: "service", pattern: /\bservices?\b|服务/i },
+  { kind: "storage", pattern: /\b(storage|tables?|databases?)\b|存储|数据库|数据表/i },
+  { kind: "dependency", pattern: /\b(dependenc(y|ies)|librar(y|ies))\b|依赖/i },
 ];
 
 // Words a question is built from rather than about. Dropped before picking the

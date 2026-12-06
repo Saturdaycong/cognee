@@ -45,9 +45,9 @@ export default function GroupRail({ facets, selectedId, status, allCount, onSele
   const shown = status === "error" ? facets.filter((facet) => facet.kind === "all") : facets;
 
   return (
-    <nav aria-label="Dataset groups" style={{ width: RAIL_WIDTH, flexShrink: 0, borderRight: `1px solid ${BORDER}`, display: "flex", flexDirection: "column", overflow: "hidden" }}>
+    <nav aria-label="数据集分组" style={{ width: RAIL_WIDTH, flexShrink: 0, borderRight: `1px solid ${BORDER}`, display: "flex", flexDirection: "column", overflow: "hidden" }}>
       <div style={{ height: 44, padding: "0 14px", borderBottom: `1px solid ${BORDER}`, display: "flex", alignItems: "center", flexShrink: 0 }}>
-        <span style={{ ...eyebrowStyle, fontSize: 11, color: TEXT_MUTED }}>Groups</span>
+        <span style={{ ...eyebrowStyle, fontSize: 11, color: TEXT_MUTED }}>组</span>
       </div>
       <div style={{ flex: 1, overflowY: "auto" }}>
         {status === "loading" && Array.from({ length: SKELETON_ROWS }, (_, index) => (
@@ -58,7 +58,7 @@ export default function GroupRail({ facets, selectedId, status, allCount, onSele
             active={facet.id === selectedId} onSelect={onSelect} />
         ))}
         {status === "error" && (
-          <p style={{ padding: "10px 14px", margin: 0, fontSize: 11, color: TEXT_FAINT }}>Groups could not be loaded; every dataset is still listed.</p>
+          <p style={{ padding: "10px 14px", margin: 0, fontSize: 11, color: TEXT_FAINT }}>无法加载分组；所有数据集仍会列出。</p>
         )}
       </div>
     </nav>

@@ -31,12 +31,12 @@ export async function saveAssignment({ label, choice, datasetId, datasetName, sa
     captureException(err, { context: "dataset-detail.save-assignment", datasetId, label });
     restore();
     notifications.show({
-      title: `${label} not confirmed`,
-      message: `Could not confirm that the ${label.toLowerCase()} of "${datasetName}" was changed. Reload the page to see what is stored, or try again.`,
+      title: `${label} 未确认`,
+      message: `无法确认 "${datasetName}" 的${label.toLowerCase()}已更改。请重新加载页面以查看已存储的内容，或重试。`,
       color: "red",
     });
     return;
   }
   onSaved();
-  notifications.show({ title: `${label} updated`, message: `"${datasetName}" now uses "${choice}".`, color: "green", autoClose: 4000 });
+  notifications.show({ title: `${label} 已更新`, message: `"${datasetName}" 现在使用 "${choice}"。`, color: "green", autoClose: 4000 });
 }

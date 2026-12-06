@@ -145,28 +145,28 @@ describe("agentStatusTooltip", () => {
   });
 
   it("reads 'Live, running' for a live node with no last-seen time, never claiming 'now' without one", () => {
-    expect(agentStatusTooltip("live", null, NOW)).toBe("Live, running");
+    expect(agentStatusTooltip("live", null, NOW)).toBe("在线，运行中");
   });
 
   it("reads 'Connected, last seen X ago' for a connected node with a known last-seen time", () => {
-    expect(agentStatusTooltip("connected", "2026-09-29T18:00:00.000Z", NOW)).toBe("Connected, last seen 6h ago");
+    expect(agentStatusTooltip("connected", "2026-09-29T18:00:00.000Z", NOW)).toBe("已连接，上次在线 6 小时前");
   });
 
   it("reads bare 'Connected' for a connected node with no last-seen time (registry only)", () => {
-    expect(agentStatusTooltip("connected", null, NOW)).toBe("Connected");
+    expect(agentStatusTooltip("connected", null, NOW)).toBe("已连接");
   });
 
   it("reads 'Not connected yet' for a disconnected node", () => {
-    expect(agentStatusTooltip("disconnected", null, NOW)).toBe("Not connected yet");
+    expect(agentStatusTooltip("disconnected", null, NOW)).toBe("尚未连接");
   });
 
   it("reads 'Checking…' for an unknown node, not a confident Not connected", () => {
-    expect(agentStatusTooltip("unknown", null, NOW)).toBe("Checking…");
+    expect(agentStatusTooltip("unknown", null, NOW)).toBe("检查中…");
   });
 
   it("shares its wording with agentStatusText rather than deriving its own copy", () => {
     const { badge, detail } = agentStatusText("connected", "2026-09-29T18:00:00.000Z", NOW);
-    expect(agentStatusTooltip("connected", "2026-09-29T18:00:00.000Z", NOW)).toBe(`${badge}, ${detail}`);
+    expect(agentStatusTooltip("connected", "2026-09-29T18:00:00.000Z", NOW)).toBe(`${badge}，${detail}`);
   });
 });
 
@@ -187,33 +187,33 @@ describe("agentStatusText live freshness", () => {
   it("reads 'active now' when the last activity is within the threshold", () => {
     const lastSeenAt = new Date(NOW.getTime() - ACTIVE_NOW_MS).toISOString();
 
-    expect(agentStatusText("live", lastSeenAt, NOW).detail).toBe("active now");
+    expect(agentStatusText("live", lastSeenAt, NOW).detail).toBe("当前活跃");
   });
 
   it("reads 'running · last activity X ago' the instant the last activity crosses the threshold", () => {
     const lastSeenAt = new Date(NOW.getTime() - ACTIVE_NOW_MS - 1).toISOString();
 
-    expect(agentStatusText("live", lastSeenAt, NOW).detail).toBe("running · last activity 2m ago");
+    expect(agentStatusText("live", lastSeenAt, NOW).detail).toBe("运行中 · 上次活动 2 分钟前");
   });
 
   it("does not claim 'active now' off a session whose effective_status is still running but has been quiet for 24 minutes", () => {
     const lastSeenAt = new Date(NOW.getTime() - 24 * 60 * 1000).toISOString();
 
-    expect(agentStatusText("live", lastSeenAt, NOW).detail).toBe("running · last activity 24m ago");
+    expect(agentStatusText("live", lastSeenAt, NOW).detail).toBe("运行中 · 上次活动 24 分钟前");
   });
 
   it("reads just 'running' with no last-seen time at all: 'now' needs a fresh timestamp behind it", () => {
-    expect(agentStatusText("live", null, NOW).detail).toBe("running");
+    expect(agentStatusText("live", null, NOW).detail).toBe("运行中");
   });
 
   it("reads just 'running' off an unparseable last-seen value, claiming neither fresh nor stale", () => {
-    expect(agentStatusText("live", "not-a-date", NOW).detail).toBe("running");
+    expect(agentStatusText("live", "not-a-date", NOW).detail).toBe("运行中");
   });
 
   it("keeps the Live badge in both the fresh and stale case", () => {
     const stale = new Date(NOW.getTime() - ACTIVE_NOW_MS - 1).toISOString();
 
-    expect(agentStatusText("live", stale, NOW).badge).toBe("Live");
+    expect(agentStatusText("live", stale, NOW).badge).toBe("在线");
   });
 });
 

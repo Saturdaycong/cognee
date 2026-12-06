@@ -159,7 +159,7 @@ describe("dataset groups", () => {
       finderFilters({ visible: [dataset] }),
     );
 
-    const groups = screen.queryByRole("navigation", { name: "Dataset groups" });
+    const groups = screen.queryByRole("navigation", { name: "数据集分组" });
     if (cloud) expect(groups).toBeInTheDocument();
     else expect(groups).not.toBeInTheDocument();
     expect(screen.getByText("My dataset")).toBeInTheDocument();

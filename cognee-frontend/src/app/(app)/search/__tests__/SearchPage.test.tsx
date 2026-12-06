@@ -154,7 +154,7 @@ describe("SearchPage", () => {
     render(<SearchPage />);
 
     fireEvent.click(await within(sidebar()).findByText(QUESTION));
-    fireEvent.change(screen.getByPlaceholderText("Ask a question about your data..."), {
+    fireEvent.change(screen.getByPlaceholderText("针对你的数据提问..."), {
       target: { value: "and how many edges?" },
     });
     fireEvent.click(screen.getByRole("button", { name: "" }).closest("button") as HTMLElement);
@@ -325,7 +325,7 @@ describe("SearchPage", () => {
   it("carries a conversation from this visit into the next one", async () => {
     const first = render(<SearchPage />);
     await within(sidebar()).findByText(QUESTION);
-    fireEvent.change(screen.getByPlaceholderText("Ask a question about your data..."), {
+    fireEvent.change(screen.getByPlaceholderText("针对你的数据提问..."), {
       target: { value: "a brand new question" },
     });
     fireEvent.click(screen.getByRole("button", { name: "" }).closest("button") as HTMLElement);
@@ -402,13 +402,13 @@ describe("SearchPage", () => {
     expect(await screen.findByText("无法加载历史会话")).toBeInTheDocument();
     expect(screen.queryByRole("status", LOADING_HISTORY)).not.toBeInTheDocument();
     expect(screen.getByText(EMPTY_STATE)).toBeInTheDocument();
-    expect(screen.getByPlaceholderText("Ask a question about your data...")).toBeEnabled();
+    expect(screen.getByPlaceholderText("针对你的数据提问...")).toBeEnabled();
   });
 
   // ── CLO-846: the open conversation and an answer in flight outlive the page ──
 
   function send(text: string): void {
-    fireEvent.change(screen.getByPlaceholderText("Ask a question about your data..."), {
+    fireEvent.change(screen.getByPlaceholderText("针对你的数据提问..."), {
       target: { value: text },
     });
     fireEvent.click(screen.getByRole("button", { name: "" }).closest("button") as HTMLElement);
@@ -596,8 +596,8 @@ describe("SearchPage", () => {
     expect(bubble).not.toHaveTextContent("wrong");
   });
   describe("search type", () => {
-    const TEXT_PLACEHOLDER = "Ask a question about your data...";
-    const CODE_PLACEHOLDER = "Search a function, class or file name...";
+    const TEXT_PLACEHOLDER = "针对你的数据提问...";
+    const CODE_PLACEHOLDER = "搜索函数、类或文件名...";
     const FACTS = {
       operation: "query_facts",
       total: 1,
@@ -660,7 +660,7 @@ describe("SearchPage", () => {
       render(<SearchPage />);
       await settle();
 
-      pick("Code");
+      pick("代码");
       sendCode("where is the retry handled");
 
       await waitFor(() => expect(mockSearchCode).toHaveBeenCalled());
@@ -678,7 +678,7 @@ describe("SearchPage", () => {
       render(<SearchPage />);
       await settle();
 
-      pick("Code");
+      pick("代码");
       sendCode("get the architecture");
 
       await waitFor(() => expect(mockSearchCode).toHaveBeenCalled());
@@ -691,7 +691,7 @@ describe("SearchPage", () => {
       render(<SearchPage />);
       await settle();
 
-      pick("Code");
+      pick("代码");
       sendCode("What is in this file: src/components/billing/AddPaymentMethodModal.tsx");
 
       await waitFor(() => expect(mockSearchCode).toHaveBeenCalled());
@@ -706,13 +706,13 @@ describe("SearchPage", () => {
       render(<SearchPage />);
       await settle();
 
-      pick("Code");
+      pick("代码");
       sendCode("retry");
 
       // jest.setup stubs react-markdown, so this is the markdown as written;
       // what it is made of is pinned down in codeSearch.test.ts.
       const answer = await screen.findByTestId("assistant-message");
-      expect(answer).toHaveTextContent("1 match for `retry`");
+      expect(answer).toHaveTextContent("`retry` 有 1 个匹配");
       expect(answer).toHaveTextContent("`retry_with_backoff` — symbol · function — `src/net.py:42`");
     });
 
@@ -721,7 +721,7 @@ describe("SearchPage", () => {
       render(<SearchPage />);
       await settle();
 
-      pick("Code");
+      pick("代码");
       sendCode("retry");
 
       expect(await screen.findByTestId("assistant-message")).toHaveTextContent("Dataset has no code graph.");
@@ -731,7 +731,7 @@ describe("SearchPage", () => {
       render(<SearchPage />);
       await settle();
 
-      pick("Code");
+      pick("代码");
       sendCode("retry");
 
       await waitFor(() => expect(mockSearchCode).toHaveBeenCalled());
@@ -750,7 +750,7 @@ describe("SearchPage", () => {
       await settle();
       expect(screen.getByPlaceholderText(TEXT_PLACEHOLDER)).toBeInTheDocument();
 
-      pick("Code");
+      pick("代码");
 
       expect(screen.getByPlaceholderText(CODE_PLACEHOLDER)).toBeInTheDocument();
     });
@@ -759,12 +759,12 @@ describe("SearchPage", () => {
     it("offers starting points the picked type can answer", async () => {
       render(<SearchPage />);
       await settle();
-      expect(screen.getByRole("button", { name: "What are the main entities?" })).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "主要实体有哪些？" })).toBeInTheDocument();
 
-      pick("Code");
+      pick("代码");
 
-      expect(screen.queryByRole("button", { name: "What are the main entities?" })).not.toBeInTheDocument();
-      fireEvent.click(screen.getByRole("button", { name: "Show the architecture" }));
+      expect(screen.queryByRole("button", { name: "主要实体有哪些？" })).not.toBeInTheDocument();
+      fireEvent.click(screen.getByRole("button", { name: "显示架构" }));
       await waitFor(() => expect(mockSearchCode).toHaveBeenCalled());
       expect(lastCodeSearch().codeQuery).toEqual({ operation: "architecture" });
     });
@@ -787,7 +787,7 @@ describe("SearchPage", () => {
         await settle();
 
         expect(screen.getByTestId("code-search-hint")).toHaveTextContent(
-          "For GitHub repositories, use Code — it looks up functions, classes and files by name.",
+          "对于 GitHub 仓库，请使用代码模式 —— 它按名称查找函数、类和文件。",
         );
       });
     });
@@ -799,7 +799,7 @@ describe("SearchPage", () => {
 
         const group = screen.getByRole("radiogroup", { name: "搜索类型" });
         const options = within(group).getAllByRole("radio");
-        expect(options.map((o) => o.textContent)).toEqual(["Text", "Code"]);
+        expect(options.map((o) => o.textContent)).toEqual(["文本", "代码"]);
         expect(options.filter((o) => o.getAttribute("aria-checked") === "true")).toHaveLength(1);
       });
 
@@ -808,21 +808,21 @@ describe("SearchPage", () => {
         render(<SearchPage />);
         await settle();
 
-        expect(radio("Text")).toHaveAttribute("tabindex", "0");
-        expect(radio("Code")).toHaveAttribute("tabindex", "-1");
+        expect(radio("文本")).toHaveAttribute("tabindex", "0");
+        expect(radio("代码")).toHaveAttribute("tabindex", "-1");
       });
 
       it.each([
-        ["ArrowRight", "Code"],
-        ["ArrowDown", "Code"],
-        ["ArrowLeft", "Code"],
-        ["ArrowUp", "Code"],
+        ["ArrowRight", "代码"],
+        ["ArrowDown", "代码"],
+        ["ArrowLeft", "代码"],
+        ["ArrowUp", "代码"],
       ])("moves the selection and the focus with %s, wrapping at the ends", async (key, expected) => {
         render(<SearchPage />);
         await settle();
 
-        radio("Text").focus();
-        fireEvent.keyDown(radio("Text"), { key });
+        radio("文本").focus();
+        fireEvent.keyDown(radio("文本"), { key });
 
         expect(radio(expected)).toHaveAttribute("aria-checked", "true");
         expect(radio(expected)).toHaveFocus();
@@ -832,9 +832,9 @@ describe("SearchPage", () => {
         render(<SearchPage />);
         await settle();
 
-        fireEvent.keyDown(radio("Text"), { key: "Enter" });
+        fireEvent.keyDown(radio("文本"), { key: "Enter" });
 
-        expect(radio("Text")).toHaveAttribute("aria-checked", "true");
+        expect(radio("文本")).toHaveAttribute("aria-checked", "true");
       });
     });
 
@@ -842,7 +842,7 @@ describe("SearchPage", () => {
     // in-memory store and history cache going away while localStorage stays.
     describe("after a reload", () => {
       async function askCodeThenReload(unmount: () => void): Promise<void> {
-        pick("Code");
+        pick("代码");
         sendCode("retry");
         await screen.findByTestId("assistant-message");
         await settle();
@@ -870,7 +870,7 @@ describe("SearchPage", () => {
 
         fireEvent.click(await within(sidebar()).findByText("retry"));
 
-        expect(radio("Code")).toHaveAttribute("aria-checked", "true");
+        expect(radio("代码")).toHaveAttribute("aria-checked", "true");
         expect(await screen.findByTestId("assistant-message")).toHaveTextContent("retry_with_backoff");
       });
 
@@ -896,11 +896,11 @@ describe("SearchPage", () => {
         setSearchType("instance-1", "code");
         render(<SearchPage />);
         await settle();
-        expect(radio("Code")).toHaveAttribute("aria-checked", "true");
+        expect(radio("代码")).toHaveAttribute("aria-checked", "true");
 
         fireEvent.click(await within(sidebar()).findByText(QUESTION));
 
-        expect(radio("Text")).toHaveAttribute("aria-checked", "true");
+        expect(radio("文本")).toHaveAttribute("aria-checked", "true");
         send("and how many edges?");
         await waitFor(() => expect(mockRecallKnowledge).toHaveBeenCalled());
         expect(lastRecall().sessionId).toBe(SESSION.session_id);
@@ -910,15 +910,15 @@ describe("SearchPage", () => {
       it("reopens a Code conversation as Code and keeps asking the code graph", async () => {
         render(<SearchPage />);
         await settle();
-        pick("Code");
+        pick("代码");
         sendCode("retry");
         await screen.findByTestId("assistant-message");
 
         fireEvent.click(await within(sidebar()).findByText(QUESTION));
-        expect(radio("Text")).toHaveAttribute("aria-checked", "true");
+        expect(radio("文本")).toHaveAttribute("aria-checked", "true");
         fireEvent.click(within(sidebar()).getByText("retry"));
 
-        expect(radio("Code")).toHaveAttribute("aria-checked", "true");
+        expect(radio("代码")).toHaveAttribute("aria-checked", "true");
         sendCode("CodeRetriever");
         await waitFor(() => expect(mockSearchCode).toHaveBeenCalledTimes(2));
         expect(mockRecallKnowledge).not.toHaveBeenCalled();
@@ -929,12 +929,12 @@ describe("SearchPage", () => {
       it("starts a new conversation when the other type is picked mid-conversation, keeping what was typed", async () => {
         render(<SearchPage />);
         await settle();
-        pick("Code");
+        pick("代码");
         sendCode("retry");
         await screen.findByTestId("assistant-message");
         typeInto(CODE_PLACEHOLDER, "how many edges are there");
 
-        pick("Text");
+        pick("文本");
 
         expect(screen.getByText(EMPTY_STATE)).toBeInTheDocument();
         expect(screen.getByPlaceholderText(TEXT_PLACEHOLDER)).toHaveValue("how many edges are there");
@@ -946,11 +946,11 @@ describe("SearchPage", () => {
       it("stays in the conversation when the type already open is picked again", async () => {
         render(<SearchPage />);
         await settle();
-        pick("Code");
+        pick("代码");
         sendCode("retry");
         await screen.findByTestId("assistant-message");
 
-        pick("Code");
+        pick("代码");
 
         expect(screen.queryByText(EMPTY_STATE)).not.toBeInTheDocument();
       });
@@ -962,13 +962,13 @@ describe("SearchPage", () => {
       it("remembers the type for the pod across a remount", async () => {
         const { unmount } = render(<SearchPage />);
         await settle();
-        pick("Code");
+        pick("代码");
         unmount();
 
         render(<SearchPage />);
         await settle();
 
-        expect(radio("Code")).toHaveAttribute("aria-checked", "true");
+        expect(radio("代码")).toHaveAttribute("aria-checked", "true");
         sendCode("retry");
         await waitFor(() => expect(mockSearchCode).toHaveBeenCalled());
         expect(mockRecallKnowledge).not.toHaveBeenCalled();
@@ -981,7 +981,7 @@ describe("SearchPage", () => {
         setSearchType("instance-1", "code");
         const { rerender } = render(<SearchPage />);
         await settle();
-        expect(radio("Code")).toHaveAttribute("aria-checked", "true");
+        expect(radio("代码")).toHaveAttribute("aria-checked", "true");
 
         mockUseCogniInstance.mockReturnValue({
           cogniInstance: { fetch: jest.fn(), instanceId: "instance-2" },
@@ -990,7 +990,7 @@ describe("SearchPage", () => {
         rerender(<SearchPage />);
         await settle();
 
-        expect(radio("Text")).toHaveAttribute("aria-checked", "true");
+        expect(radio("文本")).toHaveAttribute("aria-checked", "true");
       });
 
       // A value from a past build (or a hand edit) must not decide which
@@ -999,14 +999,14 @@ describe("SearchPage", () => {
         setSearchType("instance-1", "HYBRID_COMPLETION");
         const first = render(<SearchPage />);
         await settle();
-        expect(radio("Text")).toHaveAttribute("aria-checked", "true");
+        expect(radio("文本")).toHaveAttribute("aria-checked", "true");
 
-        pick("Code");
+        pick("代码");
         first.unmount();
         render(<SearchPage />);
         await settle();
 
-        expect(radio("Code")).toHaveAttribute("aria-checked", "true");
+        expect(radio("代码")).toHaveAttribute("aria-checked", "true");
       });
     });
   });

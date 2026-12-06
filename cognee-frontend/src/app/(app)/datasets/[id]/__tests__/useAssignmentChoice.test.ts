@@ -74,7 +74,7 @@ describe("useAssignmentChoice", () => {
 
     expect(hook.result.current.selected).toBe("A");
     expect(onChanged).not.toHaveBeenCalled();
-    expect(mockShow).toHaveBeenCalledWith(expect.objectContaining({ title: "Prompt not confirmed", color: "red" }));
+    expect(mockShow).toHaveBeenCalledWith(expect.objectContaining({ title: "Prompt 未确认", color: "red" }));
   });
 
   // The older save failing late must not undo what the user chose after it.

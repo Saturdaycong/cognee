@@ -16,7 +16,7 @@ export interface ShareCandidate {
   label: string;
 }
 
-export const WORKSPACE_LABEL = "Everyone in the workspace";
+export const WORKSPACE_LABEL = "工作区中的所有人";
 
 export default function useShareCandidates(): ShareCandidate[] | null {
   const { cogniInstance } = useCogniInstance();

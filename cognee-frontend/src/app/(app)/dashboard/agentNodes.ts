@@ -114,19 +114,19 @@ export function agentStatusText(
     // "Now" is a claim that needs a fresh timestamp behind it. With none, or
     // an unparseable one, all that is known is that the server still reports
     // a running session, so that is all this says.
-    if (!lastSeenAt || Number.isNaN(lastSeenMs)) return { badge: "Live", detail: "running" };
+    if (!lastSeenAt || Number.isNaN(lastSeenMs)) return { badge: "在线", detail: "运行中" };
     const detail =
-      now.getTime() - lastSeenMs <= ACTIVE_NOW_MS ? "active now" : `running · last activity ${timeAgo(lastSeenAt)}`;
-    return { badge: "Live", detail };
+      now.getTime() - lastSeenMs <= ACTIVE_NOW_MS ? "当前活跃" : `运行中 · 上次活动 ${timeAgo(lastSeenAt)}`;
+    return { badge: "在线", detail };
   }
-  if (status === "connected") return { badge: "Connected", detail: lastSeenAt ? `last seen ${timeAgo(lastSeenAt)}` : null };
-  if (status === "unknown") return { badge: "Checking…", detail: null };
-  return { badge: "Not connected yet", detail: null };
+  if (status === "connected") return { badge: "已连接", detail: lastSeenAt ? `上次在线 ${timeAgo(lastSeenAt)}` : null };
+  if (status === "unknown") return { badge: "检查中…", detail: null };
+  return { badge: "尚未连接", detail: null };
 }
 
 /** `agentStatusText`, joined into the one-line sentence the graph's node
  *  tooltip shows. */
 export function agentStatusTooltip(status: NodeStatus, lastSeenAt: string | null, now: Date): string {
   const { badge, detail } = agentStatusText(status, lastSeenAt, now);
-  return detail ? `${badge}, ${detail}` : badge;
+  return detail ? `${badge}，${detail}` : badge;
 }

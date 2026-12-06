@@ -22,7 +22,7 @@ describe("saveAssignment", () => {
     await pending;
 
     expect(onSaved).toHaveBeenCalledTimes(1);
-    expect(mockShow).toHaveBeenCalledWith(expect.objectContaining({ title: "Prompt updated", color: "green", message: '"Contracts" now uses "Legal".' }));
+    expect(mockShow).toHaveBeenCalledWith(expect.objectContaining({ title: "Prompt 已更新", color: "green", message: '"Contracts" 现在使用 "Legal"。' }));
   });
 
   it("puts the previous choice back and says the save failed when it is not stored", async () => {
@@ -34,7 +34,7 @@ describe("saveAssignment", () => {
     expect(restore).toHaveBeenCalledTimes(1);
     expect(onSaved).not.toHaveBeenCalled();
     expect(mockShow).toHaveBeenCalledTimes(1);
-    expect(mockShow).toHaveBeenCalledWith(expect.objectContaining({ title: "Prompt not confirmed", color: "red" }));
+    expect(mockShow).toHaveBeenCalledWith(expect.objectContaining({ title: "Prompt 未确认", color: "red" }));
     expect(mockCaptureException).toHaveBeenCalledWith(expect.any(Error), expect.objectContaining({ datasetId: "ds-1", label: "Prompt" }));
   });
 });

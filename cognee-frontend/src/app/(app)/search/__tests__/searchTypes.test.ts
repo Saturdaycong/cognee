@@ -7,19 +7,19 @@ describe("searchTypes", () => {
 
   it("offers exactly the two types the page renders", () => {
     expect(SEARCH_TYPES.map((t) => t.id)).toEqual(["text", "code"]);
-    expect(SEARCH_TYPES.map((t) => t.label)).toEqual(["Text", "Code"]);
+    expect(SEARCH_TYPES.map((t) => t.label)).toEqual(["文本", "代码"]);
   });
 
   // Code is a name lookup, not a question, and the box is the same box — the
   // placeholder is the only thing that says so before the first search.
   it("tells the two apart by what to type", () => {
-    expect(searchTypeOption("text").placeholder).toMatch(/question/i);
-    expect(searchTypeOption("code").placeholder).toMatch(/function, class or file name/i);
+    expect(searchTypeOption("text").placeholder).toMatch(/提问/);
+    expect(searchTypeOption("code").placeholder).toMatch(/函数、类或文件名/);
   });
 
   it("gives each type starting points of its own", () => {
-    expect(searchTypeOption("code").suggestions).toContain("Show the architecture");
-    expect(searchTypeOption("text").suggestions).not.toContain("Show the architecture");
+    expect(searchTypeOption("code").suggestions).toContain("显示架构");
+    expect(searchTypeOption("text").suggestions).not.toContain("显示架构");
   });
 
   it.each(["text", "code"])("recognises %s as a stored id", (id) => {

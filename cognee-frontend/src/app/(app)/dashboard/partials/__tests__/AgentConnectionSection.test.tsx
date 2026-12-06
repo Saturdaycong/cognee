@@ -66,7 +66,7 @@ describe("AgentConnectionSection plugin-agent routing", () => {
 
     expect(onOpenAgentSetup).not.toHaveBeenCalled();
     expect(screen.getByRole("dialog")).toBeInTheDocument();
-    expect(screen.getByText("Connect Openclaw")).toBeInTheDocument();
+    expect(screen.getByText("连接 Openclaw")).toBeInTheDocument();
   });
 
   it("still opens its own inline popup for API / MCP", () => {
@@ -75,7 +75,7 @@ describe("AgentConnectionSection plugin-agent routing", () => {
     fireEvent.click(screen.getByRole("button", { name: /API \/ MCP/ }));
 
     expect(onOpenAgentSetup).not.toHaveBeenCalled();
-    expect(screen.getByText("Connect API / MCP")).toBeInTheDocument();
+    expect(screen.getByText("连接 API / MCP")).toBeInTheDocument();
   });
 
   it("still routes the upload card to onUploadClick, not AgentSetupModal", () => {
