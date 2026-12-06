@@ -10,7 +10,7 @@
   function applyTheme(isLight) {
     window._isLightMode = isLight;
     document.documentElement.classList.toggle('light', isLight);
-    btn.textContent = isLight ? 'Dark mode' : 'Light mode';
+    btn.textContent = isLight ? '深色模式' : '浅色模式';
     const tabBar = document.getElementById('view-tabs');
     if (tabBar) tabBar.style.background = isLight ? '#f5f5f5' : '#000000';
     if (window._requestGraphRedraw) window._requestGraphRedraw();

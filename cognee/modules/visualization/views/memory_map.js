@@ -81,7 +81,7 @@
     const docDefs = docsP.map(function (d) { return { id: d.id, name: d.name, chunks: d.chunks, pseudo: false }; });
     if (orphansP.length) {
       docDefs.push({
-        id: '__orphans__', name: 'Unattributed chunks', pseudo: true,
+        id: '__orphans__', name: '未归属分块', pseudo: true,
         chunks: orphansP.map(function (cid) { return { id: cid, chunk_index: null }; }),
       });
     }
@@ -109,7 +109,7 @@
       .map(function (g) { return { type_id: g.type_id, type_name: g.type_name, members: g.members, pseudo: false }; });
     if (ungroupedP.length) {
       groupDefs.push({
-        type_id: '__ungrouped__', type_name: 'Other entities', pseudo: true,
+        type_id: '__ungrouped__', type_name: '其他实体', pseudo: true,
         members: ungroupedP.map(function (id, i) { return { id: id, important: i < 8 }; }),
       });
     }
@@ -196,10 +196,10 @@
     }
 
     lay.bands = [
-      { x: 0, w: DOC_W, label: 'Documents', sub: docsP.length + (orphansP.length ? ' + orphans' : '') },
-      { x: ENT_X0, w: entBandW || ENT_W, label: 'Entities', sub: String(groupDefs.length) + ' types' },
-      { x: SUM_X, w: SUM_W, label: 'Summaries', sub: String(sumsP.length) },
-      { x: CTX_X, w: CTX_W, label: 'Global context', sub: ctxP ? String((ctxP.buckets || []).length) : 'none yet' },
+      { x: 0, w: DOC_W, label: '文档', sub: docsP.length + (orphansP.length ? ' + 孤立' : '') },
+      { x: ENT_X0, w: entBandW || ENT_W, label: '实体', sub: String(groupDefs.length) + ' 种类型' },
+      { x: SUM_X, w: SUM_W, label: '摘要', sub: String(sumsP.length) },
+      { x: CTX_X, w: CTX_W, label: '全局上下文', sub: ctxP ? String((ctxP.buckets || []).length) : '暂无' },
     ];
     lay.width = CTX_X + CTX_W;
     lay.height = Math.max(docColH, entColH, sumColH, ctxColH);
@@ -320,7 +320,7 @@
         gp.append('rect').attr('class', 'mm-box')
           .attr('x', grp.pill.x).attr('y', grp.pill.y).attr('width', grp.pill.w).attr('height', grp.pill.h).attr('rx', 8);
         gp.append('text').attr('x', grp.pill.x + grp.pill.w / 2).attr('y', grp.pill.y + grp.pill.h / 2 + 3.5)
-          .attr('text-anchor', 'middle').text('+' + grp.pill.count + ' more');
+          .attr('text-anchor', 'middle').text('+' + grp.pill.count + ' 更多');
       }
     });
 
@@ -331,7 +331,7 @@
       gs.append('rect').attr('class', 'mm-box')
         .attr('x', s.x).attr('y', s.y).attr('width', s.w).attr('height', s.h).attr('rx', 7);
       gs.append('text').attr('class', 'mm-sub')
-        .attr('x', s.x + 9).attr('y', s.y + 16).text('Summary');
+        .attr('x', s.x + 9).attr('y', s.y + 16).text('摘要');
       gs.append('text').attr('x', s.x + 9).attr('y', s.y + 33).text(trunc(n.text || n.name || s.id, 32));
     });
 
@@ -340,7 +340,7 @@
       const ge = gMain.append('g').attr('class', 'mm-ctx-empty');
       ge.append('rect').attr('x', L.ctxEmpty.x).attr('y', L.ctxEmpty.y)
         .attr('width', L.ctxEmpty.w).attr('height', L.ctxEmpty.h).attr('rx', 8);
-      ['No global context yet.', 'Global-context indexing runs', 'will appear here.'].forEach(function (line, i) {
+      ['暂无全局上下文。', '全局上下文索引运行后', '将显示在这里。'].forEach(function (line, i) {
         ge.append('text').attr('x', L.ctxEmpty.x + L.ctxEmpty.w / 2).attr('y', L.ctxEmpty.y + 40 + i * 16)
           .attr('text-anchor', 'middle').text(line);
       });
@@ -351,7 +351,7 @@
         .attr('x', b.x).attr('y', b.y).attr('width', b.w).attr('height', b.h).attr('rx', 7);
       gb.append('text').attr('class', 'mm-sub')
         .attr('x', b.x + 9).attr('y', b.y + 16)
-        .text(b.isRoot ? 'Context root' : 'Bucket' + (b.level != null ? ' · level ' + b.level : ''));
+        .text(b.isRoot ? '上下文根' : '分桶' + (b.level != null ? ' · 层级 ' + b.level : ''));
       gb.append('text').attr('x', b.x + 9).attr('y', b.y + 33).text(trunc(nameOf(b.id), 30));
     });
 
@@ -473,7 +473,7 @@
     rail.innerHTML = '';
     const lbl = document.createElement('span');
     lbl.className = 'mm-rail-label';
-    lbl.textContent = 'Timeline';
+    lbl.textContent = '时间线';
     rail.appendChild(lbl);
     railItems.forEach(function (item, i) {
       const btn = document.createElement('button');
@@ -481,18 +481,18 @@
         (item.kind === 'search' ? ' mm-rail-search' : item.kind === 'improve' ? ' mm-rail-improve' : '');
       if (item.kind === 'run') {
         btn.innerHTML = '<span>' + esc(trunc(item.run.label, 20)) + '</span>' +
-          '<span class="t">' + esc(fmtT(item.run.t0)) + ' · ' + item.run.node_count + ' nodes</span>';
-        btn.title = 'Show memory state after this run';
+          '<span class="t">' + esc(fmtT(item.run.t0)) + ' · ' + item.run.node_count + ' 个节点</span>';
+        btn.title = '显示此次运行后的记忆状态';
         btn.addEventListener('click', function () { applyRun(item.run.index, i); openRunPanel(item.run); });
       } else if (item.kind === 'improve') {
         const rating = item.search.rating;
-        const stars = rating != null ? '★' + rating : 'feedback';
-        btn.innerHTML = '<span>↑ improve · ' + esc(stars) + '</span>' +
+        const stars = rating != null ? '★' + rating : '反馈';
+        btn.innerHTML = '<span>↑ 改进 · ' + esc(stars) + '</span>' +
           '<span class="t">' + esc(trunc(item.search.question || '', 22)) + '</span>';
-        btn.title = 'Feedback reinforcement: ' + (item.search.question || '');
+        btn.title = '反馈强化：' + (item.search.question || '');
         btn.addEventListener('click', function () { applyImprove(item.search, i); });
       } else {
-        btn.innerHTML = '<span>⌕ ' + esc(trunc(item.search.question || 'search', 24)) + '</span>' +
+        btn.innerHTML = '<span>⌕ ' + esc(trunc(item.search.question || '搜索', 24)) + '</span>' +
           '<span class="t">' + esc(item.search.time || '') + '</span>';
         btn.title = item.search.question || '';
         btn.addEventListener('click', function () { applySearch(item.search, i); });
@@ -553,17 +553,17 @@
     const nEnt = entSet.size;
     const nChunks = Object.keys(L.cellRect).length;
     const nCtx = L.ctxBoxes.length;
-    const base = docsP.length + ' documents · ' + nChunks + ' chunks · ' +
-      nEnt + ' entities · ' + sumsP.length + ' summaries' +
-      (nCtx ? ' · ' + nCtx + ' context' : '');
+    const base = docsP.length + ' 个文档 · ' + nChunks + ' 个分块 · ' +
+      nEnt + ' 个实体 · ' + sumsP.length + ' 个摘要' +
+      (nCtx ? ' · ' + nCtx + ' 个上下文' : '');
     if (activeSearch) {
-      el.textContent = base + ' — spotlighting retrieval: “' + trunc(activeSearch.question || '', 60) + '”';
+      el.textContent = base + ' — 正在高亮检索结果：“' + trunc(activeSearch.question || '', 60) + '”';
     } else if (visibleSet) {
       const run = timelineP[currentRunIdx] || {};
-      el.textContent = base + ' — state as of ' + (run.label || 'run') + ' (' + fmtT(run.t1) + '), ' +
-        visibleSet.size + ' elements';
+      el.textContent = base + ' — 截至 ' + (run.label || '运行') + '（' + fmtT(run.t1) + '）的状态，共 ' +
+        visibleSet.size + ' 个元素';
     } else {
-      el.textContent = base + ' — current state';
+      el.textContent = base + ' — 当前状态';
     }
   }
 
@@ -690,7 +690,7 @@
   const panelEl = function () { return document.getElementById('memory-side-panel'); };
   function showPanel(html) {
     const p = panelEl();
-    p.innerHTML = '<div class="si-close" title="Close">×</div>' + html;
+    p.innerHTML = '<div class="si-close" title="关闭">×</div>' + html;
     p.style.display = 'block';
     p.querySelector('.si-close').addEventListener('click', function () { hidePanel(); clearSelection(); });
     p.querySelectorAll('[data-goto]').forEach(function (chip) {
@@ -709,7 +709,7 @@
     ids.slice(0, lim).forEach(function (id) {
       html += '<span class="si-chip si-chip-link" data-goto="' + esc(id) + '">' + esc(trunc(nameOf(id), 28)) + '</span>';
     });
-    if (ids.length > lim) html += '<span class="si-more">+' + (ids.length - lim) + ' more</span>';
+    if (ids.length > lim) html += '<span class="si-more">+' + (ids.length - lim) + ' 更多</span>';
     return html + '</div>';
   }
   function heading(t) { return '<div class="si-heading">' + esc(t) + '</div>'; }
@@ -721,11 +721,11 @@
     const n = nodeOf(id);
     const doc = L.docs.find(function (d) { return d.id === id; });
     showPanel(
-      title('Document', n.name || id) +
-      row('MIME type', n.mime_type) +
-      row('Chunks', doc ? doc.cells.length : '') +
-      row('Created', fmtT(n.t_created)) +
-      row('Location', trunc(n.raw_data_location, 70))
+      title('文档', n.name || id) +
+      row('MIME 类型', n.mime_type) +
+      row('分块', doc ? doc.cells.length : '') +
+      row('创建时间', fmtT(n.t_created)) +
+      row('位置', trunc(n.raw_data_location, 70))
     );
   }
 
@@ -736,13 +736,13 @@
     const ents = chunkEntities[id] || [];
     const sums = summariesByChunk[id] || [];
     showPanel(
-      title('Chunk' + (n.chunk_index != null ? ' #' + n.chunk_index : ''), doc ? doc.name : (n.name || id)) +
+      title('分块' + (n.chunk_index != null ? ' #' + n.chunk_index : ''), doc ? doc.name : (n.name || id)) +
       (n.text ? '<div class="mm-panel-text">' + esc(trunc(n.text, 400)) + '</div>' : '') +
-      row('Size', n.chunk_size) +
-      row('Cut type', n.cut_type) +
-      row('Created', fmtT(n.t_created)) +
-      (ents.length ? heading('Entities (' + ents.length + ')') + chips(ents) : '') +
-      (sums.length ? heading('Summaries') + chips(sums) : '')
+      row('大小', n.chunk_size) +
+      row('切分类型', n.cut_type) +
+      row('创建时间', fmtT(n.t_created)) +
+      (ents.length ? heading('实体 (' + ents.length + ')') + chips(ents) : '') +
+      (sums.length ? heading('摘要') + chips(sums) : '')
     );
   }
 
@@ -751,21 +751,21 @@
     const rels = entitySemantic[id] || [];
     let relHtml = '';
     if (rels.length) {
-      relHtml = heading('Relations (' + rels.length + ')');
+      relHtml = heading('关系 (' + rels.length + ')');
       rels.slice(0, 15).forEach(function (r) {
         relHtml += '<div class="si-rel"><span class="si-rel-name">' + esc(trunc(r.rel, 26)) + '</span>' +
           '<span class="si-rel-to si-chip-link" data-goto="' + esc(r.other) + '">' + esc(trunc(nameOf(r.other), 24)) + '</span></div>';
       });
-      if (rels.length > 15) relHtml += '<div class="si-more">+' + (rels.length - 15) + ' more</div>';
+      if (rels.length > 15) relHtml += '<div class="si-more">+' + (rels.length - 15) + ' 更多</div>';
     }
     const srcChunks = entityChunks[id] || [];
     showPanel(
-      title(entityGroupName[id] || 'Entity', n.name || id) +
+      title(entityGroupName[id] || '实体', n.name || id) +
       (n.description ? '<div class="mm-panel-text">' + esc(trunc(n.description, 320)) + '</div>' : '') +
-      row('Degree', n.degree) +
-      row('Created', fmtT(n.t_created)) +
+      row('度数', n.degree) +
+      row('创建时间', fmtT(n.t_created)) +
       weightRows(n) +
-      (srcChunks.length ? heading('Source chunks') + chips(srcChunks) : '') +
+      (srcChunks.length ? heading('来源分块') + chips(srcChunks) : '') +
       relHtml
     );
   }
@@ -777,11 +777,11 @@
     let html = '';
     if (typeof n.feedback_weight === 'number') {
       const drift = n.feedback_weight - 0.5;
-      const tag = Math.abs(drift) < 0.005 ? '' : drift > 0 ? ' · reinforced' : ' · weakened';
-      html += row('Feedback weight', n.feedback_weight.toFixed(3) + tag);
+      const tag = Math.abs(drift) < 0.005 ? '' : drift > 0 ? ' · 强化' : ' · 弱化';
+      html += row('反馈权重', n.feedback_weight.toFixed(3) + tag);
     }
     if (typeof n.importance_weight === 'number' && n.importance_weight !== 0.5) {
-      html += row('Importance weight', n.importance_weight.toFixed(3));
+      html += row('重要性权重', n.importance_weight.toFixed(3));
     }
     return html;
   }
@@ -789,9 +789,9 @@
   function openGroupPanel(grp) {
     clearSelection();
     showPanel(
-      title('Entity type', grp.type_name) +
-      row('Members', grp.memberIds.length) +
-      heading('Members') + chips(grp.memberIds, 40)
+      title('实体类型', grp.type_name) +
+      row('成员', grp.memberIds.length) +
+      heading('成员') + chips(grp.memberIds, 40)
     );
   }
 
@@ -799,11 +799,11 @@
     const n = nodeOf(id);
     const s = L.sums.find(function (x) { return x.id === id; });
     showPanel(
-      title('Summary', n.name || 'TextSummary') +
+      title('摘要', n.name || 'TextSummary') +
       (n.text ? '<div class="mm-panel-text">' + esc(n.text) + '</div>' : '') +
-      row('Created', fmtT(n.t_created)) +
-      (s && s.chunk_ids.length ? heading('Source chunks') + chips(s.chunk_ids) : '') +
-      (s && s.bucket_id ? heading('Context bucket') + chips([s.bucket_id]) : '')
+      row('创建时间', fmtT(n.t_created)) +
+      (s && s.chunk_ids.length ? heading('来源分块') + chips(s.chunk_ids) : '') +
+      (s && s.bucket_id ? heading('上下文分桶') + chips([s.bucket_id]) : '')
     );
   }
 
@@ -811,11 +811,11 @@
     const n = nodeOf(id);
     const b = L.ctxBoxes.find(function (x) { return x.id === id; });
     showPanel(
-      title(b && b.isRoot ? 'Context root' : 'Context bucket', n.name || id) +
+      title(b && b.isRoot ? '上下文根' : '上下文分桶', n.name || id) +
       (n.text ? '<div class="mm-panel-text">' + esc(trunc(n.text, 400)) + '</div>' : '') +
-      row('Level', b ? b.level : n.level) +
-      row('Children', b ? b.child_ids.length : '') +
-      (b && b.child_ids.length ? heading('Children') + chips(b.child_ids) : '')
+      row('层级', b ? b.level : n.level) +
+      row('子项', b ? b.child_ids.length : '') +
+      (b && b.child_ids.length ? heading('子项') + chips(b.child_ids) : '')
     );
   }
 
@@ -828,11 +828,11 @@
     let breakdown = '';
     Object.keys(byStage).sort().forEach(function (s) { breakdown += row(s, byStage[s]); });
     showPanel(
-      title('Run event', run.label) +
-      row('Started', fmtT(run.t0)) +
-      row('Finished', fmtT(run.t1)) +
-      row('Nodes added', run.node_count) +
-      heading('By stage') + breakdown
+      title('运行事件', run.label) +
+      row('开始', fmtT(run.t0)) +
+      row('结束', fmtT(run.t1)) +
+      row('新增节点', run.node_count) +
+      heading('按阶段') + breakdown
     );
   }
 
@@ -846,13 +846,13 @@
     Object.keys(byStage).sort().forEach(function (s) { counts += row(s, byStage[s]); });
     const chunksRetrieved = (evt.node_ids || []).filter(function (id) { return stageOf(id) === 'chunk'; });
     showPanel(
-      title('Search', evt.question || '') +
-      (evt.answer ? heading('Answer') + '<div class="mm-panel-text">' + esc(trunc(evt.answer, 600)) + '</div>' : '') +
-      row('Time', evt.time) +
-      row('Retrieved elements', (evt.node_ids || []).length) +
-      row('Retrieved edges', (evt.edge_ids || []).length) +
-      (counts ? heading('Retrieved by stage') + counts : '') +
-      (chunksRetrieved.length ? heading('Retrieved chunks') + chips(chunksRetrieved) : '')
+      title('搜索', evt.question || '') +
+      (evt.answer ? heading('回答') + '<div class="mm-panel-text">' + esc(trunc(evt.answer, 600)) + '</div>' : '') +
+      row('时间', evt.time) +
+      row('检索到的元素', (evt.node_ids || []).length) +
+      row('检索到的边', (evt.edge_ids || []).length) +
+      (counts ? heading('按阶段统计的检索结果') + counts : '') +
+      (chunksRetrieved.length ? heading('检索到的分块') + chips(chunksRetrieved) : '')
     );
   }
 
@@ -865,17 +865,17 @@
     let counts = '';
     Object.keys(byStage).sort().forEach(function (s) { counts += row(s, byStage[s]); });
     const rating = evt.rating;
-    const valence = rating == null || rating === 3 ? 'neutral'
-      : rating >= 4 ? 'reinforced (weights up)' : 'weakened (weights down)';
+    const valence = rating == null || rating === 3 ? '中性'
+      : rating >= 4 ? '强化（权重上升）' : '弱化（权重下降）';
     showPanel(
-      title('Improve', evt.question || 'feedback') +
-      row('Rating', rating != null ? rating + ' / 5' : '—') +
-      row('Effect', valence) +
-      row('Weights applied', evt.applied ? 'yes' : 'pending (run improve with this session)') +
-      row('Time', evt.time) +
-      (evt.feedback_text ? heading('Feedback') + '<div class="mm-panel-text">' + esc(trunc(evt.feedback_text, 400)) + '</div>' : '') +
-      row('Elements touched', (evt.node_ids || []).length) +
-      (counts ? heading('Touched by stage') + counts : '')
+      title('改进', evt.question || '反馈') +
+      row('评分', rating != null ? rating + ' / 5' : '—') +
+      row('效果', valence) +
+      row('权重已应用', evt.applied ? '是' : '待处理（使用此会话运行 improve）') +
+      row('时间', evt.time) +
+      (evt.feedback_text ? heading('反馈') + '<div class="mm-panel-text">' + esc(trunc(evt.feedback_text, 400)) + '</div>' : '') +
+      row('涉及的元素', (evt.node_ids || []).length) +
+      (counts ? heading('按阶段统计的涉及元素') + counts : '')
     );
   }
 

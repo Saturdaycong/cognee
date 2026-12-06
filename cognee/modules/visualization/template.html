@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cognee Knowledge Graph</title>
+<title>Cognee 知识图谱</title>
 <script src="https://d3js.org/d3.v7.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -158,13 +158,13 @@ canvas:active{cursor:grabbing}
 <body>
 
 <div id="view-tabs" style="position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:1100;display:flex;gap:2px;align-items:center;background:var(--bg);border:1px solid var(--border);border-top:none;border-radius:0 0 8px 8px;padding:2px 6px;">
-  <button class="tab-btn active" data-view="graph" style="background:#1F9E6E;color:#fff;border:none;padding:6px 18px;border-radius:6px 6px 0 0;cursor:pointer;font-size:12px;font-weight:600;">Graph</button>
-  <button class="tab-btn" data-view="schema" style="background:transparent;color:var(--text2);border:none;padding:6px 18px;border-radius:6px 6px 0 0;cursor:pointer;font-size:12px;font-weight:600;">Schema</button>
-  <button class="tab-btn" data-view="memory" style="background:transparent;color:var(--text2);border:none;padding:6px 18px;border-radius:6px 6px 0 0;cursor:pointer;font-size:12px;font-weight:600;">Memory</button>
-  <button class="tab-btn" data-view="semantic" style="background:transparent;color:var(--text2);border:none;padding:6px 18px;border-radius:6px 6px 0 0;cursor:pointer;font-size:12px;font-weight:600;">Semantic</button>
+  <button class="tab-btn active" data-view="graph" style="background:#1F9E6E;color:#fff;border:none;padding:6px 18px;border-radius:6px 6px 0 0;cursor:pointer;font-size:12px;font-weight:600;">图谱</button>
+  <button class="tab-btn" data-view="schema" style="background:transparent;color:var(--text2);border:none;padding:6px 18px;border-radius:6px 6px 0 0;cursor:pointer;font-size:12px;font-weight:600;">模式</button>
+  <button class="tab-btn" data-view="memory" style="background:transparent;color:var(--text2);border:none;padding:6px 18px;border-radius:6px 6px 0 0;cursor:pointer;font-size:12px;font-weight:600;">记忆</button>
+  <button class="tab-btn" data-view="semantic" style="background:transparent;color:var(--text2);border:none;padding:6px 18px;border-radius:6px 6px 0 0;cursor:pointer;font-size:12px;font-weight:600;">语义</button>
 </div>
 
-<button id="theme-toggle" style="position:fixed;top:12px;right:20px;z-index:1200;background:var(--bg2);border:1px solid var(--border);cursor:pointer;font-size:12px;padding:6px 14px;border-radius:8px;color:var(--text);font-family:inherit;font-weight:500;transition:all 0.15s;">Dark mode</button>
+<button id="theme-toggle" style="position:fixed;top:12px;right:20px;z-index:1200;background:var(--bg2);border:1px solid var(--border);cursor:pointer;font-size:12px;padding:6px 14px;border-radius:8px;color:var(--text);font-family:inherit;font-weight:500;transition:all 0.15s;">深色模式</button>
 
 <div id="graph-view">
 <div id="header">
@@ -176,26 +176,26 @@ canvas:active{cursor:grabbing}
 
 <div id="search-box">
   <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-  <input type="text" id="search-input" placeholder="Search nodes... (Enter jumps to match)" autocomplete="off" spellcheck="false">
+  <input type="text" id="search-input" placeholder="搜索节点...（回车跳转到匹配项）" autocomplete="off" spellcheck="false">
   <span id="search-count"></span>
 </div>
 
 <div id="controls">
-  <button class="ctrl-btn active" data-labelbudget="key" title="Labels: landmark nodes + high-importance entities">Key</button>
-  <button class="ctrl-btn" data-labelbudget="all" title="Labels: every node">All</button>
-  <button class="ctrl-btn" data-labelbudget="off" title="Labels: hidden (hover to peek)">Off</button>
+  <button class="ctrl-btn active" data-labelbudget="key" title="标签：地标节点 + 高重要性实体">关键</button>
+  <button class="ctrl-btn" data-labelbudget="all" title="标签：每个节点">全部</button>
+  <button class="ctrl-btn" data-labelbudget="off" title="标签：隐藏（悬停查看）">关闭</button>
   <div class="ctrl-sep"></div>
-  <button class="ctrl-btn active" data-layout="story" title="Story: fixed pipeline columns (Documents &rarr; Chunks &rarr; Entities &rarr; Types &rarr; Summaries). Nodes stay pinned in a readable grid.">Story</button>
-  <button class="ctrl-btn" data-layout="ranked" title="Flow: columns by processing order; vertical position settles by connectivity, so related nodes drift together.">Flow</button>
-  <button class="ctrl-btn" data-layout="organic" title="Force: no columns &mdash; a physics simulation pulls connected nodes together so clusters emerge. Drag nodes to rearrange.">Force</button>
+  <button class="ctrl-btn active" data-layout="story" title="故事：固定的流水线列（文档 &rarr; 分块 &rarr; 实体 &rarr; 类型 &rarr; 摘要）。节点在可读的网格中保持固定。">故事</button>
+  <button class="ctrl-btn" data-layout="ranked" title="流程：按处理顺序分列；垂直位置由连通性决定，相关节点会聚拢在一起。">流程</button>
+  <button class="ctrl-btn" data-layout="organic" title="力导向：无分列 &mdash; 物理模拟将相连节点拉近，从而形成聚类。可拖动节点重新排布。">力导向</button>
   <div class="ctrl-sep"></div>
-  <button class="ctrl-btn active" data-colorby="type" title="Color by node type">Type</button>
-  <button class="ctrl-btn" data-colorby="nodeset" title="Color by source node set">Node set</button>
-  <button class="ctrl-btn" data-colorby="user" title="Color by source user">User</button>
+  <button class="ctrl-btn active" data-colorby="type" title="按节点类型着色">类型</button>
+  <button class="ctrl-btn" data-colorby="nodeset" title="按来源节点集着色">节点集</button>
+  <button class="ctrl-btn" data-colorby="user" title="按来源用户着色">用户</button>
   <div class="ctrl-sep"></div>
-  <button class="ctrl-btn" id="btn-zoom-out" title="Zoom out (-)">&#x2212;</button>
-  <button class="ctrl-btn" id="btn-zoom-in" title="Zoom in (+)">+</button>
-  <button class="ctrl-btn" id="btn-fit" title="Fit to view (F)">Fit</button>
+  <button class="ctrl-btn" id="btn-zoom-out" title="缩小 (-)">&#x2212;</button>
+  <button class="ctrl-btn" id="btn-zoom-in" title="放大 (+)">+</button>
+  <button class="ctrl-btn" id="btn-fit" title="适应视图 (F)">适应</button>
 </div>
 <!-- Legacy data-layer buttons (Nodes/Edges/Labels/Heatmap/Type Clouds)
      removed for simplicity. The label visibility is fully controlled by
@@ -209,7 +209,7 @@ canvas:active{cursor:grabbing}
 <div id="legend"></div>
 
 <div id="loading-overlay">
-  <div id="loading-text">Laying out graph...</div>
+  <div id="loading-text">正在布局图谱...</div>
   <div id="loading-bar-bg"><div id="loading-bar"></div></div>
   <div id="loading-stats"></div>
 </div>
@@ -228,19 +228,19 @@ canvas:active{cursor:grabbing}
     <svg id="schema-svg" style="display:block;width:100%;height:100%;cursor:grab;"></svg>
   </div>
   <div id="schema-zoom" style="position:absolute;left:20px;bottom:20px;z-index:6;display:flex;gap:4px;background:#fff;border:1px solid #E6E8EB;border-radius:10px;padding:4px;box-shadow:0 2px 8px rgba(16,24,40,0.10);">
-    <button id="schema-zoom-out" title="Zoom out" style="width:30px;height:30px;border:none;background:transparent;border-radius:7px;cursor:pointer;font-size:18px;color:#4A5568;">&minus;</button>
-    <button id="schema-zoom-in" title="Zoom in" style="width:30px;height:30px;border:none;background:transparent;border-radius:7px;cursor:pointer;font-size:18px;color:#4A5568;">+</button>
-    <button id="schema-zoom-fit" title="Fit to view" style="height:30px;padding:0 12px;border:none;background:transparent;border-radius:7px;cursor:pointer;font-size:12px;font-weight:600;color:#4A5568;">Fit</button>
+    <button id="schema-zoom-out" title="缩小" style="width:30px;height:30px;border:none;background:transparent;border-radius:7px;cursor:pointer;font-size:18px;color:#4A5568;">&minus;</button>
+    <button id="schema-zoom-in" title="放大" style="width:30px;height:30px;border:none;background:transparent;border-radius:7px;cursor:pointer;font-size:18px;color:#4A5568;">+</button>
+    <button id="schema-zoom-fit" title="适应视图" style="height:30px;padding:0 12px;border:none;background:transparent;border-radius:7px;cursor:pointer;font-size:12px;font-weight:600;color:#4A5568;">适应</button>
   </div>
-  <button id="schema-ops-toggle" title="Show how operations (cognify, memify, improve, forget) transform the schema" style="position:absolute;left:20px;bottom:62px;z-index:6;background:#fff;border:1px solid #E6E8EB;border-radius:10px;padding:7px 14px;cursor:pointer;font-size:12px;font-weight:600;color:#4A5568;box-shadow:0 2px 8px rgba(16,24,40,0.10);">Transformations</button>
+  <button id="schema-ops-toggle" title="显示操作（cognify、memify、improve、forget）如何转换模式" style="position:absolute;left:20px;bottom:62px;z-index:6;background:#fff;border:1px solid #E6E8EB;border-radius:10px;padding:7px 14px;cursor:pointer;font-size:12px;font-weight:600;color:#4A5568;box-shadow:0 2px 8px rgba(16,24,40,0.10);">转换</button>
   <div id="schema-legend" style="display:none;position:absolute;left:20px;bottom:106px;z-index:6;background:#fff;border:1px solid #E6E8EB;border-radius:10px;padding:10px 13px;box-shadow:0 2px 8px rgba(16,24,40,0.10);font-size:11px;color:#4A5568;line-height:1.7;">
-    <div style="font-weight:700;color:#1A1F36;margin-bottom:4px;">Operation impact</div>
-    <div><span style="color:#1F9E6E;font-size:14px;">&#9679;</span> produces &nbsp;&nbsp;<span style="color:#2F80ED;font-size:14px;">&#9679;</span> enriches</div>
-    <div><span style="color:#F2994A;font-size:14px;">&#9679;</span> modifies &nbsp;&nbsp;<span style="color:#EB5757;font-size:14px;">&#9679;</span> removes</div>
-    <div style="margin-top:4px;color:#8792A2;">Click an operation to trace its impact.</div>
+    <div style="font-weight:700;color:#1A1F36;margin-bottom:4px;">操作影响</div>
+    <div><span style="color:#1F9E6E;font-size:14px;">&#9679;</span> 生成 &nbsp;&nbsp;<span style="color:#2F80ED;font-size:14px;">&#9679;</span> 丰富</div>
+    <div><span style="color:#F2994A;font-size:14px;">&#9679;</span> 修改 &nbsp;&nbsp;<span style="color:#EB5757;font-size:14px;">&#9679;</span> 移除</div>
+    <div style="margin-top:4px;color:#8792A2;">点击操作以追踪其影响。</div>
   </div>
   <div id="schema-empty" style="display:none;position:absolute;inset:0;align-items:center;justify-content:center;">
-    <div style="color:#8792A2;text-align:center;font-size:16px;">No schema configured for this dataset.</div>
+    <div style="color:#8792A2;text-align:center;font-size:16px;">该数据集未配置模式。</div>
   </div>
   <div id="schema-side-panel" style="display:none;position:absolute;top:104px;right:0;bottom:0;width:344px;background:#FFFFFF;border-left:1px solid #E6E8EB;box-shadow:-12px 0 32px rgba(16,24,40,0.08);padding:26px 24px;overflow-y:auto;z-index:5;">
     <!-- PR3: schema type details (count, sample chips, relationships) render here -->
@@ -256,11 +256,11 @@ canvas:active{cursor:grabbing}
     <svg id="memory-svg"></svg>
   </div>
   <div id="memory-zoom">
-    <button id="memory-zoom-out" title="Zoom out">&minus;</button>
-    <button id="memory-zoom-in" title="Zoom in">+</button>
-    <button id="memory-zoom-fit" title="Fit to view">Fit</button>
+    <button id="memory-zoom-out" title="缩小">&minus;</button>
+    <button id="memory-zoom-in" title="放大">+</button>
+    <button id="memory-zoom-fit" title="适应视图">适应</button>
   </div>
-  <div id="memory-empty"><div>No memory content to map yet. Run <b>cognify</b> first.</div></div>
+  <div id="memory-empty"><div>暂无可映射的记忆内容。请先运行 <b>cognify</b>。</div></div>
   <div id="memory-side-panel"></div>
   <div id="memory-timeline"></div>
 </div>
@@ -274,18 +274,18 @@ canvas:active{cursor:grabbing}
     <div id="semantic-status" style="font-size:13px;color:var(--text2);"></div>
     <div id="semantic-controls" style="margin-left:auto;display:flex;gap:16px;align-items:center;">
       <div id="semantic-recall-wrap" style="display:flex;gap:6px;align-items:center;">
-        <select id="semantic-recall" title="Overlay a recall query's retrieved nodes" style="background:var(--surface);color:var(--text);border:1px solid var(--border);padding:5px 8px;border-radius:6px;cursor:pointer;font-size:12px;max-width:200px;">
-          <option value="">Recall overlay: off</option>
+        <select id="semantic-recall" title="叠加召回查询检索到的节点" style="background:var(--surface);color:var(--text);border:1px solid var(--border);padding:5px 8px;border-radius:6px;cursor:pointer;font-size:12px;max-width:200px;">
+          <option value="">召回叠加：关闭</option>
         </select>
         <span id="semantic-recall-note" style="font-size:11px;color:var(--text2);"></span>
       </div>
       <div style="display:flex;gap:4px;">
-        <button class="sem-layout-btn active" data-layout="semantic" style="background:var(--accent);color:#fff;border:none;padding:5px 12px;border-radius:6px;cursor:pointer;font-size:12px;font-weight:600;">Semantic</button>
-        <button class="sem-layout-btn" data-layout="structural" style="background:var(--surface);color:var(--text2);border:1px solid var(--border);padding:5px 12px;border-radius:6px;cursor:pointer;font-size:12px;font-weight:600;">Structural</button>
+        <button class="sem-layout-btn active" data-layout="semantic" style="background:var(--accent);color:#fff;border:none;padding:5px 12px;border-radius:6px;cursor:pointer;font-size:12px;font-weight:600;">语义</button>
+        <button class="sem-layout-btn" data-layout="structural" style="background:var(--surface);color:var(--text2);border:1px solid var(--border);padding:5px 12px;border-radius:6px;cursor:pointer;font-size:12px;font-weight:600;">结构</button>
       </div>
       <div style="display:flex;gap:4px;">
-        <button class="sem-color-btn active" data-colorby="cluster" style="background:var(--accent);color:#fff;border:none;padding:5px 12px;border-radius:6px;cursor:pointer;font-size:12px;font-weight:600;">Cluster</button>
-        <button class="sem-color-btn" data-colorby="type" style="background:var(--surface);color:var(--text2);border:1px solid var(--border);padding:5px 12px;border-radius:6px;cursor:pointer;font-size:12px;font-weight:600;">Type</button>
+        <button class="sem-color-btn active" data-colorby="cluster" style="background:var(--accent);color:#fff;border:none;padding:5px 12px;border-radius:6px;cursor:pointer;font-size:12px;font-weight:600;">聚类</button>
+        <button class="sem-color-btn" data-colorby="type" style="background:var(--surface);color:var(--text2);border:1px solid var(--border);padding:5px 12px;border-radius:6px;cursor:pointer;font-size:12px;font-weight:600;">类型</button>
       </div>
     </div>
   </div>
@@ -293,14 +293,14 @@ canvas:active{cursor:grabbing}
     <svg id="semantic-svg" style="display:block;width:100%;height:100%;cursor:grab;"></svg>
   </div>
   <div id="semantic-zoom" style="position:absolute;left:20px;bottom:20px;z-index:6;display:flex;gap:4px;background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:4px;">
-    <button id="semantic-zoom-out" title="Zoom out" style="width:30px;height:30px;border:none;background:transparent;border-radius:7px;cursor:pointer;font-size:18px;color:var(--text2);">&minus;</button>
-    <button id="semantic-zoom-in" title="Zoom in" style="width:30px;height:30px;border:none;background:transparent;border-radius:7px;cursor:pointer;font-size:18px;color:var(--text2);">+</button>
-    <button id="semantic-zoom-fit" title="Fit to view" style="height:30px;padding:0 12px;border:none;background:transparent;border-radius:7px;cursor:pointer;font-size:12px;font-weight:600;color:var(--text2);">Fit</button>
+    <button id="semantic-zoom-out" title="缩小" style="width:30px;height:30px;border:none;background:transparent;border-radius:7px;cursor:pointer;font-size:18px;color:var(--text2);">&minus;</button>
+    <button id="semantic-zoom-in" title="放大" style="width:30px;height:30px;border:none;background:transparent;border-radius:7px;cursor:pointer;font-size:18px;color:var(--text2);">+</button>
+    <button id="semantic-zoom-fit" title="适应视图" style="height:30px;padding:0 12px;border:none;background:transparent;border-radius:7px;cursor:pointer;font-size:12px;font-weight:600;color:var(--text2);">适应</button>
   </div>
   <div id="semantic-legend" style="position:absolute;right:20px;bottom:20px;z-index:6;max-height:40%;overflow-y:auto;background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:10px 13px;font-size:11px;color:var(--text2);line-height:1.7;"></div>
   <div id="semantic-panel" style="display:none;position:absolute;top:100px;right:0;bottom:0;width:320px;background:var(--bg2);border-left:1px solid var(--border);box-shadow:-12px 0 32px rgba(0,0,0,0.25);padding:22px 22px;overflow-y:auto;z-index:7;color:var(--text);"></div>
   <div id="semantic-empty" style="display:none;position:absolute;inset:0;align-items:center;justify-content:center;color:var(--text2);font-size:14px;">
-    <div>No embeddings to map yet. Run <b>cognify</b> first.</div>
+    <div>暂无可映射的向量。请先运行 <b>cognify</b>。</div>
   </div>
 </div>
 <style>

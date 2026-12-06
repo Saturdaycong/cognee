@@ -9,7 +9,7 @@ var nodesetColors = __NODESET_COLORS__;
 var userColors = __USER_COLORS__;
 
 if (!nodes || nodes.length === 0) {
-  document.body.innerHTML = '<div class="empty-state">No graph data available</div>';
+  document.body.innerHTML = '<div class="empty-state">暂无图谱数据</div>';
   return;
 }
 
@@ -118,24 +118,24 @@ nodes.forEach(function(n){
 function inferLayoutCategory(n){
   if(hasMeaningfulTopologicalRank){
     var rank=numberValue(n.topological_rank);
-    return "Rank "+(rank===null?0:rank);
+    return "层级 "+(rank===null?0:rank);
   }
-  if(n.type==="TextDocument")return "Document";
-  if(n.type==="DocumentChunk")return "Chunk";
-  if(n.type==="TextSummary")return "Summary";
+  if(n.type==="TextDocument")return "文档";
+  if(n.type==="DocumentChunk")return "分块";
+  if(n.type==="TextSummary")return "摘要";
   if(n.type==="GlobalContextSummary"){
-    if(boolValue(n.is_root))return "Context Root";
+    if(boolValue(n.is_root))return "上下文根";
     var level=numberValue(n.level);
-    return "Context L"+(level===null?0:level);
+    return "上下文 L"+(level===null?0:level);
   }
-  if(n.type==="Entity")return "Entity";
-  if(n.type==="EntityType")return "Type";
-  if(n.type==="DatabaseSchema")return "Database";
-  if(n.type==="SchemaTable"||n.type==="TableType")return "Table";
-  if(n.type==="SchemaRelationship")return "Schema Rel";
-  if(n.type==="TableRow")return "Row";
-  if(n.type==="ColumnValue")return "Column";
-  return n.type||"Node";
+  if(n.type==="Entity")return "实体";
+  if(n.type==="EntityType")return "类型";
+  if(n.type==="DatabaseSchema")return "数据库";
+  if(n.type==="SchemaTable"||n.type==="TableType")return "表";
+  if(n.type==="SchemaRelationship")return "模式关系";
+  if(n.type==="TableRow")return "行";
+  if(n.type==="ColumnValue")return "列";
+  return n.type||"节点";
 }
 
 function inferLayoutRank(n){
@@ -176,7 +176,7 @@ function labelForRank(rankStats){
   var entries=Object.keys(rankStats).sort(function(a,b){
     return rankStats[b]-rankStats[a]||a.localeCompare(b);
   });
-  if(entries.length===0)return "Nodes";
+  if(entries.length===0)return "节点";
   if(entries.length>1&&rankStats[entries[1]]/rankStats[entries[0]]>=0.25){
     return entries[0]+" / "+entries[1];
   }
@@ -190,14 +190,14 @@ function labelForRank(rankStats){
 // computeRankedLayout() for graphs without preprocessor stage info.
 var STORY_STAGE_ORDER=["document","chunk","entity","type","summary","context","schema","other"];
 var STORY_STAGE_LABEL={
-  document:"Documents",
-  chunk:"Chunks",
-  entity:"Entities",
-  type:"Types",
-  summary:"Summaries",
-  context:"Context",
-  schema:"Schema",
-  other:"Other",
+  document:"文档",
+  chunk:"分块",
+  entity:"实体",
+  type:"类型",
+  summary:"摘要",
+  context:"上下文",
+  schema:"模式",
+  other:"其他",
 };
 function computePipelineLayout(){
   var stageCounts={};
@@ -335,7 +335,7 @@ function computeRankedLayout(){
 function computeOrganicLayout(){
   var counts={};
   nodes.forEach(function(n){
-    var type=n.type||"Node";
+    var type=n.type||"节点";
     counts[type]=(counts[type]||0)+1;
   });
 
@@ -356,7 +356,7 @@ function computeOrganicLayout(){
   var clusterByType={};
   organicClusters.forEach(function(cluster){clusterByType[cluster.type]=cluster});
   nodes.forEach(function(n){
-    var cluster=clusterByType[n.type||"Node"]||{x:0,y:0,radius:120};
+    var cluster=clusterByType[n.type||"节点"]||{x:0,y:0,radius:120};
     var angleHash=stableHash((n.id||n.name||"")+":angle")%6283/1000;
     var distHash=(stableHash((n.id||n.name||"")+":distance")%1000)/1000;
     var localRadius=Math.sqrt(distHash)*cluster.radius*0.62;
@@ -459,25 +459,25 @@ nodes.forEach(function(n){var u=n.source_user||"Unknown";userCounts[u]=(userCoun
 // "Unknown" is the absence of provenance, not a value — counting it produced
 // stats like "1 node sets" on graphs with no node sets at all.
 function countKnown(counts){return Object.keys(counts).filter(function(k){return k!=="Unknown"}).length}
-function pluralize(n,word){return n.toLocaleString()+" "+word+(n===1?"":"s")}
+function pluralize(n,word){return n.toLocaleString()+" "+word}
 var uniqueTasks=countKnown(taskCounts);
 var uniquePipelines=countKnown(pipeCounts);
 var uniqueNodesets=countKnown(nodesetCounts);
 var uniqueUsers=countKnown(userCounts);
 var statsEl=document.getElementById("stats");
-var perfTier=N>10000?"large":N>2000?"medium":"small";
-statsEl.innerHTML='<span><span class="dot" style="background:#6510F4"></span>'+pluralize(N,"node")+"</span>"+
-  '<span><span class="dot" style="background:#747470"></span>'+pluralize(M,"edge")+"</span>"+
-  '<span title="Distinct node classes: documents, chunks, entities, types, summaries">'+pluralize(Object.keys(typeCounts).length,"node kind")+"</span>"+
-  '<span>'+pluralize(uniqueTasks,"task")+"</span>"+
-  '<span>'+pluralize(uniquePipelines,"pipeline")+"</span>"+
-  '<span>'+pluralize(uniqueNodesets,"node set")+"</span>"+
-  '<span>'+pluralize(uniqueUsers,"user")+"</span>"+
+var perfTier=N>10000?"大":N>2000?"中":"小";
+statsEl.innerHTML='<span><span class="dot" style="background:#6510F4"></span>'+pluralize(N,"个节点")+"</span>"+
+  '<span><span class="dot" style="background:#747470"></span>'+pluralize(M,"条边")+"</span>"+
+  '<span title="不同的节点类别：文档、分块、实体、类型、摘要">'+pluralize(Object.keys(typeCounts).length,"种节点类型")+"</span>"+
+  '<span>'+pluralize(uniqueTasks,"个任务")+"</span>"+
+  '<span>'+pluralize(uniquePipelines,"条流水线")+"</span>"+
+  '<span>'+pluralize(uniqueNodesets,"个节点集")+"</span>"+
+  '<span>'+pluralize(uniqueUsers,"个用户")+"</span>"+
   '<span style="opacity:0.5">['+perfTier+']</span>';
 
 // Color-by modes for provenance the dataset doesn't carry render the whole
 // graph as one "Unknown" gray — disable them with an explanation instead.
-[["nodeset",uniqueNodesets,"No node sets in this graph"],["user",uniqueUsers,"No user provenance in this graph"]]
+[["nodeset",uniqueNodesets,"此图谱中没有节点集"],["user",uniqueUsers,"此图谱中没有用户来源信息"]]
   .forEach(function(entry){
     if(entry[1]>0)return;
     var btn=document.querySelector('.ctrl-btn[data-colorby="'+entry[0]+'"]');
@@ -502,27 +502,27 @@ function updateLegend(){
       }
       return colorByType[t]||typeColors[t]||"#DBD8D8";
     };
-    sectionLabel="Node type";
+    sectionLabel="节点类型";
   }else if(colorByMode==="task"){
     counts=taskCounts;
     entries=Object.keys(counts).sort(function(a,b){return counts[b]-counts[a]});
     colorSource=function(t){return taskColors[t]||"#DBD8D8"};
-    sectionLabel="Task";
+    sectionLabel="任务";
   }else if(colorByMode==="pipeline"){
     counts=pipeCounts;
     entries=Object.keys(counts).sort(function(a,b){return counts[b]-counts[a]});
     colorSource=function(t){return pipelineColors[t]||"#DBD8D8"};
-    sectionLabel="Pipeline";
+    sectionLabel="流水线";
   }else if(colorByMode==="nodeset"){
     counts=nodesetCounts;
     entries=Object.keys(counts).sort(function(a,b){return counts[b]-counts[a]});
     colorSource=function(t){return nodesetColors[t]||"#DBD8D8"};
-    sectionLabel="Node set";
+    sectionLabel="节点集";
   }else{
     counts=userCounts;
     entries=Object.keys(counts).sort(function(a,b){return counts[b]-counts[a]});
     colorSource=function(t){return userColors[t]||"#DBD8D8"};
-    sectionLabel="User";
+    sectionLabel="用户";
   }
   if(entries.length>8)entries=entries.slice(0,8);
   var typeItems=entries.map(function(t){
@@ -535,19 +535,19 @@ function updateLegend(){
   // that don't currently use them.
   var ontologySection=
     '<div class="legend-section">'+
-      '<span class="legend-title">Ontology</span>'+
-      '<span class="legend-item"><span class="legend-dot" style="background:#FF5CA8"></span>grounded node</span>'+
-      '<span class="legend-item"><span class="legend-ring"></span>matched in OWL</span>'+
+      '<span class="legend-title">本体</span>'+
+      '<span class="legend-item"><span class="legend-dot" style="background:#FF5CA8"></span>已落地节点</span>'+
+      '<span class="legend-item"><span class="legend-ring"></span>在 OWL 中匹配</span>'+
     '</div>';
   var importanceSection=
     '<div class="legend-section">'+
-      '<span class="legend-title">Importance</span>'+
+      '<span class="legend-title">重要性</span>'+
       '<span class="legend-sizes">'+
         '<span class="legend-dot" style="width:5px;height:5px"></span>'+
         '<span class="legend-dot" style="width:8px;height:8px"></span>'+
         '<span class="legend-dot" style="width:12px;height:12px"></span>'+
       '</span>'+
-      '<span style="opacity:0.7">low → high</span>'+
+      '<span style="opacity:0.7">低 → 高</span>'+
     '</div>';
   // Memory section — only when the graph actually contains distilled
   // session learnings, so we don't advertise a cue that isn't present.
@@ -556,9 +556,9 @@ function updateLegend(){
     memorySection=
       '<span class="legend-sep"></span>'+
       '<div class="legend-section">'+
-        '<span class="legend-title">Memory</span>'+
-        '<span class="legend-item"><span class="legend-dot" style="background:#FFC53D"></span>session learning</span>'+
-        '<span class="legend-item"><span class="legend-ring memory"></span>distilled into graph</span>'+
+        '<span class="legend-title">记忆</span>'+
+        '<span class="legend-item"><span class="legend-dot" style="background:#FFC53D"></span>会话学习</span>'+
+        '<span class="legend-item"><span class="legend-ring memory"></span>提炼入图谱</span>'+
       '</div>';
   }
   legendEl.innerHTML=
@@ -708,7 +708,7 @@ var showLoading=N>200;
 if(!showLoading){
   loadingOverlay.classList.add("hidden");
 }else{
-  loadingStatsEl.textContent=N.toLocaleString()+" nodes, "+M.toLocaleString()+" edges";
+  loadingStatsEl.textContent=N.toLocaleString()+" 个节点, "+M.toLocaleString()+" 条边";
 }
 
 var simulation=d3.forceSimulation(nodes)
@@ -826,7 +826,7 @@ simulation.on("tick",function(){
   if(showLoading&&!simDone){
     var pct=Math.min(99,Math.round(simTickCount/MAX_TICKS*100));
     loadingBar.style.width=pct+"%";
-    loadingText.textContent="Laying out graph... "+pct+"%";
+    loadingText.textContent="正在布局图谱... "+pct+"%";
   }
 
   // Cap simulation ticks
@@ -837,7 +837,7 @@ simulation.on("tick",function(){
     computeDensity();
     if(showLoading){
       loadingBar.style.width="100%";
-      loadingText.textContent="Done!";
+      loadingText.textContent="完成！";
       setTimeout(function(){loadingOverlay.classList.add("hidden")},300);
     }
     zoomToFit(false);
@@ -858,7 +858,7 @@ simulation.on("end",function(){
     computeDensity();
     if(showLoading){
       loadingBar.style.width="100%";
-      loadingText.textContent="Done!";
+      loadingText.textContent="完成！";
       setTimeout(function(){loadingOverlay.classList.add("hidden")},300);
     }
     zoomToFit(false);
@@ -882,8 +882,8 @@ function updateSearchCount(){
   if(!searchCountEl)return;
   if(!searchQuery){searchCountEl.textContent="";return}
   var n=searchMatchList.length;
-  if(!n){searchCountEl.textContent="no matches";return}
-  searchCountEl.textContent=searchMatchIdx>=0?((searchMatchIdx%n)+1)+" / "+n:n+(n===1?" match":" matches");
+  if(!n){searchCountEl.textContent="无匹配";return}
+  searchCountEl.textContent=searchMatchIdx>=0?((searchMatchIdx%n)+1)+" / "+n:n+(n===1?" 个匹配":" 个匹配");
 }
 
 searchInput.addEventListener("input",function(){
@@ -998,7 +998,7 @@ function inspectorOverviewLine(n){
     if(sid===n.id&&l.edge_class==="structural")children++;
   }
   if(stage==="document"){
-    return "Top-level document. Cognee extracted "+children+" child node(s) from it.";
+    return "顶层文档。Cognee 从中提取了 "+children+" 个子节点。";
   }
   if(stage==="chunk"){
     var doc=null;
@@ -1007,8 +1007,8 @@ function inspectorOverviewLine(n){
       if(p&&p.stage==="document"){doc=p;break}
     }
     return doc
-      ? "Chunk extracted from document “"+truncate(doc.name||doc.id,40)+"”."
-      : "Chunk of text extracted by the chunking task.";
+      ? "从文档 “"+truncate(doc.name||doc.id,40)+"” 中提取的分块。"
+      : "由分块任务提取的文本分块。";
   }
   if(stage==="entity"){
     var fromChunk=null;
@@ -1026,10 +1026,10 @@ function inspectorOverviewLine(n){
         if(t2){entityType=t2.name||t2.id;break}
       }
     }
-    var parts=["Entity “"+label+"”"];
-    if(entityType)parts[0]+=" of type "+entityType;
-    if(fromChunk)parts.push("extracted from a chunk");
-    return parts.join(", ")+".";
+    var parts=["实体 “"+label+"”"];
+    if(entityType)parts[0]+="，类型为 "+entityType;
+    if(fromChunk)parts.push("提取自分块");
+    return parts.join("，")+"。";
   }
   if(stage==="type"){
     // Members are Entities linked via incoming is_a (Entity → EntityType),
@@ -1045,20 +1045,20 @@ function inspectorOverviewLine(n){
       var srcNode=nodesById[sid3];
       if(srcNode&&srcNode.type==="Entity")memberCount++;
     }
-    return "Entity type. Groups "+memberCount+" entit"+(memberCount===1?"y":"ies")+".";
+    return "实体类型。包含 "+memberCount+" 个实体。";
   }
   if(stage==="summary"){
-    return "Summary built by the summarization task.";
+    return "摘要由摘要任务生成。";
   }
   if(stage==="context"){
     var lvl=n.level;
     var isRoot=n.is_root;
-    if(isRoot)return "Root of the global context hierarchy.";
-    if(lvl!==undefined&&lvl!==null)return "Global context bucket at level "+lvl+".";
-    return "Global context bucket.";
+    if(isRoot)return "全局上下文层级的根。";
+    if(lvl!==undefined&&lvl!==null)return "层级为 "+lvl+" 的全局上下文分桶。";
+    return "全局上下文分桶。";
   }
   if(stage==="schema"){
-    return "Schema element ("+esc(n.type||"")+").";
+    return "模式元素（"+esc(n.type||"")+"）。";
   }
   return null;
 }
@@ -1068,7 +1068,7 @@ function showNodeInfo(n){
 
   // Header
   var html='<div class="panel-header">';
-  html+='<span class="panel-type" style="background:'+n.color+'22;color:'+n.color+'">'+esc(n.type||"Node")+"</span>";
+  html+='<span class="panel-type" style="background:'+n.color+'22;color:'+n.color+'">'+esc(n.type||"节点")+"</span>";
   html+='<span class="panel-title">'+esc(truncate(n.name||n.id,40))+"</span></div>";
 
   // Plain-English overview
@@ -1104,25 +1104,25 @@ function showNodeInfo(n){
       }
     }
     if(!parent)break;
-    sourceBody+=inspectorKv(parent.stage||parent.type||"parent",parent.name||parent.id);
+    sourceBody+=inspectorKv(parent.stage||parent.type||"父节点",parent.name||parent.id);
     seenSource=true;
     pid=parent.id;
   }
   if(seenSource){
-    html+=inspectorSection("source","Source",true,sourceBody);
+    html+=inspectorSection("source","来源",true,sourceBody);
   }
 
   // Provenance section (only when at least one field is set)
   var provBody=
-    inspectorKv("Task",n.source_task)+
-    inspectorKv("Pipeline",n.source_pipeline)+
-    inspectorKv("Node Set",n.source_node_set)+
-    inspectorKv("User",n.source_user)+
+    inspectorKv("任务",n.source_task)+
+    inspectorKv("流水线",n.source_pipeline)+
+    inspectorKv("节点集",n.source_node_set)+
+    inspectorKv("用户",n.source_user)+
     (n.topological_rank&&n.topological_rank>0
-      ? inspectorKv("Pipeline rank",n.topological_rank)
+      ? inspectorKv("流水线层级",n.topological_rank)
       : "");
   if(provBody){
-    html+=inspectorSection("provenance","Provenance",true,provBody);
+    html+=inspectorSection("provenance","溯源",true,provBody);
   }
 
   // Weights section: importance + feedback + ontology validity, plus a
@@ -1142,20 +1142,20 @@ function showNodeInfo(n){
   if(hasImp||hasFb||hasOnto){
     var wBody="";
     if(hasImp){
-      wBody+='<div class="panel-row"><span class="k">Importance</span><span class="v">'+
+      wBody+='<div class="panel-row"><span class="k">重要性</span><span class="v">'+
         weightBar(n.importance_weight)+n.importance_weight.toFixed(2)+'</span></div>';
     }
     if(hasFb){
-      wBody+='<div class="panel-row"><span class="k">Feedback</span><span class="v">'+
+      wBody+='<div class="panel-row"><span class="k">反馈</span><span class="v">'+
         weightBar(n.feedback_weight)+n.feedback_weight.toFixed(2)+'</span></div>';
     }
     if(hasOnto){
       var ovColor=n.ontology_valid?'#0DFF00':'var(--text2)';
-      var ovLabel=n.ontology_valid?'ontology valid':'not in ontology';
-      wBody+='<div class="panel-row"><span class="k">Ontology</span>'+
+      var ovLabel=n.ontology_valid?'本体有效':'不在本体中';
+      wBody+='<div class="panel-row"><span class="k">本体</span>'+
         '<span class="v" style="color:'+ovColor+';font-weight:500;">●  '+ovLabel+'</span></div>';
     }
-    html+=inspectorSection("weights","Weights",true,wBody);
+    html+=inspectorSection("weights","权重",true,wBody);
   }
 
   // Relations section: counts grouped by relation
@@ -1165,23 +1165,23 @@ function showNodeInfo(n){
     var rsid=rl.source.id||rl.source;
     var rtid=rl.target.id||rl.target;
     if(rsid===n.id||rtid===n.id){
-      var rel=rl.relation||"related";
+      var rel=rl.relation||"相关";
       relCounts[rel]=(relCounts[rel]||0)+1;
     }
   }
-  var relBody=inspectorKv("Connections",n._degree);
+  var relBody=inspectorKv("连接",n._degree);
   Object.keys(relCounts).sort().forEach(function(r){
     relBody+=inspectorKv(r,relCounts[r]);
   });
-  html+=inspectorSection("relations","Relations",true,relBody);
+  html+=inspectorSection("relations","关系",true,relBody);
 
   // Raw section: collapsed by default
   var rawBody=
     inspectorKv("ID",truncate(n.id,36))+
-    inspectorKv("Stage",n.stage)+
-    inspectorKv("Visual rank",n.visual_rank);
+    inspectorKv("阶段",n.stage)+
+    inspectorKv("视觉层级",n.visual_rank);
   if(n.ontology_valid!==undefined&&n.ontology_valid!==null){
-    rawBody+=inspectorKv("Ontology valid",String(n.ontology_valid));
+    rawBody+=inspectorKv("本体有效",String(n.ontology_valid));
   }
   if(n.properties){
     Object.keys(n.properties).slice(0,10).forEach(function(key){
@@ -1191,7 +1191,7 @@ function showNodeInfo(n){
       }
     });
   }
-  html+=inspectorSection("raw","Raw",false,rawBody);
+  html+=inspectorSection("raw","原始",false,rawBody);
 
   infoPanel.innerHTML=html;
   infoPanel.classList.add("visible");
@@ -1211,20 +1211,20 @@ function showNodeInfo(n){
 
 function showEdgeInfo(e){
   var html='<div class="panel-header">';
-  html+='<span class="panel-type">Edge</span>';
-  html+='<span class="panel-title">'+esc(e.relation||"relationship")+"</span></div>";
-  html+='<div class="panel-section"><div class="panel-section-title">Details</div>';
+  html+='<span class="panel-type">边</span>';
+  html+='<span class="panel-title">'+esc(e.relation||"关系")+"</span></div>";
+  html+='<div class="panel-section"><div class="panel-section-title">详情</div>';
   var sName=e.source.name||e.source.id;
   var tName=e.target.name||e.target.id;
-  html+='<div class="panel-row"><span class="k">From</span><span class="v">'+esc(truncate(sName,30))+"</span></div>";
-  html+='<div class="panel-row"><span class="k">To</span><span class="v">'+esc(truncate(tName,30))+"</span></div>";
-  if(e.weight!=null)html+='<div class="panel-row"><span class="k">Weight</span><span class="v">'+e.weight+"</span></div>";
+  html+='<div class="panel-row"><span class="k">来源</span><span class="v">'+esc(truncate(sName,30))+"</span></div>";
+  html+='<div class="panel-row"><span class="k">目标</span><span class="v">'+esc(truncate(tName,30))+"</span></div>";
+  if(e.weight!=null)html+='<div class="panel-row"><span class="k">权重</span><span class="v">'+e.weight+"</span></div>";
   if(e.all_weights&&Object.keys(e.all_weights).length>0){
     Object.keys(e.all_weights).forEach(function(k){
       html+='<div class="panel-row"><span class="k">w:'+esc(k)+'</span><span class="v">'+e.all_weights[k]+"</span></div>";
     });
   }
-  if(e.relationship_type)html+='<div class="panel-row"><span class="k">Type</span><span class="v">'+esc(e.relationship_type)+"</span></div>";
+  if(e.relationship_type)html+='<div class="panel-row"><span class="k">类型</span><span class="v">'+esc(e.relationship_type)+"</span></div>";
   html+="</div>";
   infoPanel.innerHTML=html;
   infoPanel.classList.add("visible");
@@ -1573,7 +1573,7 @@ function updateFps(){
   if(now-fpsLast>=1000){
     fpsCurrent=Math.round(fpsFrames*1000/(now-fpsLast));
     fpsFrames=0;fpsLast=now;
-    if(showFps)fpsEl.textContent=fpsCurrent+" fps | "+N+" nodes | "+M+" edges";
+    if(showFps)fpsEl.textContent=fpsCurrent+" fps | "+N+" 个节点 | "+M+" 条边";
   }
 }
 

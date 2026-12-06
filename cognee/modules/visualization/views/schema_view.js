@@ -40,18 +40,18 @@
   // Column titles keyed by rank. Negative ranks are the actor / ownership
   // layer that flows in before the document→memory pipeline.
   const STAGE_LABELS = {
-    '-5': 'Organization',
-    '-4': 'People',
-    '-3': 'Agents',
-    '-2': 'Sessions',
-    '-1': 'Brain',
-    '0': 'Documents',
-    '1': 'Chunks',
-    '2': 'Entities',
-    '3': 'Types',
-    '4': 'Summaries',
-    '5': 'Context',
-    '6': 'Tables',
+    '-5': '组织',
+    '-4': '人员',
+    '-3': '代理',
+    '-2': '会话',
+    '-1': '大脑',
+    '0': '文档',
+    '1': '分块',
+    '2': '实体',
+    '3': '类型',
+    '4': '摘要',
+    '5': '上下文',
+    '6': '表',
   };
   function stageLabel(rank){
     if (typeof rank !== 'number' || !isFinite(rank)) return '';
@@ -142,7 +142,7 @@
   // "contains (4), made_from (2) +1 more" → "contains"
   function primaryRelation(rel){
     const m = /^([^\s(,]+)/.exec(rel.relationship_label || '');
-    return m ? m[1] : 'related';
+    return m ? m[1] : '相关';
   }
 
   // ── Layout: place node-type boxes in stage columns ───────────────
@@ -525,7 +525,7 @@
         const dot = g.append('circle')
           .attr('cx', p.w - 14 - pw - 11).attr('cy', 22.5).attr('r', 3.5)
           .attr('fill', '#F2994A');
-        dot.append('title').text('Modified by transformation operations');
+        dot.append('title').text('被转换操作修改');
       }
 
       // Instance mini-cards — capped at MAX_CARDS unless this type is expanded.
@@ -566,7 +566,7 @@
         toggle.append('text')
           .attr('x', 21).attr('y', my + 12)
           .attr('font-size', 11).attr('font-weight', 600).attr('fill', '#1F9E6E')
-          .text(expanded ? 'Show less' : ('+ ' + (total - LAYOUT.MAX_CARDS) + ' more'));
+          .text(expanded ? '收起' : ('+ ' + (total - LAYOUT.MAX_CARDS) + ' 更多'));
       }
     });
 
@@ -627,7 +627,7 @@
           const path = svg.select('.sd-edge-path[data-edge-id="' + id + '"]').node();
           if (path) this.classList.toggle('is-dim', path.classList.contains('is-dim'));
         });
-        if (selectionEl) selectionEl.textContent = 'Selected node type: ' + name + ' — click again to clear';
+        if (selectionEl) selectionEl.textContent = '已选择节点类型：' + name + ' — 再次点击清除';
       } else if (selected.kind === 'edge') {
         const id = selected.id;
         const edgePath = svg.select('.sd-edge-path[data-edge-id="' + id + '"]');
@@ -639,7 +639,7 @@
         svg.selectAll('.sd-edge-path').classed('is-dim', function() { return this.getAttribute('data-edge-id') !== id; });
         edgePath.classed('is-dim', false).classed('is-hot', true);
         svg.select('.sd-edge-label-bg[data-edge-id="' + id + '"]').classed('is-hot', true);
-        if (selectionEl) selectionEl.textContent = 'Selected edge: ' + sourceType + ' → ' + targetType + ' — click again to clear';
+        if (selectionEl) selectionEl.textContent = '已选择边：' + sourceType + ' → ' + targetType + ' — 再次点击清除';
       }
     }
     svg.selectAll('.sd-node-box').on('click', function() {
@@ -710,7 +710,7 @@
   // ── Empty / non-empty state plumbing ─────────────────────────────
   function setSchemaEmpty(message) {
     emptyEl.style.display = 'flex';
-    emptyEl.querySelector('div').textContent = message || 'No schema configured for this dataset.';
+    emptyEl.querySelector('div').textContent = message || '该数据集未配置模式。';
     if (svgEl) svgEl.style.display = 'none';
     const hdr = document.getElementById('schema-header');
     const dia = document.getElementById('schema-diagram-section');
@@ -843,17 +843,17 @@
     if (focusId) {
       const name = ((window._schemaInstanceIndex || {})[focusId] || {}).name || focusId;
       const label = document.createElement('span');
-      label.textContent = 'Focused on ' + name + '   ';
+      label.textContent = '聚焦于 ' + name + '   ';
       label.style.cssText = 'color:#1A1F36;font-weight:600;';
       const clear = document.createElement('span');
-      clear.textContent = 'Clear focus';
+      clear.textContent = '清除聚焦';
       clear.style.cssText = 'color:#1F9E6E;cursor:pointer;font-weight:600;';
       clear.addEventListener('click', window._clearSchemaLens);
       selEl.appendChild(label);
       selEl.appendChild(clear);
     } else {
       selEl.style.color = '#8792A2';
-      selEl.textContent = 'Click any instance card to trace its connections.';
+      selEl.textContent = '点击任意实例卡片以追踪其连接。';
     }
   }
 
@@ -925,7 +925,7 @@
     label.textContent = (op.summary || op.name) + '   ';
     label.style.cssText = 'color:#1A1F36;font-weight:600;';
     const clear = document.createElement('span');
-    clear.textContent = 'Clear';
+    clear.textContent = '清除';
     clear.style.cssText = 'color:#1F9E6E;cursor:pointer;font-weight:600;';
     clear.addEventListener('click', window._clearSchemaLens);
     selEl.appendChild(label);
@@ -1075,7 +1075,7 @@
     }
     const model = buildSchemaModel();
     if (!model.nodeTypes.length) {
-      setSchemaEmpty('No schema configured for this dataset.');
+      setSchemaEmpty('该数据集未配置模式。');
       updateSchemaStatus(null);
       return;
     }
@@ -1115,6 +1115,6 @@
   })();
 
   if (!schemaData && (!schemaGraphData || !schemaGraphData.nodes || !schemaGraphData.nodes.length)) {
-    setSchemaEmpty('No schema configured for this dataset.');
+    setSchemaEmpty('该数据集未配置模式。');
   }
 })();

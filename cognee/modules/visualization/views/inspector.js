@@ -46,7 +46,7 @@
   // ── Type view ──────────────────────────────────────────────────────
   function renderTypeRelationships(t) {
     var rels = t.relationships || [];
-    if (!rels.length) return '<div class="si-empty">No outgoing relationships.</div>';
+    if (!rels.length) return '<div class="si-empty">无出向关系。</div>';
     return rels
       .map(function (r) {
         return (
@@ -74,7 +74,7 @@
         visible.map(function (r) { return chip(r.name, r.id); }).join("") +
         "</div>";
       if (!showAll && insts.length > 5) {
-        chipsHtml += '<button class="si-showall" data-action="showall-type">Show all ' + insts.length + "</button>";
+        chipsHtml += '<button class="si-showall" data-action="showall-type">显示全部 ' + insts.length + "</button>";
       }
     } else {
       // Fallback to non-clickable sample names if no instance index is present.
@@ -84,16 +84,16 @@
         samples.map(function (n) { return chip(n, null); }).join("") +
         "</div>";
       var beyond = count - samples.length;
-      if (beyond > 0) chipsHtml += '<span class="si-more">… +' + beyond + " more</span>";
+      if (beyond > 0) chipsHtml += '<span class="si-more">… +' + beyond + " 更多</span>";
     }
 
     panel.innerHTML =
-      '<div class="si-close" data-action="close" title="Close">&times;</div>' +
+      '<div class="si-close" data-action="close" title="关闭">&times;</div>' +
       '<div class="si-title">' + esc(t.name) + "</div>" +
-      '<div class="si-count">' + esc(t.name) + " — " + count + (count === 1 ? " instance" : " instances") + "</div>" +
-      '<div class="si-heading">Instances</div>' + chipsHtml +
-      '<div class="si-heading">Relationships</div>' + renderTypeRelationships(t) +
-      '<button class="si-highlight" data-action="highlight">Highlight in graph</button>';
+      '<div class="si-count">' + esc(t.name) + " — " + count + (count === 1 ? " 个实例" : " 个实例") + "</div>" +
+      '<div class="si-heading">实例</div>' + chipsHtml +
+      '<div class="si-heading">关系</div>' + renderTypeRelationships(t) +
+      '<button class="si-highlight" data-action="highlight">在图谱中高亮</button>';
     panel.style.display = "block";
     panel.dataset.name = name;
     wire();
@@ -128,14 +128,14 @@
     var blocks = "";
     Object.keys(out).forEach(function (rel) { blocks += relBlock(rel, out[rel], "out"); });
     Object.keys(inc).forEach(function (rel) { blocks += relBlock(rel, inc[rel], "in"); });
-    if (!blocks) blocks = '<div class="si-empty">No connections.</div>';
+    if (!blocks) blocks = '<div class="si-empty">无连接。</div>';
 
     panel.innerHTML =
-      '<div class="si-close" data-action="close" title="Close">&times;</div>' +
+      '<div class="si-close" data-action="close" title="关闭">&times;</div>' +
       '<div class="si-crumb" data-action="back-type" data-type="' + esc(node.type) + '">&lsaquo; ' + esc(node.type) + "</div>" +
       '<div class="si-title">' + esc(node.name) + "</div>" +
       '<div class="si-count">' + esc(node.type) + "</div>" +
-      '<div class="si-heading">Connections</div>' + blocks;
+      '<div class="si-heading">连接</div>' + blocks;
     panel.style.display = "block";
     wire();
   }

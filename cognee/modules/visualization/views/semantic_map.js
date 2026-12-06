@@ -176,8 +176,8 @@
     const out = [];
     for (const l of links) {
       const s = String(l.source), t = String(l.target);
-      if (s === id) out.push({ other: t, rel: l.relation || l.label || 'related' });
-      else if (t === id) out.push({ other: s, rel: l.relation || l.label || 'related' });
+      if (s === id) out.push({ other: t, rel: l.relation || l.label || '相关' });
+      else if (t === id) out.push({ other: s, rel: l.relation || l.label || '相关' });
       if (out.length >= 8) break;
     }
     return out;
@@ -193,14 +193,14 @@
     const rels = relationsFor(id);
 
     let html = '<div style="font-size:15px;font-weight:700;margin-bottom:6px;">' + esc(nd.name || id) + '</div>';
-    html += '<div style="font-size:12px;color:var(--text2);margin-bottom:12px;">' + esc(nd.type || 'node') + '</div>';
+    html += '<div style="font-size:12px;color:var(--text2);margin-bottom:12px;">' + esc(nd.type || '节点') + '</div>';
     if (cluster) {
       html += '<div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;">'
         + '<span style="width:11px;height:11px;border-radius:50%;background:' + clusterColors[cid] + ';display:inline-block;"></span>'
         + '<span style="font-size:12.5px;">' + esc(cluster.label) + '</span></div>';
     }
     if (neighbors.length) {
-      html += '<div style="font-size:11px;text-transform:uppercase;letter-spacing:0.04em;color:var(--text2);margin-bottom:6px;">Nearest in meaning</div>';
+      html += '<div style="font-size:11px;text-transform:uppercase;letter-spacing:0.04em;color:var(--text2);margin-bottom:6px;">语义最近</div>';
       html += '<div style="margin-bottom:14px;">';
       neighbors.forEach((nid) => {
         const nn = nodeById(nid) || {};
@@ -209,7 +209,7 @@
       html += '</div>';
     }
     if (rels.length) {
-      html += '<div style="font-size:11px;text-transform:uppercase;letter-spacing:0.04em;color:var(--text2);margin-bottom:6px;">Relations</div>';
+      html += '<div style="font-size:11px;text-transform:uppercase;letter-spacing:0.04em;color:var(--text2);margin-bottom:6px;">关系</div>';
       rels.forEach((r) => {
         const on = nodeById(r.other) || {};
         html += '<div style="font-size:12px;padding:2px 0;color:var(--text2);">'
@@ -321,7 +321,7 @@
 
     const status = document.getElementById('semantic-status');
     if (status) {
-      status.textContent = ids.length + ' nodes · ' + clusters.length + ' clusters';
+      status.textContent = ids.length + ' 个节点 · ' + clusters.length + ' 个聚类';
     }
   }
 
@@ -413,7 +413,7 @@
     queries.forEach((e, i) => {
       const opt = document.createElement('option');
       opt.value = String(i);
-      const q = (e.question || 'recall ' + (i + 1)).trim();
+      const q = (e.question || '召回 ' + (i + 1)).trim();
       opt.textContent = truncate(q, 40);
       select.appendChild(opt);
     });
@@ -426,7 +426,7 @@
         const evt = queries[+idx];
         state.recall = new Set((evt.node_ids || []).map(String));
         const positions = window._semanticPositions || {};
-        if (note) note.textContent = recallOnMap(evt, positions) + ' of ' + (evt.node_ids || []).length + ' on map';
+        if (note) note.textContent = recallOnMap(evt, positions) + ' / ' + (evt.node_ids || []).length + ' 在地图上';
       }
       repaint();
     });
