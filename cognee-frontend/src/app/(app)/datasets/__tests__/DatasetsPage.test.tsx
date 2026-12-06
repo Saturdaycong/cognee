@@ -121,7 +121,7 @@ describe("creating a dataset from the create modal", () => {
     const handleCreate = jest.fn().mockResolvedValue(true);
     renderPage(brainsData({ handleCreate }), finderFilters({ selectFacet }));
 
-    fireEvent.click(screen.getByRole("button", { name: "Create" }));
+    fireEvent.click(screen.getByRole("button", { name: "创建" }));
 
     await waitFor(() => expect(handleCreate).toHaveBeenCalledWith(null));
     expect(selectFacet).not.toHaveBeenCalled();
@@ -132,7 +132,7 @@ describe("creating a dataset from the create modal", () => {
     const handleCreate = jest.fn().mockResolvedValue(true);
     renderPage(brainsData({ handleCreate }), finderFilters({ selectFacet }));
 
-    fireEvent.click(screen.getByRole("button", { name: "Create" }));
+    fireEvent.click(screen.getByRole("button", { name: "创建" }));
 
     await waitFor(() => expect(handleCreate).toHaveBeenCalledWith(null));
     expect(selectFacet).toHaveBeenCalledWith(PERSONAL_FACET_ID);
@@ -143,7 +143,7 @@ describe("creating a dataset from the create modal", () => {
     const handleCreate = jest.fn().mockResolvedValue(false);
     renderPage(brainsData({ handleCreate }), finderFilters({ selectFacet }));
 
-    fireEvent.click(screen.getByRole("button", { name: "Create" }));
+    fireEvent.click(screen.getByRole("button", { name: "创建" }));
 
     await waitFor(() => expect(handleCreate).toHaveBeenCalledWith(null));
     expect(selectFacet).not.toHaveBeenCalled();
@@ -179,7 +179,7 @@ describe("processing progress visibility", () => {
     );
 
     expect(screen.getAllByRole("progressbar")).toHaveLength(1);
-    expect(screen.queryByRole("region", { name: "Processing progress" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("region", { name: "处理进度" })).not.toBeInTheDocument();
   });
 
   it.each([
@@ -197,7 +197,7 @@ describe("processing progress visibility", () => {
       finderFilters({ visible: [dataset] }),
     );
 
-    const progress = screen.queryByRole("region", { name: "Processing progress" });
+    const progress = screen.queryByRole("region", { name: "处理进度" });
     if (visible) expect(progress).toBeInTheDocument();
     else expect(progress).not.toBeInTheDocument();
   });

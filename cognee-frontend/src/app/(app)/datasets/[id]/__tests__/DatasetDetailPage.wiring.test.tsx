@@ -227,7 +227,7 @@ describe("DatasetDetailPage choice wiring", () => {
     await act(async () => {});
     await act(async () => failOld(new Error("pod unreachable")));
 
-    expect(screen.queryByText(/could not be loaded/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/无法加载/)).not.toBeInTheDocument();
   });
 
   it("ignores the old workspace's ontology list when it arrives after the workspace changed", async () => {
@@ -335,7 +335,7 @@ describe("DatasetDetailPage choice wiring", () => {
 
     it("does not allow an upload from the button", async () => {
       const finish = await holdSave();
-      const upload = screen.getByRole("button", { name: "Upload files" });
+      const upload = screen.getByRole("button", { name: "上传文件" });
       expect(upload).toBeDisabled();
 
       await act(async () => finish());
@@ -350,7 +350,7 @@ describe("DatasetDetailPage choice wiring", () => {
       await act(async () => { fireEvent.change(input as HTMLInputElement, { target: { files: [new File(["x"], "a.txt", { type: "text/plain" })] } }); });
 
       expect(mockUpload).not.toHaveBeenCalled();
-      expect(mockNotify).toHaveBeenCalledWith(expect.objectContaining({ title: "Saving your settings" }));
+      expect(mockNotify).toHaveBeenCalledWith(expect.objectContaining({ title: "正在保存你的设置" }));
       await act(async () => finish());
     });
   });
@@ -360,7 +360,7 @@ describe("DatasetDetailPage choice wiring", () => {
     let finish: () => void = () => {};
     mockAssignPrompt.mockReturnValueOnce(new Promise<void>((done) => { finish = done; }));
     await renderPage();
-    const sync = await screen.findByRole("button", { name: /^Sync$/ });
+    const sync = await screen.findByRole("button", { name: /^同步$/ });
     expect(sync).toBeEnabled();
 
     await act(async () => { fireEvent.click(screen.getByText("pick prompt")); });
@@ -382,12 +382,12 @@ describe("DatasetDetailPage choice wiring", () => {
 
     it("shows the outdated-graph banner when its wording changes", async () => {
       await openWithAssignedPrompt();
-      expect(screen.queryByText(/Knowledge graph is outdated/)).not.toBeInTheDocument();
+      expect(screen.queryByText(/知识图谱已过时/)).not.toBeInTheDocument();
 
       fireEvent.click(screen.getByText("reword assigned prompt"));
       await act(async () => { fireEvent.click(await screen.findByText("save prompt")); });
 
-      expect(await screen.findByText(/Knowledge graph is outdated/)).toBeInTheDocument();
+      expect(await screen.findByText(/知识图谱已过时/)).toBeInTheDocument();
     });
 
     it("shows nothing when the same wording is saved again", async () => {
@@ -396,7 +396,7 @@ describe("DatasetDetailPage choice wiring", () => {
       fireEvent.click(screen.getByText("resave assigned prompt"));
       await act(async () => { fireEvent.click(await screen.findByText("save prompt")); });
 
-      expect(screen.queryByText(/Knowledge graph is outdated/)).not.toBeInTheDocument();
+      expect(screen.queryByText(/知识图谱已过时/)).not.toBeInTheDocument();
     });
   });
 
@@ -408,14 +408,14 @@ describe("DatasetDetailPage choice wiring", () => {
       await waitFor(() => expect(screen.getByTestId("selected")).toHaveTextContent("null|p1|null"));
       fireEvent.click(screen.getByText("reword assigned prompt"));
       await act(async () => { fireEvent.click(await screen.findByText("save prompt")); });
-      await screen.findByText(/Knowledge graph is outdated/);
+      await screen.findByText(/知识图谱已过时/);
     }
 
     it("does not allow a rebuild while a choice is being stored", async () => {
       let finish: () => void = () => {};
       mockAssignOntology.mockReturnValueOnce(new Promise<void>((done) => { finish = done; }));
       await openWithOutdatedGraph();
-      const rebuild = screen.getByRole("button", { name: "Rebuild graph" });
+      const rebuild = screen.getByRole("button", { name: "重建图谱" });
       expect(rebuild).toBeEnabled();
 
       await act(async () => { fireEvent.click(screen.getByText("pick ontology")); });
@@ -428,7 +428,7 @@ describe("DatasetDetailPage choice wiring", () => {
     it("names the prompt and the ontology as well as the model as reasons", async () => {
       await openWithOutdatedGraph();
 
-      expect(screen.getByText(/graph model, prompt or ontology was changed/)).toBeInTheDocument();
+      expect(screen.getByText(/图谱模型、提示词或本体已发生更改/)).toBeInTheDocument();
     });
   });
 
@@ -441,7 +441,7 @@ describe("DatasetDetailPage choice wiring", () => {
     fireEvent.click(screen.getByText("reword assigned prompt"));
     await act(async () => { fireEvent.click(await screen.findByText("save prompt")); });
 
-    expect(screen.queryByText(/Knowledge graph is outdated/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/知识图谱已过时/)).not.toBeInTheDocument();
   });
 
   // The stored configuration flags a dataset outdated whether or not it has files.
@@ -450,7 +450,7 @@ describe("DatasetDetailPage choice wiring", () => {
 
     await renderPage();
 
-    expect(screen.queryByText(/Knowledge graph is outdated/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/知识图谱已过时/)).not.toBeInTheDocument();
   });
 
   it("shows the outdated banner for a dataset with files that the stored configuration flags", async () => {
@@ -459,7 +459,7 @@ describe("DatasetDetailPage choice wiring", () => {
 
     await renderPage();
 
-    expect(await screen.findByText(/Knowledge graph is outdated/)).toBeInTheDocument();
+    expect(await screen.findByText(/知识图谱已过时/)).toBeInTheDocument();
   });
 
   describe("deleting what the dataset uses", () => {
@@ -475,12 +475,12 @@ describe("DatasetDetailPage choice wiring", () => {
       await openWithFilesAnd({ ontology: "onto" });
 
       fireEvent.click(screen.getByText("delete ontology"));
-      await act(async () => { fireEvent.click(await screen.findByText("confirm: Delete ontology")); });
+      await act(async () => { fireEvent.click(await screen.findByText("confirm: 删除本体")); });
 
       expect(mockDeleteOntology).toHaveBeenCalledWith(instance, "onto");
       expect(mockRemoveOntologyAssignments).toHaveBeenCalledWith(instance, "onto");
       expect(screen.getByTestId("selected")).toHaveTextContent("null|null|null");
-      expect(await screen.findByText(/Knowledge graph is outdated/)).toBeInTheDocument();
+      expect(await screen.findByText(/知识图谱已过时/)).toBeInTheDocument();
     });
 
     it("clears the prompt the dataset used and flags the graph", async () => {
@@ -488,11 +488,11 @@ describe("DatasetDetailPage choice wiring", () => {
 
       fireEvent.click(screen.getByText("reword assigned prompt"));
       fireEvent.click(await screen.findByText("delete prompt"));
-      await act(async () => { fireEvent.click(await screen.findByText("confirm: Delete prompt")); });
+      await act(async () => { fireEvent.click(await screen.findByText("confirm: 删除提示词")); });
 
       expect(mockDeleteCustomPrompt).toHaveBeenCalledWith(instance, "p1");
       expect(screen.getByTestId("selected")).toHaveTextContent("null|null|null");
-      expect(await screen.findByText(/Knowledge graph is outdated/)).toBeInTheDocument();
+      expect(await screen.findByText(/知识图谱已过时/)).toBeInTheDocument();
     });
 
     // Deleting a prompt or ontology unassigns it from every dataset that uses it.
@@ -503,7 +503,7 @@ describe("DatasetDetailPage choice wiring", () => {
       fireEvent.click(screen.getByText("reword assigned prompt"));
       fireEvent.click(await screen.findByText("delete prompt"));
 
-      expect(await screen.findByTestId("confirm-message")).toHaveTextContent("2 other datasets use this prompt; they go back to the default prompt");
+      expect(await screen.findByTestId("confirm-message")).toHaveTextContent("另有 2 个数据集使用了此提示词；它们将恢复为默认提示词，其知识图谱需要重建。");
     });
 
     it("says nothing extra when only this dataset uses the ontology", async () => {
@@ -512,7 +512,7 @@ describe("DatasetDetailPage choice wiring", () => {
 
       fireEvent.click(screen.getByText("delete ontology"));
 
-      expect(await screen.findByTestId("confirm-message")).not.toHaveTextContent("other dataset");
+      expect(await screen.findByTestId("confirm-message")).not.toHaveTextContent("另有");
     });
 
     // The delete unassigned it everywhere, so a later delete of the same name has no other users.
@@ -520,11 +520,11 @@ describe("DatasetDetailPage choice wiring", () => {
       mockLoadConfig.mockResolvedValue({ models: [], customPrompts: {}, ontologyAssignments: { "ds-1": "onto", "ds-2": "onto" } });
       await openWithFilesAnd({ ontology: "onto" });
       fireEvent.click(screen.getByText("delete ontology"));
-      await act(async () => { fireEvent.click(await screen.findByText("confirm: Delete ontology")); });
+      await act(async () => { fireEvent.click(await screen.findByText("confirm: 删除本体")); });
 
       fireEvent.click(screen.getByText("delete ontology"));
 
-      expect(await screen.findByTestId("confirm-message")).not.toHaveTextContent("other dataset");
+      expect(await screen.findByTestId("confirm-message")).not.toHaveTextContent("另有");
     });
 
     it("names the one other dataset that uses the ontology", async () => {
@@ -533,7 +533,7 @@ describe("DatasetDetailPage choice wiring", () => {
 
       fireEvent.click(screen.getByText("delete ontology"));
 
-      expect(await screen.findByTestId("confirm-message")).toHaveTextContent("1 other dataset uses this ontology");
+      expect(await screen.findByTestId("confirm-message")).toHaveTextContent("另有 1 个数据集使用了此本体；它们将恢复为默认本体，其知识图谱需要重建。");
     });
 
     it("leaves the selection and the banner alone when the deleted prompt was not the one in use", async () => {
@@ -541,11 +541,11 @@ describe("DatasetDetailPage choice wiring", () => {
 
       fireEvent.click(screen.getByText("edit prompt"));
       fireEvent.click(await screen.findByText("delete prompt"));
-      await act(async () => { fireEvent.click(await screen.findByText("confirm: Delete prompt")); });
+      await act(async () => { fireEvent.click(await screen.findByText("confirm: 删除提示词")); });
 
       expect(mockDeleteCustomPrompt).toHaveBeenCalledWith(instance, "p2");
       expect(screen.getByTestId("selected")).toHaveTextContent("null|p1|null");
-      expect(screen.queryByText(/Knowledge graph is outdated/)).not.toBeInTheDocument();
+      expect(screen.queryByText(/知识图谱已过时/)).not.toBeInTheDocument();
     });
   });
 
@@ -555,8 +555,8 @@ describe("DatasetDetailPage choice wiring", () => {
 
       render(<DatasetDetailPage datasetId="ds-1" />);
 
-      expect(await screen.findByRole("alert")).toHaveTextContent("could not be loaded");
-      expect(screen.getByRole("button", { name: "Upload files" })).toBeDisabled();
+      expect(await screen.findByRole("alert")).toHaveTextContent("无法加载");
+      expect(screen.getByRole("button", { name: "上传文件" })).toBeDisabled();
     });
 
     it("refuses files dropped meanwhile with a message that says why", async () => {
@@ -568,7 +568,7 @@ describe("DatasetDetailPage choice wiring", () => {
       await act(async () => { fireEvent.change(input as HTMLInputElement, { target: { files: [new File(["x"], "a.txt", { type: "text/plain" })] } }); });
 
       expect(mockUpload).not.toHaveBeenCalled();
-      expect(mockNotify).toHaveBeenCalledWith(expect.objectContaining({ title: "Settings not loaded" }));
+      expect(mockNotify).toHaveBeenCalledWith(expect.objectContaining({ title: "设置未加载" }));
     });
 
     it("loads them on a retry and enables uploads", async () => {
@@ -576,10 +576,10 @@ describe("DatasetDetailPage choice wiring", () => {
       render(<DatasetDetailPage datasetId="ds-1" />);
       await screen.findByRole("alert");
 
-      await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Try again" })); });
+      await act(async () => { fireEvent.click(screen.getByRole("button", { name: "重试" })); });
 
       await waitFor(() => expect(screen.queryByRole("alert")).not.toBeInTheDocument());
-      expect(screen.getByRole("button", { name: "Upload files" })).toBeEnabled();
+      expect(screen.getByRole("button", { name: "上传文件" })).toBeEnabled();
     });
   });
 
@@ -587,7 +587,7 @@ describe("DatasetDetailPage choice wiring", () => {
     let arrive: (config: object) => void = () => {};
     mockLoadConfig.mockReturnValue(new Promise((done) => { arrive = done; }));
     render(<DatasetDetailPage datasetId="ds-1" />);
-    const upload = await screen.findByRole("button", { name: "Upload files" });
+    const upload = await screen.findByRole("button", { name: "上传文件" });
     expect(upload).toBeDisabled();
 
     await act(async () => arrive({ models: [], customPrompts: {} }));
@@ -602,13 +602,13 @@ describe("DatasetDetailPage choice wiring", () => {
       mockFindPrompt.mockReturnValue("p1");
       mockLoadConfig.mockResolvedValue({ models: [], customPrompts: { p1: "text" }, outdatedDatasets: ["ds-1"] });
       await renderPage();
-      await screen.findByText(/Knowledge graph is outdated/);
+      await screen.findByText(/知识图谱已过时/);
     }
 
     it("clears the flag when nothing was stored during the build", async () => {
       await rebuildWithChoiceDuringBuild();
 
-      await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Rebuild graph" })); });
+      await act(async () => { fireEvent.click(screen.getByRole("button", { name: "重建图谱" })); });
 
       expect(mockClearOutdated).toHaveBeenCalledWith(instance, "ds-1");
     });
@@ -618,7 +618,7 @@ describe("DatasetDetailPage choice wiring", () => {
       let finishBuild: () => void = () => {};
       mockCognify.mockReturnValue(new Promise<void>((done) => { finishBuild = done; }));
 
-      await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Rebuild graph" })); });
+      await act(async () => { fireEvent.click(screen.getByRole("button", { name: "重建图谱" })); });
       await act(async () => { fireEvent.click(screen.getByText("pick ontology")); });
       await act(async () => finishBuild());
 
@@ -632,7 +632,7 @@ describe("DatasetDetailPage choice wiring", () => {
       let finishBuild: () => void = () => {};
       mockCognify.mockReturnValue(new Promise<void>((done) => { finishBuild = done; }));
 
-      await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Rebuild graph" })); });
+      await act(async () => { fireEvent.click(screen.getByRole("button", { name: "重建图谱" })); });
       fireEvent.click(screen.getByText("reword assigned prompt"));
       await act(async () => { fireEvent.click(await screen.findByText("save prompt")); });
       await act(async () => finishBuild());
@@ -647,9 +647,9 @@ describe("DatasetDetailPage choice wiring", () => {
       let finishBuild: () => void = () => {};
       mockCognify.mockReturnValue(new Promise<void>((done) => { finishBuild = done; }));
 
-      await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Rebuild graph" })); });
+      await act(async () => { fireEvent.click(screen.getByRole("button", { name: "重建图谱" })); });
       fireEvent.click(screen.getByText("delete ontology"));
-      await act(async () => { fireEvent.click(await screen.findByText("confirm: Delete ontology")); });
+      await act(async () => { fireEvent.click(await screen.findByText("confirm: 删除本体")); });
       await act(async () => finishBuild());
 
       expect(mockRemoveOntologyAssignments).toHaveBeenCalledWith(instance, "onto");
@@ -663,7 +663,7 @@ describe("DatasetDetailPage choice wiring", () => {
       let finishBuild: () => void = () => {};
       mockCognify.mockReturnValue(new Promise<void>((done) => { finishBuild = done; }));
 
-      await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Rebuild graph" })); });
+      await act(async () => { fireEvent.click(screen.getByRole("button", { name: "重建图谱" })); });
       fireEvent.click(screen.getByText("create model"));
       await act(async () => { fireEvent.click(await screen.findByText("create blank model")); });
       await act(async () => finishBuild());
@@ -677,10 +677,10 @@ describe("DatasetDetailPage choice wiring", () => {
       let finishBuild: () => void = () => {};
       mockCognify.mockReturnValue(new Promise<void>((done) => { finishBuild = done; }));
 
-      await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Rebuild graph" })); });
+      await act(async () => { fireEvent.click(screen.getByRole("button", { name: "重建图谱" })); });
       fireEvent.click(screen.getByText("reword assigned prompt"));
       fireEvent.click(await screen.findByText("delete prompt"));
-      await act(async () => { fireEvent.click(await screen.findByText("confirm: Delete prompt")); });
+      await act(async () => { fireEvent.click(await screen.findByText("confirm: 删除提示词")); });
       await act(async () => finishBuild());
 
       expect(mockDeleteCustomPrompt).toHaveBeenCalledWith(instance, "p1");
@@ -696,14 +696,14 @@ describe("DatasetDetailPage choice wiring", () => {
       await waitFor(() => expect(screen.getByTestId("selected")).toHaveTextContent("null|null|onto"));
 
       fireEvent.click(screen.getByText("delete ontology"));
-      await act(async () => { fireEvent.click(await screen.findByText("confirm: Delete ontology")); });
+      await act(async () => { fireEvent.click(await screen.findByText("confirm: 删除本体")); });
 
       expect(mockNotify).toHaveBeenCalledWith({
-        title: "Ontology deleted, not unassigned",
-        message: '"onto" is gone, but the datasets that used it could not be updated and still have it selected. Choose another ontology for each of them.',
+        title: "本体已删除，但未取消分配",
+        message: '"onto" 已删除，但使用它的数据集无法更新，仍然选中着它。请为每个数据集另选一个本体。',
         color: "yellow",
       });
-      expect(mockNotify).not.toHaveBeenCalledWith(expect.objectContaining({ title: "Ontology deleted" }));
+      expect(mockNotify).not.toHaveBeenCalledWith(expect.objectContaining({ title: "本体已删除" }));
     });
 
     // This dataset is one of them: showing Automatic would hide that it still
@@ -715,7 +715,7 @@ describe("DatasetDetailPage choice wiring", () => {
       await waitFor(() => expect(screen.getByTestId("selected")).toHaveTextContent("null|null|onto"));
 
       fireEvent.click(screen.getByText("delete ontology"));
-      await act(async () => { fireEvent.click(await screen.findByText("confirm: Delete ontology")); });
+      await act(async () => { fireEvent.click(await screen.findByText("confirm: 删除本体")); });
       expect(screen.getByTestId("selected")).toHaveTextContent("null|null|onto");
 
       await act(async () => { fireEvent.click(screen.getByText("pick automatic ontology")); });
@@ -731,9 +731,9 @@ describe("DatasetDetailPage choice wiring", () => {
       await waitFor(() => expect(screen.getByTestId("selected")).toHaveTextContent("null|null|onto"));
 
       fireEvent.click(screen.getByText("delete ontology"));
-      await act(async () => { fireEvent.click(await screen.findByText("confirm: Delete ontology")); });
+      await act(async () => { fireEvent.click(await screen.findByText("confirm: 删除本体")); });
 
-      expect(screen.queryByText(/Knowledge graph is outdated/)).not.toBeInTheDocument();
+      expect(screen.queryByText(/知识图谱已过时/)).not.toBeInTheDocument();
     });
 
     // The dataset still points at the key, so a new file under it changes what
@@ -745,14 +745,14 @@ describe("DatasetDetailPage choice wiring", () => {
       await renderPage();
       await waitFor(() => expect(screen.getByTestId("selected")).toHaveTextContent("null|null|onto"));
       fireEvent.click(screen.getByText("delete ontology"));
-      await act(async () => { fireEvent.click(await screen.findByText("confirm: Delete ontology")); });
+      await act(async () => { fireEvent.click(await screen.findByText("confirm: 删除本体")); });
 
       fireEvent.click(screen.getByText("upload ontology"));
       await act(async () => { fireEvent.click(await screen.findByText("submit ontology")); });
 
       expect(mockUploadOntology).toHaveBeenCalledWith(instance, "onto", expect.any(File), undefined);
       expect(mockFlagOntologyUsers).toHaveBeenCalledWith(instance, "onto");
-      expect(await screen.findByText(/Knowledge graph is outdated/)).toBeInTheDocument();
+      expect(await screen.findByText(/知识图谱已过时/)).toBeInTheDocument();
     });
 
     it("selects and stores an uploaded ontology the dataset did not have", async () => {
@@ -773,11 +773,11 @@ describe("DatasetDetailPage choice wiring", () => {
       await renderPage();
 
       fireEvent.click(screen.getByText("delete ontology"));
-      await act(async () => { fireEvent.click(await screen.findByText("confirm: Delete ontology")); });
+      await act(async () => { fireEvent.click(await screen.findByText("confirm: 删除本体")); });
 
       expect(mockNotify).toHaveBeenCalledWith({
-        title: "Ontology deleted",
-        message: '"onto" removed, but the dataset settings could not be checked for it. If a dataset still has it selected, choose another ontology there.',
+        title: "本体已删除",
+        message: '"onto" 已移除，但无法检查数据集的设置。如果某个数据集仍选中着它，请在那里另选一个本体。',
         color: "yellow",
       });
     });
@@ -788,10 +788,10 @@ describe("DatasetDetailPage choice wiring", () => {
       await renderPage();
 
       fireEvent.click(screen.getByText("delete ontology"));
-      await act(async () => { fireEvent.click(await screen.findByText("confirm: Delete ontology")); });
+      await act(async () => { fireEvent.click(await screen.findByText("confirm: 删除本体")); });
       fireEvent.click(screen.getByText("delete ontology"));
 
-      expect(await screen.findByTestId("confirm-message")).toHaveTextContent("1 other dataset uses this ontology");
+      expect(await screen.findByTestId("confirm-message")).toHaveTextContent("另有 1 个数据集使用了此本体；它们将恢复为默认本体，其知识图谱需要重建。");
     });
   });
 
@@ -826,8 +826,8 @@ describe("DatasetDetailPage choice wiring", () => {
     it("goes back to the datasets once the dataset is deleted", async () => {
       await renderPage();
 
-      fireEvent.click(screen.getByRole("button", { name: /Delete/ }));
-      await act(async () => { fireEvent.click(await screen.findByText("confirm: Delete dataset")); });
+      fireEvent.click(screen.getByRole("button", { name: /删除/ }));
+      await act(async () => { fireEvent.click(await screen.findByText("confirm: 删除数据集")); });
 
       expect(mockPush).toHaveBeenCalledWith("/datasets");
     });
@@ -839,8 +839,8 @@ describe("DatasetDetailPage choice wiring", () => {
       await screen.findByText("pick model");
       await act(async () => {});
 
-      fireEvent.click(screen.getByRole("button", { name: /Delete/ }));
-      await act(async () => { fireEvent.click(await screen.findByText("confirm: Delete dataset")); });
+      fireEvent.click(screen.getByRole("button", { name: /删除/ }));
+      await act(async () => { fireEvent.click(await screen.findByText("confirm: 删除数据集")); });
       unmount();
       await act(async () => finish());
 

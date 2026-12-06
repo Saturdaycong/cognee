@@ -59,9 +59,9 @@ import { trackEvent } from "@/modules/analytics";
 import SearchPage from "../SearchPage";
 import type { RecallStreamHandlers } from "@/modules/datasets/recallKnowledge";
 
-const EMPTY_STATE = "What are you looking for today?";
+const EMPTY_STATE = "今天想找点什么？";
 const QUESTION = "What is in my graph?";
-const LOADING_HISTORY = { name: "Loading past conversations" } as const;
+const LOADING_HISTORY = { name: "正在加载历史会话" } as const;
 
 const SESSION = {
   session_id: "search-ui-1700000000000",
@@ -88,7 +88,7 @@ function detailWith(qas: Record<string, unknown>[], label: string | null = null)
  * rendered as a chat bubble — an unscoped query matches both and throws.
  */
 function sidebar(): HTMLElement {
-  return screen.getByText("History").closest("div")?.parentElement as HTMLElement;
+  return screen.getByText("历史记录").closest("div")?.parentElement as HTMLElement;
 }
 
 /**
@@ -174,7 +174,7 @@ describe("SearchPage", () => {
 
     render(<SearchPage />);
 
-    expect(await screen.findByText("No conversations yet")).toBeInTheDocument();
+    expect(await screen.findByText("暂无会话")).toBeInTheDocument();
   });
 
   it("titles a truncated conversation with the backend label", async () => {
@@ -195,7 +195,7 @@ describe("SearchPage", () => {
 
     render(<SearchPage />);
 
-    expect(await screen.findByText("No conversations yet")).toBeInTheDocument();
+    expect(await screen.findByText("暂无会话")).toBeInTheDocument();
     expect(screen.getByText(EMPTY_STATE)).toBeInTheDocument();
   });
 
@@ -206,7 +206,7 @@ describe("SearchPage", () => {
 
     const placeholder = screen.getByRole("status", LOADING_HISTORY);
     expect(placeholder.querySelectorAll("span[style*='animation']")).toHaveLength(4);
-    expect(screen.queryByText("No conversations yet")).not.toBeInTheDocument();
+    expect(screen.queryByText("暂无会话")).not.toBeInTheDocument();
   });
 
   it("replaces the placeholder with the conversations once they arrive", async () => {
@@ -222,7 +222,7 @@ describe("SearchPage", () => {
 
     render(<SearchPage />);
 
-    expect(await screen.findByText("No conversations yet")).toBeInTheDocument();
+    expect(await screen.findByText("暂无会话")).toBeInTheDocument();
     expect(screen.queryByRole("status", LOADING_HISTORY)).not.toBeInTheDocument();
   });
 
@@ -235,9 +235,9 @@ describe("SearchPage", () => {
 
     render(<SearchPage />);
 
-    expect(await screen.findByText("Couldn't load past conversations")).toBeInTheDocument();
+    expect(await screen.findByText("无法加载历史会话")).toBeInTheDocument();
     expect(screen.queryByRole("status", LOADING_HISTORY)).not.toBeInTheDocument();
-    expect(screen.queryByText("No conversations yet")).not.toBeInTheDocument();
+    expect(screen.queryByText("暂无会话")).not.toBeInTheDocument();
     expect(readHistoryCache("instance-1")).toBeNull();
   });
 
@@ -246,8 +246,8 @@ describe("SearchPage", () => {
 
     render(<SearchPage />);
 
-    expect(await screen.findByText("Couldn't load past conversations")).toBeInTheDocument();
-    expect(screen.queryByText("No conversations yet")).not.toBeInTheDocument();
+    expect(await screen.findByText("无法加载历史会话")).toBeInTheDocument();
+    expect(screen.queryByText("暂无会话")).not.toBeInTheDocument();
   });
 
   // Fail closed: an unresolvable identity means a teammate's conversations
@@ -257,7 +257,7 @@ describe("SearchPage", () => {
 
     render(<SearchPage />);
 
-    expect(await screen.findByText("Couldn't load past conversations")).toBeInTheDocument();
+    expect(await screen.findByText("无法加载历史会话")).toBeInTheDocument();
     expect(mockListSearchSessions).not.toHaveBeenCalled();
   });
 
@@ -294,7 +294,7 @@ describe("SearchPage", () => {
     await settle();
 
     expect(mockListSearchSessions).not.toHaveBeenCalled();
-    expect(screen.queryByText("No conversations yet")).not.toBeInTheDocument();
+    expect(screen.queryByText("暂无会话")).not.toBeInTheDocument();
     expect(screen.getByRole("status", LOADING_HISTORY)).toBeInTheDocument();
   });
 
@@ -372,20 +372,20 @@ describe("SearchPage", () => {
   it("does not carry an unused new conversation into the next visit", async () => {
     const first = render(<SearchPage />);
     await within(sidebar()).findByText(QUESTION);
-    fireEvent.click(screen.getByTitle("New conversation"));
+    fireEvent.click(screen.getByTitle("新建会话"));
     await settle();
     first.unmount();
 
     render(<SearchPage />);
     await settle();
 
-    expect(within(sidebar()).queryByText("New conversation")).not.toBeInTheDocument();
+    expect(within(sidebar()).queryByText("新建会话")).not.toBeInTheDocument();
   });
 
   it("does not cache history that could not be read in full", async () => {
     mockListSearchSessions.mockResolvedValue({ sessions: [], complete: false });
     const first = render(<SearchPage />);
-    await screen.findByText("Couldn't load past conversations");
+    await screen.findByText("无法加载历史会话");
     first.unmount();
     mockListSearchSessions.mockResolvedValue({ sessions: [SESSION], complete: true });
 
@@ -399,7 +399,7 @@ describe("SearchPage", () => {
 
     render(<SearchPage />);
 
-    expect(await screen.findByText("Couldn't load past conversations")).toBeInTheDocument();
+    expect(await screen.findByText("无法加载历史会话")).toBeInTheDocument();
     expect(screen.queryByRole("status", LOADING_HISTORY)).not.toBeInTheDocument();
     expect(screen.getByText(EMPTY_STATE)).toBeInTheDocument();
     expect(screen.getByPlaceholderText("Ask a question about your data...")).toBeEnabled();
@@ -546,10 +546,10 @@ describe("SearchPage", () => {
     fireEvent.click(await within(sidebar()).findByText(QUESTION));
     await screen.findByTestId("assistant-message");
 
-    fireEvent.click(screen.getByTitle("New conversation"));
+    fireEvent.click(screen.getByTitle("新建会话"));
 
     expect(screen.getByText(EMPTY_STATE)).toBeInTheDocument();
-    expect(within(sidebar()).queryByText("New conversation")).not.toBeInTheDocument();
+    expect(within(sidebar()).queryByText("新建会话")).not.toBeInTheDocument();
   });
 
   // ── CLO-845: a streamed answer is painted as it arrives ──
@@ -578,7 +578,7 @@ describe("SearchPage", () => {
 
     send("What is in my graph?");
 
-    expect(await screen.findByText("Searching your data…")).toBeInTheDocument();
+    expect(await screen.findByText("正在搜索你的数据…")).toBeInTheDocument();
   });
 
   it("discards the preview when the pod restarts the answer", async () => {
@@ -797,7 +797,7 @@ describe("SearchPage", () => {
         render(<SearchPage />);
         await settle();
 
-        const group = screen.getByRole("radiogroup", { name: "Search type" });
+        const group = screen.getByRole("radiogroup", { name: "搜索类型" });
         const options = within(group).getAllByRole("radio");
         expect(options.map((o) => o.textContent)).toEqual(["Text", "Code"]);
         expect(options.filter((o) => o.getAttribute("aria-checked") === "true")).toHaveLength(1);

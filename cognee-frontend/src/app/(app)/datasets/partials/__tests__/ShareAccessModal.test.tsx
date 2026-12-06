@@ -51,7 +51,7 @@ describe("ShareAccessModal", () => {
   it("says a dataset nobody else has is only the owner's", () => {
     open([{ ...OWNER, permissions: [...OWNER.permissions] }]);
 
-    expect(screen.getByText("Only you can open this dataset.")).toBeInTheDocument();
+    expect(screen.getByText("只有你可以打开此数据集。")).toBeInTheDocument();
   });
 
   it("lists who has it at which level, without the owner among them", () => {
@@ -61,9 +61,9 @@ describe("ShareAccessModal", () => {
       { principalType: "tenant", principalId: "t-1", name: "Acme", permissions: ["read"], parentUserId: null },
     ]);
 
-    expect(screen.getByRole("combobox", { name: "Access for zoe@acme.io" })).toHaveValue("edit");
-    expect(screen.getByRole("combobox", { name: "Access for Everyone in the workspace" })).toHaveValue("view");
-    expect(screen.queryByRole("combobox", { name: "Access for me@acme.io" })).not.toBeInTheDocument();
+    expect(screen.getByRole("combobox", { name: "zoe@acme.io 的访问权限" })).toHaveValue("edit");
+    expect(screen.getByRole("combobox", { name: "Everyone in the workspace 的访问权限" })).toHaveValue("view");
+    expect(screen.queryByRole("combobox", { name: "me@acme.io 的访问权限" })).not.toBeInTheDocument();
   });
 
   it("shares with a person at the chosen level, and shows it before the pod has answered", async () => {
@@ -71,11 +71,11 @@ describe("ShareAccessModal", () => {
     change.mockReturnValue(new Promise<void>((resolve) => { answer = resolve; }));
     const onChanged = open([{ ...OWNER, permissions: [...OWNER.permissions] }]);
 
-    fireEvent.change(screen.getByRole("combobox", { name: "Share with" }), { target: { value: "zoe" } });
-    fireEvent.change(screen.getByRole("combobox", { name: "Level for the new access" }), { target: { value: "edit" } });
-    fireEvent.click(screen.getByRole("button", { name: "Share" }));
+    fireEvent.change(screen.getByRole("combobox", { name: "共享给" }), { target: { value: "zoe" } });
+    fireEvent.change(screen.getByRole("combobox", { name: "新访问权限的级别" }), { target: { value: "edit" } });
+    fireEvent.click(screen.getByRole("button", { name: "共享" }));
 
-    expect(screen.getByRole("combobox", { name: "Access for zoe@acme.io" })).toHaveValue("edit");
+    expect(screen.getByRole("combobox", { name: "zoe@acme.io 的访问权限" })).toHaveValue("edit");
     expect(change).toHaveBeenCalledWith("zoe", "ds-1", "edit", expect.anything());
     expect(onChanged).not.toHaveBeenCalled();
 
@@ -90,9 +90,9 @@ describe("ShareAccessModal", () => {
       { principalType: "user", principalId: "zoe", name: "zoe@acme.io", permissions: ["read"], parentUserId: null },
     ]);
 
-    const offered = [...screen.getByRole("combobox", { name: "Share with" }).querySelectorAll("option")].map((o) => o.textContent);
+    const offered = [...screen.getByRole("combobox", { name: "共享给" }).querySelectorAll("option")].map((o) => o.textContent);
 
-    expect(offered).toEqual(["Add a person, group or everyone…", "Everyone in the workspace", "Group: Engineering"]);
+    expect(offered).toEqual(["添加个人、组或所有人…", "Everyone in the workspace", "组：Engineering"]);
   });
 
   it("takes someone's access away", async () => {
@@ -102,10 +102,10 @@ describe("ShareAccessModal", () => {
       { principalType: "tenant", principalId: "t-1", name: "Acme", permissions: ["read", "write"], parentUserId: null },
     ]);
 
-    fireEvent.click(screen.getByRole("button", { name: "Remove Everyone in the workspace" }));
+    fireEvent.click(screen.getByRole("button", { name: "移除 Everyone in the workspace" }));
 
     expect(change).toHaveBeenCalledWith("t-1", "ds-1", null, expect.anything());
-    await waitFor(() => expect(screen.getByText("Only you can open this dataset.")).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText("只有你可以打开此数据集。")).toBeInTheDocument());
   });
 
   it("puts the list back to what the pod holds when it refuses", async () => {
@@ -115,8 +115,8 @@ describe("ShareAccessModal", () => {
       { principalType: "user", principalId: "zoe", name: "zoe@acme.io", permissions: ["read"], parentUserId: null },
     ]);
 
-    fireEvent.click(screen.getByRole("button", { name: "Remove zoe@acme.io" }));
+    fireEvent.click(screen.getByRole("button", { name: "移除 zoe@acme.io" }));
 
-    await waitFor(() => expect(screen.getByRole("combobox", { name: "Access for zoe@acme.io" })).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByRole("combobox", { name: "zoe@acme.io 的访问权限" })).toBeInTheDocument());
   });
 });

@@ -9,19 +9,19 @@ const files = Array.from({ length: MAX_RENDERED_ROWS + 1 }, (_, i) => ({ id: Str
 test("DocumentList caps actual rows while keeping delete actions on the correct document", () => {
   const onDelete = jest.fn();
   const { container } = render(<DocumentList docs={files} onDelete={onDelete} />);
-  expect(container.querySelectorAll('button[title="Delete file"]')).toHaveLength(MAX_RENDERED_ROWS);
+  expect(container.querySelectorAll('button[title="删除文件"]')).toHaveLength(MAX_RENDERED_ROWS);
   expect(screen.queryByText(`file-${fmtCount(MAX_RENDERED_ROWS)}.txt`)).not.toBeInTheDocument();
-  expect(screen.getByText(`Showing ${fmtCount(MAX_RENDERED_ROWS)} of ${fmtCount(files.length)} documents`)).toBeInTheDocument();
-  fireEvent.click(container.querySelector('button[title="Delete file"]')!);
+  expect(screen.getByText(`显示 ${fmtCount(MAX_RENDERED_ROWS)} / ${fmtCount(files.length)} 个文档`)).toBeInTheDocument();
+  fireEvent.click(container.querySelector('button[title="删除文件"]')!);
   expect(onDelete).toHaveBeenCalledWith(files[0]);
 });
 
 test("FilesTable caps actual rows and does not render a hidden file", () => {
   const { container } = render(<FilesTable files={files} blobDescriptions={{}} search="" loadError={false}
     onDelete={jest.fn()} onUploadClick={jest.fn()} onRetry={jest.fn()} />);
-  expect(container.querySelectorAll('button[title="Delete file"]')).toHaveLength(MAX_RENDERED_ROWS);
+  expect(container.querySelectorAll('button[title="删除文件"]')).toHaveLength(MAX_RENDERED_ROWS);
   expect(screen.queryByText(`file-${fmtCount(MAX_RENDERED_ROWS)}.txt`)).not.toBeInTheDocument();
-  expect(screen.getByText(`Showing ${fmtCount(MAX_RENDERED_ROWS)} of ${fmtCount(files.length)} files`)).toBeInTheDocument();
+  expect(screen.getByText(`显示 ${fmtCount(files.length)} 个文件中的 ${fmtCount(MAX_RENDERED_ROWS)} 个`)).toBeInTheDocument();
 });
 
 

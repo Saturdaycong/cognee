@@ -19,8 +19,8 @@ function renderModal(overrides: Partial<React.ComponentProps<typeof NameWorkspac
   return { ...props, overlay: container.firstChild as HTMLElement };
 }
 
-const cancelButton = () => screen.getByRole("button", { name: "Cancel" });
-const submitButton = () => screen.getByRole("button", { name: /Create workspace|Continue to payment|Creating|Redirecting/ });
+const cancelButton = () => screen.getByRole("button", { name: "取消" });
+const submitButton = () => screen.getByRole("button", { name: /创建工作区|继续支付|创建中|正在跳转/ });
 
 describe("NameWorkspaceModal — escaping a submit in flight", () => {
   // The user-visible half of CLO-747: a submit that never lands used to leave
@@ -58,21 +58,21 @@ describe("NameWorkspaceModal — escaping a submit in flight", () => {
 describe("NameWorkspaceModal — free vs paid", () => {
   it("promises no charge and offers to create directly when the workspace is free", () => {
     renderModal({ isFree: true });
-    expect(screen.getByText(/costs nothing/)).toBeInTheDocument();
+    expect(screen.getByText(/无需付费/)).toBeInTheDocument();
     expect(screen.queryByText(WORKSPACE_PRICE_LABEL)).not.toBeInTheDocument();
-    expect(submitButton()).toHaveTextContent("Create workspace");
+    expect(submitButton()).toHaveTextContent("创建工作区");
   });
 
   it("names the price and sends the user to payment when it is not free", () => {
     renderModal({ isFree: false });
     expect(screen.getByText(WORKSPACE_PRICE_LABEL)).toBeInTheDocument();
-    expect(submitButton()).toHaveTextContent(`Continue to payment · ${WORKSPACE_PRICE_LABEL}`);
+    expect(submitButton()).toHaveTextContent(`继续支付 · ${WORKSPACE_PRICE_LABEL}`);
   });
 
   it("labels the in-flight state as creating rather than redirecting when free", () => {
     // A free workspace never goes to Stripe, so "Redirecting..." would be a lie.
     renderModal({ isFree: true, submitting: true });
-    expect(submitButton()).toHaveTextContent("Creating...");
+    expect(submitButton()).toHaveTextContent("创建中...");
   });
 });
 
