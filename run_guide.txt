@@ -1,0 +1,57 @@
+请问这个项目可以运行起来，然后通过web网页的形式浏览吗？
+
+  Thought for 5s
+
+● Skill(cognee-server)
+Loaded skill
+
+  Thought for 9s, searched for 1 pattern, read 1 file, listed 1 directory
+
+可以。这个项目自带一个 Next.js 网页界面（cognee-frontend/），跑起来后能在浏览器里浏览、上传数据、查看知识图谱和问答。完整本地栈是：FastAPI 后端跑在 http://localhost:8000，UI 跑在 http://localhost:3000。
+
+最简单的启动方式（一条命令起整套）
+
+在仓库根目录：
+
+uv sync --dev          # 首次需要装依赖
+uv run cognee-cli -ui         # 同时拉起后端 8000 + UI 3000
+
+前提：环境里要有 LLM_API_KEY（放在根目录 .env 或环境变量里），否则模型调用会失败。启动后浏览器打开：
+
+- UI：http://localhost:3000
+- 接口文档（Swagger）：http://localhost:8000/docs
+- 健康检查：http://localhost:8000/health
+
+手动分开起（需要分别跑两个进程）
+
+后端：
+
+uv run python -m uvicorn cognee.api.client:app --host 127.0.0.1 --port 8000
+
+前端（进入 cognee-frontend 目录）：
+
+npm ci
+npm run dev -- --hostname 127.0.0.1 --port 3000
+
+然后打开 http://localhost:3000。
+
+Windows 注意：package.json 里的 dev 脚本写的是 NEXT_TELEMETRY_DISABLED=1 next dev ... 这种 Unix 内联环境变量写法，在 PowerShell 里直接 npm run dev 可能不生效，用上面的 npm run dev -- --hostname ... --port ... 最稳妥。
+
+关于登录 / 鉴权
+
+默认 ENABLE_BACKEND_ACCESS_CONTROL=true，是多租户模式，网页访问需要登录。如果只想自己本机跑个免登录的单用户服务，在 .env 里加：
+
+dotenv
+ENABLE_BACKEND_ACCESS_CONTROL=false
+
+然后重启后端。这个只适合本地个人用，不要暴露到公网。
+
+也可以用 Docker 一键起完整栈
+
+如果你更想用容器，仓库支持 docker compose up（含 UI、MCP、Postgres、Neo4j），我可以帮你走 Docker 方式（对应 cognee-docker 技能）。
+
+---
+
+要我直接帮你把环境跑起来吗？如果需要，先确认一件事：你打算用哪家的 LLM（OpenAI / Anthropic / 本地 Ollama / 其它），我好帮你配好 LLM_API_KEY 和 .env。
+
+重新启动 Ollama——直接双击「Ollama」应用即可（CUDA_VISIBLE_DEVICES=-1 已持久化，以后自动 CPU 模式）
