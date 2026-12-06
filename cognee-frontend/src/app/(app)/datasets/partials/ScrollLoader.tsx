@@ -104,7 +104,7 @@ export default function ScrollLoader({
       }}
     >
       {busy && hasMore ? (
-        <span>Loading more…</span>
+        <span>加载更多…</span>
       ) : (
         <span>
           {fmtCount(loaded)}{total === null ? " loaded" : ` of ${fmtCount(Math.max(total, loaded))}`} {noun}

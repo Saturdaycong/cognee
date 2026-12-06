@@ -29,14 +29,14 @@ function mapStatus(raw: DatasetProcessingStatus | undefined, reason: string | nu
 }
 
 const STATUS_CFG: Record<DisplayStatus, { label: string; color: string; dotBg: string; href?: string }> = {
-  pending:   { label: "Pending",    color: "#F59E0B", dotBg: "rgba(245,158,11,0.15)" },
-  running:   { label: "Processing", color: "#F59E0B", dotBg: "rgba(245,158,11,0.15)" },
-  completed: { label: "Ready",      color: "#22C55E", dotBg: "rgba(34,197,94,0.15)" },
-  failed:    { label: "Failed",     color: "#EF4444", dotBg: "rgba(239,68,68,0.15)" },
+  pending:   { label: "待处理",    color: "#F59E0B", dotBg: "rgba(245,158,11,0.15)" },
+  running:   { label: "处理中", color: "#F59E0B", dotBg: "rgba(245,158,11,0.15)" },
+  completed: { label: "就绪",      color: "#22C55E", dotBg: "rgba(34,197,94,0.15)" },
+  failed:    { label: "失败",     color: "#EF4444", dotBg: "rgba(239,68,68,0.15)" },
   failed_insufficient_credits: {
-    label: "Failed — insufficient credits", color: "#BC9BFF", dotBg: "rgba(188,155,255,0.15)", href: "/billing",
+    label: "失败 — 积分不足", color: "#BC9BFF", dotBg: "rgba(188,155,255,0.15)", href: "/billing",
   },
-  empty:     { label: "Empty",      color: "rgba(237,236,234,0.35)", dotBg: "rgba(255,255,255,0.06)" },
+  empty:     { label: "空",      color: "rgba(237,236,234,0.35)", dotBg: "rgba(255,255,255,0.06)" },
 };
 
 export default function KnowledgeGraphPage() {
@@ -108,17 +108,17 @@ export default function KnowledgeGraphPage() {
             "<script>(function(){" +
             "document.documentElement.classList.remove('light');" +
             "window._isLightMode=false;" +
-            "var t=document.getElementById('theme-toggle');if(t)t.textContent='Light mode';" +
+            "var t=document.getElementById('theme-toggle');if(t)t.textContent='浅色模式';" +
             "})()" + closeScript;
           const blob = new Blob([html.replace("</body>", kgInject + "</body>")], { type: "text/html" });
           const url = URL.createObjectURL(blob);
           blobRef.current = url;
           setIframeSrc(url);
         } else {
-          setError("No graph data in this dataset yet.");
+          setError("该数据集暂无图谱数据。");
         }
       })
-      .catch((err) => { if (cancelled) return; setError(err.message || "Failed to load visualization"); })
+      .catch((err) => { if (cancelled) return; setError(err.message || "图谱加载失败"); })
       .finally(() => { if (cancelled) return; setLoading(false); });
 
     return () => { cancelled = true; if (blobRef.current) { URL.revokeObjectURL(blobRef.current); blobRef.current = null; } };
@@ -133,9 +133,9 @@ export default function KnowledgeGraphPage() {
       <><TrackPageView page="Mindmap" />
       <div style={{ padding: 32, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", height: "100%", gap: 12 }}>
         <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="rgba(237,236,234,0.35)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="2" /><circle cx="12" cy="5" r="1.5" /><circle cx="19" cy="16" r="1.5" /><circle cx="5" cy="16" r="1.5" /><line x1="12" y1="7" x2="12" y2="10" /><line x1="13.7" y1="13.3" x2="17.8" y2="15.2" /><line x1="10.3" y1="13.3" x2="6.2" y2="15.2" /></svg>
-        <span style={{ fontSize: 15, fontWeight: 500, color: "#EDECEA" }}>No datasets yet</span>
-        <span style={{ fontSize: 13, color: "rgba(237,236,234,0.35)", textAlign: "center", maxWidth: 360, lineHeight: "20px" }}>Create a dataset and upload documents to visualize your knowledge graph.</span>
-        <Link href="/datasets" style={{ background: "#6510F4", color: "#fff", border: "none", borderRadius: 8, padding: "8px 20px", fontSize: 13, fontWeight: 500, textDecoration: "none", marginTop: 4 }}>Go to Datasets</Link>
+        <span style={{ fontSize: 15, fontWeight: 500, color: "#EDECEA" }}>暂无数据集</span>
+        <span style={{ fontSize: 13, color: "rgba(237,236,234,0.35)", textAlign: "center", maxWidth: 360, lineHeight: "20px" }}>创建数据集并上传文档，即可可视化你的知识图谱。</span>
+        <Link href="/datasets" style={{ background: "#6510F4", color: "#fff", border: "none", borderRadius: 8, padding: "8px 20px", fontSize: 13, fontWeight: 500, textDecoration: "none", marginTop: 4 }}>前往数据集</Link>
       </div></>
     );
   }
@@ -149,7 +149,7 @@ export default function KnowledgeGraphPage() {
       {/* Header */}
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "16px 32px", flexShrink: 0, gap: 12, flexWrap: "wrap", borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          <h1 style={{ fontSize: 20, fontWeight: 300, color: "#EDECEA", margin: 0, fontFamily: '"TWKLausanne", sans-serif' }}>Mindmap</h1>
+          <h1 style={{ fontSize: 20, fontWeight: 300, color: "#EDECEA", margin: 0, fontFamily: '"TWKLausanne", sans-serif' }}>知识图谱</h1>
           <BrainSelector allowAll={false} />
           {activeDataset && (
             <div style={{ display: "flex", alignItems: "center", gap: 5, background: cfg.dotBg, border: `1px solid ${cfg.color}30`, borderRadius: 6, padding: "3px 8px" }}>
@@ -169,10 +169,10 @@ export default function KnowledgeGraphPage() {
         <button
           onClick={() => { refreshDatasets(); setVizRefreshKey((k) => k + 1); }}
           style={{ background: "rgba(0,0,0,0.75)", border: "1px solid rgba(255,255,255,0.18)", color: "#EDECEA", borderRadius: 7, padding: "6px 10px", fontSize: 12, fontWeight: 500, cursor: "pointer", display: "flex", alignItems: "center", gap: 5 }}
-          title="Refresh"
+          title="刷新"
         >
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="rgba(237,236,234,0.7)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 2v6h-6" /><path d="M3 12a9 9 0 0115.36-6.36L21 8" /><path d="M3 22v-6h6" /><path d="M21 12a9 9 0 01-15.36 6.36L3 16" /></svg>
-          Refresh
+          刷新
         </button>
       </div>
 
@@ -180,7 +180,7 @@ export default function KnowledgeGraphPage() {
       <div style={{ flex: 1, position: "relative", overflow: "hidden" }}>
         {(loading || (iframeSrc && !vizReady)) && (
           <div style={{ position: "absolute", inset: 0, zIndex: 1 }}>
-            <PageLoading name="Mindmap" />
+            <PageLoading name="知识图谱" />
           </div>
         )}
         {iframeSrc ? (
@@ -189,25 +189,25 @@ export default function KnowledgeGraphPage() {
             src={iframeSrc}
             onLoad={() => setTimeout(() => setVizReady(true), 250)}
             style={{ width: "100%", height: "100%", border: "none", opacity: vizReady ? 1 : 0, transition: "opacity 200ms ease" }}
-            title="Mindmap Visualization"
+            title="知识图谱可视化"
           />
         ) : !loading ? (
           <div style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "100%", flexDirection: "column", gap: 12 }}>
             {(datasetStatus === "pending" || datasetStatus === "running") ? (
               <>
                 <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#6510F4" strokeWidth="1.5" strokeLinecap="round" style={{ animation: "spin 2s linear infinite" }}><path d="M21 12a9 9 0 11-6.219-8.56" /></svg>
-                <span style={{ fontSize: 15, fontWeight: 500, color: "#EDECEA" }}>Graph is being generated</span>
-                <span style={{ fontSize: 13, color: "rgba(237,236,234,0.35)", textAlign: "center", maxWidth: 400, lineHeight: "20px" }}>Your data is being processed. The graph will appear here once ready.</span>
+                <span style={{ fontSize: 15, fontWeight: 500, color: "#EDECEA" }}>图谱生成中</span>
+                <span style={{ fontSize: 13, color: "rgba(237,236,234,0.35)", textAlign: "center", maxWidth: 400, lineHeight: "20px" }}>你的数据正在处理中，图谱就绪后会显示在这里。</span>
               </>
             ) : (
               <>
                 <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#A1A1AA" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="2" /><circle cx="12" cy="5" r="1.5" /><circle cx="19" cy="16" r="1.5" /><circle cx="5" cy="16" r="1.5" /><line x1="12" y1="7" x2="12" y2="10" /><line x1="13.7" y1="13.3" x2="17.8" y2="15.2" /><line x1="10.3" y1="13.3" x2="6.2" y2="15.2" /></svg>
-                <span style={{ fontSize: 15, fontWeight: 500, color: "#EDECEA" }}>No graph data yet</span>
+                <span style={{ fontSize: 15, fontWeight: 500, color: "#EDECEA" }}>暂无图谱数据</span>
                 <span style={{ fontSize: 13, color: "rgba(237,236,234,0.35)", textAlign: "center", maxWidth: 400, lineHeight: "20px" }}>
-                  Upload documents to a dataset, then configure and re-process from the{" "}
-                  <Link href="/datasets" style={{ color: "#BC9BFF", textDecoration: "underline" }}>Datasets</Link> page.
+                  将文档上传到数据集，然后在{" "}
+                  <Link href="/datasets" style={{ color: "#BC9BFF", textDecoration: "underline" }}>数据集</Link> 页面配置并重新处理。
                 </span>
-                {error && error !== "No graph data in this dataset yet." && (
+                {error && error !== "该数据集暂无图谱数据。" && (
                   <span style={{ fontSize: 11, color: "#EF4444", textAlign: "center", maxWidth: 400, fontFamily: 'ui-monospace, Menlo, Monaco, "Cascadia Mono", "Segoe UI Mono", "Roboto Mono", monospace', wordBreak: "break-all" }}>{error}</span>
                 )}
               </>
