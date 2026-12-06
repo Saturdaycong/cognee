@@ -43,25 +43,25 @@ const DEFAULT_GRAPH_SHAPE = "lr";
 
 const GRAPH_SHAPES = [{
   value: "none",
-  label: "None",
+  label: "无",
 }, {
   value: "td",
-  label: "Top-down",
+  label: "自上而下",
 }, {
   value: "bu",
-  label: "Bottom-up",
+  label: "自下而上",
 }, {
   value: "lr",
-  label: "Left-right",
+  label: "从左到右",
 }, {
   value: "rl",
-  label: "Right-left",
+  label: "从右到左",
 }, {
   value: "radialin",
-  label: "Radial-in",
+  label: "向内放射",
 }, {
   value: "radialout",
-  label: "Radial-out",
+  label: "向外放射",
 }];
 
 export default function GraphControls({ data, isAddNodeFormOpen, onGraphShapeChange, onFitIntoView, ref }: GraphControlsProps) {
@@ -84,7 +84,7 @@ export default function GraphControls({ data, isAddNodeFormOpen, onGraphShapeCha
       setNodeProperties([...nodeProperties, newProperty]);
       setNewProperty({ id: uuid4(), name: "", value: "" });
     } else {
-      alert("Please fill in both name and value fields for the new property.");
+      alert("请为新属性填写名称和值两个字段。");
     }
   };
 
@@ -156,7 +156,7 @@ export default function GraphControls({ data, isAddNodeFormOpen, onGraphShapeCha
     <>
       <div className="flex w-full">
         {/* <button onClick={() => setSelectedTab("nodeDetails")} className={classNames("cursor-pointer pt-4 pb-4 align-center text-gray-300 border-b-2 w-30 flex-1/3", { "border-b-indigo-600 text-white": selectedTab === "nodeDetails" })}> */}
-        <span className="whitespace-nowrap text-white">Node Details</span>
+        <span className="whitespace-nowrap text-white">节点详情</span>
         {/* </button> */}
         {/* <button onClick={() => setSelectedTab("feedback")} className={classNames("cursor-pointer pt-4 pb-4 align-center text-gray-300 border-b-2 w-30 flex-1/3", { "border-b-indigo-600 text-white": selectedTab === "feedback" })}>
           <span className="whitespace-nowrap">Feedback</span>
@@ -167,50 +167,50 @@ export default function GraphControls({ data, isAddNodeFormOpen, onGraphShapeCha
         {/* {selectedTab === "nodeDetails" && ( */}
         <>
           <div className="w-full flex flex-row gap-2 items-center mb-4">
-            <label className="text-gray-300 whitespace-nowrap flex-1/5">Graph Shape:</label>
+            <label className="text-gray-300 whitespace-nowrap flex-1/5">图谱布局：</label>
             <Select defaultValue={DEFAULT_GRAPH_SHAPE} onChange={handleGraphShapeControl} id="graph-shape-select" className="flex-2/5">
               {GRAPH_SHAPES.map((shape) => (
                 <option key={shape.value} value={shape.value}>{shape.label}</option>
               ))}
             </Select>
-            <NeutralButton onClick={onFitIntoView} className="flex-2/5 whitespace-nowrap">Fit Graph into View</NeutralButton>
+            <NeutralButton onClick={onFitIntoView} className="flex-2/5 whitespace-nowrap">适应视图</NeutralButton>
           </div>
 
 
           {isAddNodeFormOpen ? (
             <form className="flex flex-col gap-4" onSubmit={() => {}}>
               <div className="flex flex-row gap-4 items-center">
-                <span className="text-gray-300 whitespace-nowrap">Source Node ID:</span>
+                <span className="text-gray-300 whitespace-nowrap">源节点 ID：</span>
                 <Input readOnly type="text" defaultValue={selectedNode!.id} />
               </div>
               <div className="flex flex-col gap-4 items-end">
                 {nodeProperties.map((property) => (
                   <div key={property.id} className="w-full flex flex-row gap-2 items-center">
-                    <Input className="flex-1/3" type="text" placeholder="Property name" required value={property.name} onChange={handlePropertyChange.bind(null, property, "name")} />
-                    <Input className="flex-2/3" type="text" placeholder="Property value" required value={property.value} onChange={handlePropertyChange.bind(null, property, "value")} />
+                    <Input className="flex-1/3" type="text" placeholder="属性名称" required value={property.name} onChange={handlePropertyChange.bind(null, property, "name")} />
+                    <Input className="flex-2/3" type="text" placeholder="属性值" required value={property.value} onChange={handlePropertyChange.bind(null, property, "value")} />
                     <button className="border-1 border-white p-2 rounded-sm" onClick={handlePropertyDelete.bind(null, property)}>
                       <DeleteIcon width={16} height={18} color="white" />
                     </button>
                   </div>
                 ))}
                 <div className="w-full flex flex-row gap-2 items-center">
-                  <Input className="flex-1/3" type="text" placeholder="Property name" required value={newProperty.name} onChange={handleNewPropertyChange.bind(null, newProperty, "name")} />
-                  <Input className="flex-2/3" type="text" placeholder="Property value" required value={newProperty.value} onChange={handleNewPropertyChange.bind(null, newProperty, "value")} />
-                  <NeutralButton type="button" className="" onClick={handlePropertyAdd}>Add</NeutralButton>
+                  <Input className="flex-1/3" type="text" placeholder="属性名称" required value={newProperty.name} onChange={handleNewPropertyChange.bind(null, newProperty, "name")} />
+                  <Input className="flex-2/3" type="text" placeholder="属性值" required value={newProperty.value} onChange={handleNewPropertyChange.bind(null, newProperty, "value")} />
+                  <NeutralButton type="button" className="" onClick={handlePropertyAdd}>添加</NeutralButton>
                 </div>
               </div>
-              <CTAButton type="submit">Add Node</CTAButton>
+              <CTAButton type="submit">添加节点</CTAButton>
             </form>
           ) : (
             selectedNode ? (
               <div className="flex flex-col gap-4">
                 <div className="flex flex-col gap-2 overflow-y-auto max-h-96 pr-2">
                   <div className="flex gap-2 items-top">
-                    <span className="text-gray-300">ID:</span>
+                    <span className="text-gray-300">ID：</span>
                     <span className="text-white">{selectedNode.id}</span>
                   </div>
                   <div className="flex gap-2 items-top">
-                    <span className="text-gray-300">Label:</span>
+                    <span className="text-gray-300">标签：</span>
                     <span className="text-white">{selectedNode.label}</span>
                   </div>
 
@@ -225,7 +225,7 @@ export default function GraphControls({ data, isAddNodeFormOpen, onGraphShapeCha
                 {/* <CTAButton type="button" onClick={() => {}}>Edit Node</CTAButton> */}
               </div>
             ) : (
-              <span className="text-white">No node selected.</span>
+              <span className="text-white">未选择节点。</span>
             )
           )}
         </>

@@ -44,10 +44,10 @@ export default function LocalSignOutPage() {
       <Flex className="flex-1 flex-col items-center justify-center px-6">
         <AuthCard>
           <Title order={2} className="!text-[1.75rem] !font-light !text-[#EDECEA]">
-            Sign-out failed
+            退出登录失败
           </Title>
           <Text role="alert" size="sm" className="!text-center" style={{ color: "#FCA5A5" }}>
-            You are still signed in: the backend at {getLocalApiUrl()} did not confirm the sign-out.
+            你仍处于登录状态：{getLocalApiUrl()} 的后端未确认退出登录。
           </Text>
           <Button
             loading={failedAttempt < attempt}
@@ -55,7 +55,7 @@ export default function LocalSignOutPage() {
             h="3rem"
             className="!w-full !rounded-full !bg-[#BC9BFF] !text-[#1e1e1c] hover:!bg-[#A87CFF] !transition-colors !border-none"
           >
-            <Text size="sm" fw={500}>Try again</Text>
+            <Text size="sm" fw={500}>重试</Text>
           </Button>
         </AuthCard>
       </Flex>

@@ -6,12 +6,12 @@ import type { EnrichmentRun } from "@/modules/sessions/getSessions";
 import { formatDate, formatRelativeTime } from "./format";
 
 const INFO_TEXT =
-  "As a session accumulates turns or goes idle, Cognee automatically runs improve(): the session's questions, answers and feedback are bridged into the permanent knowledge graph — weighting existing memories by feedback, persisting the conversation, distilling reusable lessons and enriching the graph. Future sessions recall from the enriched graph.";
+  "当会话累积轮次或进入空闲状态时，Cognee 会自动运行 improve()：会话中的问题、回答和反馈会被桥接进永久知识图谱——按反馈为已有记忆加权、持久化对话、提炼可复用的经验并增强知识图谱。后续会话将从增强后的知识图谱中召回。";
 
 const STATUS_META = {
-  completed: { color: "#22C55E", label: "Completed" },
-  running: { color: "#6510F4", label: "Running" },
-  failed: { color: "#EF4444", label: "Failed" },
+  completed: { color: "#22C55E", label: "已完成" },
+  running: { color: "#6510F4", label: "运行中" },
+  failed: { color: "#EF4444", label: "失败" },
 } as const;
 
 function InfoIcon() {
@@ -73,7 +73,7 @@ export default function SelfImprovementCard({ datasetId, runs, loading }: { data
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#BC9BFF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.2 2.2m8.4 8.4l2.2 2.2M5.6 18.4l2.2-2.2m8.4-8.4l2.2-2.2" />
         </svg>
-        <span style={{ fontSize: 11, fontWeight: 700, color: "#BC9BFF", letterSpacing: "0.06em", textTransform: "uppercase" }}>Self-improvement</span>
+        <span style={{ fontSize: 11, fontWeight: 700, color: "#BC9BFF", letterSpacing: "0.06em", textTransform: "uppercase" }}>自我改进</span>
         <InfoIcon />
       </div>
 
@@ -84,23 +84,23 @@ export default function SelfImprovementCard({ datasetId, runs, loading }: { data
         </div>
       ) : !info ? (
         <span style={{ fontSize: 12, color: "rgba(237,236,234,0.55)", lineHeight: 1.5 }}>
-          No graph enrichment yet. Improve runs automatically once this session accumulates turns or goes idle.
+          还没有知识图谱增强。当此会话累积轮次或进入空闲状态后，改进会自动运行。
         </span>
       ) : (
         <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
           <Row
-            label="Last graph enrichment"
+            label="最近一次知识图谱增强"
             value={
               <span title={lastFull ?? undefined} style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
                 {status && <span style={{ width: 6, height: 6, borderRadius: "50%", background: status.color, flexShrink: 0 }} title={status.label} />}
                 {lastFull}{lastRel ? ` · ${lastRel}` : ""}
-                {info.status === "running" && <span style={{ fontSize: 11, color: "rgba(188,155,255,0.8)" }}>in progress</span>}
-                {info.status === "failed" && <span style={{ fontSize: 11, color: "#EF4444" }}>failed</span>}
+                {info.status === "running" && <span style={{ fontSize: 11, color: "rgba(188,155,255,0.8)" }}>进行中</span>}
+                {info.status === "failed" && <span style={{ fontSize: 11, color: "#EF4444" }}>失败</span>}
               </span>
             }
           />
           <Row
-            label="Dataset"
+            label="数据集"
             value={info.dataset_name ?? (
               <span style={{ fontFamily: 'ui-monospace, Menlo, Monaco, "Cascadia Mono", "Segoe UI Mono", "Roboto Mono", monospace', fontSize: 11 }}>{datasetId}</span>
             )}

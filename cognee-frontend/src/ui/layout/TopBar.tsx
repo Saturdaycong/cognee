@@ -56,21 +56,21 @@ function Slash() {
 // ── Page name from path ──
 
 const ROUTE_LABELS: Record<string, string> = {
-  "/": "Overview", "/dashboard": "Overview",
-  "/datasets": "Datasets", "/sessions": "Sessions", "/search": "Search",
-  "/knowledge-graph": "Mindmap",
+  "/": "概览", "/dashboard": "概览",
+  "/datasets": "数据集", "/sessions": "会话", "/search": "搜索",
+  "/knowledge-graph": "思维导图",
   // /business is the same page as /knowledge-graph (page.tsx re-exports
   // BusinessPage) but had no entry here, so visiting it directly fell back
   // to a derived "Business" breadcrumb while the nav-linked /knowledge-graph
   // correctly showed "Mindmap" for identical content.
-  "/business": "Mindmap",
-  "/integrations": "Integrations",
-  "/api-keys": "API Keys",
-  "/settings": "Settings",
-  "/onboarding": "Onboarding", "/members": "Members",
-  "/memory-gap-analysis": "Memory coverage",
-  "/analytics": "Analytics",
-  "/activity": "Activity",
+  "/business": "思维导图",
+  "/integrations": "集成",
+  "/api-keys": "API密钥",
+  "/settings": "设置",
+  "/onboarding": "新手引导", "/members": "成员",
+  "/memory-gap-analysis": "记忆覆盖范围",
+  "/analytics": "分析",
+  "/activity": "活动",
 };
 
 // ── TopBar ──
@@ -174,10 +174,10 @@ export default function TopBar() {
                 />
                 <div style={{ display: "flex", flexDirection: "column" }}>
                   <span style={{ fontSize: 13, fontWeight: workspace.id === ws.id ? 500 : 400, color: blocked ? "#71717A" : workspace.id === ws.id ? "rgba(188,155,255,0.60)" : "#EDECEA" }}>{ws.name}</span>
-                  {blocked && <span style={{ fontSize: 10, color: "rgba(237,236,234,0.55)" }}>No active subscription</span>}
+                  {blocked && <span style={{ fontSize: 10, color: "rgba(237,236,234,0.55)" }}>无有效订阅</span>}
                   {(asleep || isWaking || wakeFailed) && (
                     <span style={{ fontSize: 10, color: "rgba(237,236,234,0.55)" }}>
-                      {wakeFailed ? "Didn't wake up" : isWaking ? "Waking up…" : "Asleep · wakes when you open it"}
+                      {wakeFailed ? "未能唤醒" : isWaking ? "正在唤醒…" : "休眠中 · 打开时唤醒"}
                     </span>
                   )}
                 </div>
@@ -195,7 +195,7 @@ export default function TopBar() {
               >
                 <PlusIcon />
                 <span style={{ fontSize: 13, fontWeight: 500, color: "#6510F4" }}>
-                  Create new workspace
+                  创建工作区
                 </span>
               </div>
             </>
@@ -206,9 +206,9 @@ export default function TopBar() {
         {isDatasetDetail ? (
           <>
             <Slash />
-            <Link href="/datasets" className="hover:opacity-70" style={{ fontSize: 14, fontWeight: 500, color: "rgba(237,236,234,0.55)" }}>Datasets</Link>
+            <Link href="/datasets" className="hover:opacity-70" style={{ fontSize: 14, fontWeight: 500, color: "rgba(237,236,234,0.55)" }}>数据集</Link>
             <Slash />
-            <span style={{ fontSize: 14, fontWeight: 500, color: "rgba(237,236,234,0.7)" }}>Documents</span>
+            <span style={{ fontSize: 14, fontWeight: 500, color: "rgba(237,236,234,0.7)" }}>文档</span>
           </>
         ) : basePath !== "/" && basePath !== "/dashboard" ? (
           <><Slash /><span style={{ fontSize: 14, fontWeight: 500, color: "rgba(237,236,234,0.7)" }}>{pageName}</span></>

@@ -49,8 +49,8 @@ const MAX_SKELETON_ROWS = 6;
 
 // What a pending answer says about itself, per stage the pod streams.
 const STAGE_LABELS: Record<string, string> = {
-  retrieving: "Searching your data…",
-  generating: "Writing…",
+  retrieving: "正在搜索你的数据…",
+  generating: "正在生成…",
 };
 
 // ── Date grouping ──
@@ -60,11 +60,11 @@ function dateLabel(dateStr: string): string {
   const now = new Date();
   const diffMs = now.getTime() - d.getTime();
   const diffDays = Math.floor(diffMs / 86400000);
-  if (diffDays === 0) return "Today";
-  if (diffDays === 1) return "Yesterday";
-  if (diffDays < 7) return "This week";
-  if (diffDays < 30) return "This month";
-  return "Older";
+  if (diffDays === 0) return "今天";
+  if (diffDays === 1) return "昨天";
+  if (diffDays < 7) return "本周";
+  if (diffDays < 30) return "本月";
+  return "更早";
 }
 
 // ── Icons ──
@@ -379,7 +379,7 @@ export default function SearchPage() {
           conversations: dropMessage(state.conversations, convoId, loadingMsg.id),
         }));
       } else {
-        const content = err instanceof Error ? err.message : "Search failed";
+        const content = err instanceof Error ? err.message : "搜索失败";
         patchAnswer((m) => ({ ...m, content, loading: false, stage: undefined, error: true }));
       }
     } finally {
@@ -415,8 +415,8 @@ export default function SearchPage() {
       {/* Header */}
       <div style={{ padding: "24px 32px 16px", display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexShrink: 0 }}>
         <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-          <h1 style={{ fontSize: 20, fontWeight: 300, color: "#EDECEA", margin: 0, fontFamily: '"TWKLausanne", sans-serif' }}>Search</h1>
-          <p style={{ fontSize: 14, color: "rgba(237,236,234,0.55)", margin: 0 }}>Ask questions about your knowledge graph and agent memory.</p>
+          <h1 style={{ fontSize: 20, fontWeight: 300, color: "#EDECEA", margin: 0, fontFamily: '"TWKLausanne", sans-serif' }}>搜索</h1>
+          <p style={{ fontSize: 14, color: "rgba(237,236,234,0.55)", margin: 0 }}>针对你的知识图谱和智能体记忆提问。</p>
         </div>
       </div>
 
@@ -428,12 +428,12 @@ export default function SearchPage() {
         <div style={{ width: 260, borderRight: "1px solid rgba(255,255,255,0.08)", display: "flex", flexDirection: "column", flexShrink: 0 }}>
           {/* Sidebar header */}
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "14px 16px", borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
-            <span style={{ fontSize: 13, fontWeight: 700, color: "#EDECEA" }}>History</span>
+            <span style={{ fontSize: 13, fontWeight: 700, color: "#EDECEA" }}>历史记录</span>
             <div style={{ display: "flex", gap: 4 }}>
-              <button onClick={newConversation} className="cursor-pointer rounded p-1" style={{ background: "none", border: "none", color: "#BC9BFF", display: "flex" }} title="New conversation">
+              <button onClick={newConversation} className="cursor-pointer rounded p-1" style={{ background: "none", border: "none", color: "#BC9BFF", display: "flex" }} title="新建会话">
                 <PlusIcon />
               </button>
-              <button onClick={() => setSidebarOpen(false)} className="cursor-pointer rounded p-1" style={{ background: "none", border: "none", color: "rgba(237,236,234,0.5)", display: "flex" }} title="Close sidebar">
+              <button onClick={() => setSidebarOpen(false)} className="cursor-pointer rounded p-1" style={{ background: "none", border: "none", color: "rgba(237,236,234,0.5)", display: "flex" }} title="关闭侧边栏">
                 <SidebarIcon />
               </button>
             </div>
@@ -444,7 +444,7 @@ export default function SearchPage() {
             {allConversations.length === 0 && pendingHistory === 0 && (
               <div style={{ padding: "24px 12px", textAlign: "center" }}>
                 <span style={{ fontSize: 12, color: "rgba(237,236,234,0.35)" }}>
-                  {historyFailed ? "Couldn't load past conversations" : "No conversations yet"}
+                  {historyFailed ? "无法加载历史会话" : "暂无会话"}
                 </span>
               </div>
             )}
@@ -497,7 +497,7 @@ export default function SearchPage() {
         {/* Sidebar toggle when collapsed */}
         {!sidebarOpen && (
           <div style={{ padding: "10px 12px 0" }}>
-            <button onClick={() => setSidebarOpen(true)} className="cursor-pointer rounded p-1.5" style={{ background: "none", border: "none", color: "rgba(237,236,234,0.5)", display: "flex" }} title="Open history">
+            <button onClick={() => setSidebarOpen(true)} className="cursor-pointer rounded p-1.5" style={{ background: "none", border: "none", color: "rgba(237,236,234,0.5)", display: "flex" }} title="打开历史记录">
               <SidebarIcon />
             </button>
           </div>
@@ -507,7 +507,7 @@ export default function SearchPage() {
         <div style={{ flex: 1, overflowY: "auto", padding: "24px 32px" }}>
           {isEmpty && (
             <div style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", height: "100%", gap: 16 }}>
-              <h2 style={{ fontSize: 20, fontWeight: 300, color: "#EDECEA", margin: 0, fontFamily: '"TWKLausanne", sans-serif', textAlign: "center" }}>What are you looking for today?</h2>
+              <h2 style={{ fontSize: 20, fontWeight: 300, color: "#EDECEA", margin: 0, fontFamily: '"TWKLausanne", sans-serif', textAlign: "center" }}>今天想找点什么？</h2>
               <div style={{ display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "center", marginTop: 8 }}>
                 {suggestions.map((s) => (
                   <button
@@ -618,7 +618,7 @@ export default function SearchPage() {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={handleKeyDown}
-                placeholder={hasAccess ? placeholder : "Subscribe to use search..."}
+                placeholder={hasAccess ? placeholder : "订阅后即可使用搜索…"}
                 rows={1}
                 style={{ flex: 1, border: "none", outline: "none", fontSize: 14, color: "#EDECEA", fontFamily: "inherit", background: "transparent", resize: "none", minHeight: 24, maxHeight: 120 }}
                 onInput={(e) => { const t = e.target as HTMLTextAreaElement; t.style.height = "24px"; t.style.height = t.scrollHeight + "px"; }}

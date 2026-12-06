@@ -65,7 +65,7 @@ export default function UploadProgressBar({ progress }: { progress: UploadProgre
 
       {isTransferring && progress.batchesTotal > 0 && (
         <span style={{ fontSize: 11, color: "rgba(237,236,234,0.4)" }}>
-          Batch {Math.min(progress.batchesCompleted + 1, progress.batchesTotal)} of {progress.batchesTotal}
+          第 {Math.min(progress.batchesCompleted + 1, progress.batchesTotal)} / {progress.batchesTotal} 批
         </span>
       )}
 

@@ -74,7 +74,7 @@ export default function SearchTypeSelector({ value, onChange }: SearchTypeSelect
   return (
     <div
       role="radiogroup"
-      aria-label="Search type"
+      aria-label="搜索类型"
       data-testid="search-type-selector"
       onKeyDown={handleKeyDown}
       style={{ display: "flex", alignItems: "center", gap: 6 }}

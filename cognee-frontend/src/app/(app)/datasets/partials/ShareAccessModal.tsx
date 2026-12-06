@@ -34,7 +34,7 @@ function grantsOf(access: DatasetAccess, labels: ReadonlyMap<string, string>): G
     .filter((grant) => grant.principalId !== access.ownerId && grant.parentUserId === null)
     .map((grant) => ({
       principalId: grant.principalId,
-      label: grant.principalType === "tenant" ? WORKSPACE_LABEL : (grant.name ?? labels.get(grant.principalId) ?? "Unknown"),
+      label: grant.principalType === "tenant" ? WORKSPACE_LABEL : (grant.name ?? labels.get(grant.principalId) ?? "未知"),
       level: levelFor(grant.permissions),
     }));
 }
@@ -62,7 +62,7 @@ export default function ShareAccessModal({
     try {
       await changeDatasetAccess(principalId, datasetId, target, cogniInstance);
     } catch (e) {
-      notifyFailure(target ? "Access not changed" : "Access not removed", e);
+      notifyFailure(target ? "访问权限未更改" : "访问权限未移除", e);
       setLocal(null);
     }
     onChanged();
@@ -74,40 +74,40 @@ export default function ShareAccessModal({
   const chosen = options.find((candidate) => candidate.id === pick);
 
   return (
-    <ModalShell onClose={onClose} label={`Share ${datasetName}`} width={520}>
+    <ModalShell onClose={onClose} label={`共享 ${datasetName}`} width={520}>
       <div>
-        <h2 style={modalTitleStyle}>Share {datasetName}</h2>
-        <p style={modalHintStyle}>Private until you share it. Give a person, a group or the whole workspace the same access to it.</p>
+        <h2 style={modalTitleStyle}>共享 {datasetName}</h2>
+        <p style={modalHintStyle}>在你共享之前保持私有。可以将相同的访问权限授予某个人、某个组或整个工作区。</p>
       </div>
 
       <div style={{ display: "flex", flexDirection: "column", border: `1px solid ${BORDER_SOFT}`, borderRadius: 10 }}>
-        {grants.length === 0 && <div style={{ padding: 16, fontSize: 13, color: TEXT_FAINT }}>Only you can open this dataset.</div>}
+        {grants.length === 0 && <div style={{ padding: 16, fontSize: 13, color: TEXT_FAINT }}>只有你可以打开此数据集。</div>}
         {grants.map((grant, index) => (
           <div key={grant.principalId} className="flex items-center gap-3"
             style={{ padding: "10px 14px", borderTop: index === 0 ? "none" : `1px solid ${BORDER_SOFT}` }}>
             <span className="flex-1 min-w-0 truncate" style={{ fontSize: 14, color: TEXT }}>{grant.label}</span>
-            <AccessLevelSelect value={grant.level} disabled={!cogniInstance} label={`Access for ${grant.label}`}
+            <AccessLevelSelect value={grant.level} disabled={!cogniInstance} label={`${grant.label} 的访问权限`}
               onChange={(next) => void change(grant.principalId, grant.label, next)} />
-            <button style={ghostButtonStyle} aria-label={`Remove ${grant.label}`}
-              onClick={() => void change(grant.principalId, grant.label, null)}>Remove</button>
+            <button style={ghostButtonStyle} aria-label={`移除 ${grant.label}`}
+              onClick={() => void change(grant.principalId, grant.label, null)}>移除</button>
           </div>
         ))}
       </div>
 
       <div className="flex items-center gap-2">
-        <select aria-label="Share with" value={pick} onChange={(event) => setPick(event.target.value)}
+        <select aria-label="共享给" value={pick} onChange={(event) => setPick(event.target.value)}
           disabled={candidates === null} style={{ ...selectStyle, flex: 1, minWidth: 0 }}>
-          <option value="">{candidates === null ? "Loading…" : "Add a person, group or everyone…"}</option>
+          <option value="">{candidates === null ? "加载中…" : "添加个人、组或所有人…"}</option>
           {options.map((candidate) => (
             <option key={candidate.id} value={candidate.id}>
-              {candidate.kind === "role" ? `Group: ${candidate.label}` : candidate.label}
+              {candidate.kind === "role" ? `组：${candidate.label}` : candidate.label}
             </option>
           ))}
         </select>
-        <AccessLevelSelect value={level} disabled={false} label="Level for the new access" onChange={setLevel} />
+        <AccessLevelSelect value={level} disabled={false} label="新访问权限的级别" onChange={setLevel} />
         <button style={primaryButtonStyle} disabled={!chosen || !tenantId}
           onClick={() => { if (chosen) { void change(chosen.id, chosen.label, level); setPick(""); } }}>
-          Share
+          共享
         </button>
       </div>
       <p style={{ ...modalHintStyle, margin: 0 }}>

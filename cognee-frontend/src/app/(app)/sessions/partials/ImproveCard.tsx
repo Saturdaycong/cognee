@@ -46,17 +46,17 @@ export default function ImproveCard({ run }: { run: EnrichmentRun }) {
           <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
             <path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.2 2.2m8.4 8.4l2.2 2.2M5.6 18.4l2.2-2.2m8.4-8.4l2.2-2.2" />
           </svg>
-          Improve
+          改进
         </span>
         <span title={full} style={{ fontSize: 11, color: "rgba(237,236,234,0.45)", fontVariantNumeric: "tabular-nums" }}>{formatRelativeTime(run.created_at)}</span>
-        {run.status === "completed" && <span style={{ fontSize: 11, color: GREEN }}>success</span>}
-        {run.status === "failed" && <span style={{ fontSize: 11, color: "#EF4444" }}>failed</span>}
-        {run.status === "running" && <span style={{ fontSize: 11, color: PURPLE.color }}>in progress</span>}
+        {run.status === "completed" && <span style={{ fontSize: 11, color: GREEN }}>成功</span>}
+        {run.status === "failed" && <span style={{ fontSize: 11, color: "#EF4444" }}>失败</span>}
+        {run.status === "running" && <span style={{ fontSize: 11, color: PURPLE.color }}>进行中</span>}
       </div>
       <div style={{ fontSize: 13, lineHeight: 1.55, color: "rgba(237,236,234,0.7)" }}>
         {run.status === "failed"
-          ? "Graph enrichment did not complete — no memory was bridged this run"
-          : "Session memory bridged into the knowledge graph"}
+          ? "知识图谱增强未完成——本次运行没有桥接任何记忆"
+          : "会话记忆已桥接进知识图谱"}
       </div>
       {run.status === "failed" && run.failure_reason && (
         <div style={{ fontSize: 11, lineHeight: 1.5, color: "rgba(239,68,68,0.75)" }}>
@@ -64,7 +64,7 @@ export default function ImproveCard({ run }: { run: EnrichmentRun }) {
         </div>
       )}
       <div style={{ display: "flex", gap: 12, fontSize: 11, color: "rgba(237,236,234,0.45)", fontVariantNumeric: "tabular-nums" }}>
-        <span>{run.count} {run.count === 1 ? "stage" : "stages"}</span>
+        <span>{run.count} 个阶段</span>
         {duration && <span>{duration}</span>}
       </div>
     </div>

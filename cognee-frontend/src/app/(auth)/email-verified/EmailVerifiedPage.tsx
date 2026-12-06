@@ -17,10 +17,10 @@ export default function EmailVerifiedPage() {
                 className="!text-[2.5rem] !font-light !leading-[1.1] !tracking-[-0.04em] !text-[#EDECEA]"
                 style={{ fontFamily: '"TWKLausanne", sans-serif' }}
               >
-                Email verified!
+                邮箱已验证！
               </Title>
               <Text size="sm" className="!text-[#EDECEA]/85 !font-light !text-center">
-                Your account is ready. Sign in to get started.
+                你的账户已就绪，登录即可开始。
               </Text>
             </Flex>
 
@@ -30,7 +30,7 @@ export default function EmailVerifiedPage() {
                 className="!w-full !rounded-full !bg-[#BC9BFF] !text-[#1e1e1c] hover:!bg-[#A87CFF] !transition-colors !border-none"
               >
                 <Text size="sm" fw={500}>
-                  Sign in
+                  登录
                 </Text>
               </Button>
             </Link>

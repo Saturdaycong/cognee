@@ -3,7 +3,7 @@
 import { tokens } from "@/ui/theme/tokens";
 
 // $5/mo workspace base fee — shown in the create-workspace modal.
-export const WORKSPACE_PRICE_LABEL = "$5/month";
+export const WORKSPACE_PRICE_LABEL = "$5/月";
 
 interface NameWorkspaceModalProps {
   name: string;
@@ -40,18 +40,18 @@ export default function NameWorkspaceModal({
       >
         <div style={{ marginBottom: 16 }}>
           <h2 style={{ fontSize: 16, fontWeight: 700, color: "#EDECEA", margin: 0, fontFamily: '"TWKLausanne", sans-serif' }}>
-            Create a new workspace
+            创建工作区
           </h2>
           <p style={{ fontSize: 13, color: "rgba(237,236,234,0.55)", margin: "4px 0 0" }}>
-            Name your workspace. You can switch between workspaces from the top bar.
+            为工作区命名。你可以在顶部栏切换工作区。
           </p>
         </div>
         <div style={{ display: "flex", alignItems: "flex-start", gap: 8, marginBottom: 14, padding: "10px 12px", borderRadius: 8, background: "rgba(188,155,255,0.1)", border: "1px solid rgba(188,155,255,0.25)" }}>
           <span style={{ fontSize: 12.5, color: "rgba(237,236,234,0.8)", lineHeight: 1.45 }}>
             {isFree ? (
-              <>Your first workspace is <strong style={{ color: "#EDECEA" }}>free</strong>. Workspaces you were invited to don&apos;t count, so this one costs nothing.</>
+              <>第一个工作区 <strong style={{ color: "#EDECEA" }}>免费</strong>。被邀请加入的工作区不计入其中，所以这个工作区无需付费。</>
             ) : (
-              <>A new workspace costs <strong style={{ color: "#EDECEA" }}>{WORKSPACE_PRICE_LABEL}</strong>. You&apos;ll be taken to Stripe to confirm payment — the workspace is created once payment succeeds.</>
+              <>新工作区费用为 <strong style={{ color: "#EDECEA" }}>{WORKSPACE_PRICE_LABEL}</strong>。你将前往 Stripe 确认付款——付款成功后即创建工作区。</>
             )}
           </span>
         </div>
@@ -61,7 +61,7 @@ export default function NameWorkspaceModal({
           onChange={(e) => setName(e.target.value)}
           autoFocus
           maxLength={50}
-          placeholder="Workspace name"
+          placeholder="工作区名称"
           style={{
             width: "100%",
             boxSizing: "border-box",
@@ -91,7 +91,7 @@ export default function NameWorkspaceModal({
             onClick={onClose}
             style={{ padding: "8px 14px", borderRadius: 8, border: "1px solid rgba(255,255,255,0.12)", background: "transparent", color: "#EDECEA", fontSize: 13, cursor: "pointer" }}
           >
-            Cancel
+            取消
           </button>
           <button
             type="submit"
@@ -99,8 +99,8 @@ export default function NameWorkspaceModal({
             style={{ padding: "8px 14px", borderRadius: 8, border: "none", background: tokens.purple, color: "#fff", fontSize: 13, fontWeight: 500, cursor: !valid || submitting ? "default" : "pointer", opacity: !valid || submitting ? 0.6 : 1 }}
           >
             {submitting
-              ? (isFree ? "Creating..." : "Redirecting...")
-              : (isFree ? "Create workspace" : `Continue to payment · ${WORKSPACE_PRICE_LABEL}`)}
+              ? (isFree ? "创建中..." : "正在跳转...")
+              : (isFree ? "创建工作区" : `继续支付 · ${WORKSPACE_PRICE_LABEL}`)}
           </button>
         </div>
       </form>

@@ -23,11 +23,11 @@ interface InsufficientCreditsModalProps {
 }
 
 const OPERATION_LABELS: Record<string, string> = {
-  remember: "upload",
-  cognify: "processing",
-  improve: "processing",
-  search: "search",
-  recall: "search",
+  remember: "上传",
+  cognify: "处理",
+  improve: "处理",
+  search: "搜索",
+  recall: "搜索",
 };
 
 // Fed by InsufficientCreditsProvider, which is the single mount point that
@@ -46,7 +46,7 @@ export default function InsufficientCreditsModal({
 
   if (!isOpen) return null;
 
-  const actionLabel = operation ? OPERATION_LABELS[operation] ?? operation : "this action";
+  const actionLabel = operation ? OPERATION_LABELS[operation] ?? operation : "此操作";
 
   function goToBilling(): void {
     trackEvent({ pageName: "Insufficient Credits Modal", eventName: "insufficient_credits_billing_clicked", additionalProperties: { operation: operation ?? "unknown" } });
@@ -69,7 +69,7 @@ export default function InsufficientCreditsModal({
         style={{ background: "rgba(15,15,15,0.92)", backdropFilter: "blur(16px)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 12, padding: 24, width: 420, display: "flex", flexDirection: "column", gap: 16, boxShadow: "0 16px 48px rgba(0,0,0,0.12)" }}
       >
         <h2 style={{ fontSize: 18, fontWeight: 700, color: "#EDECEA", margin: 0 }}>
-          Not enough credits to run {actionLabel}
+          积分不足，无法执行{actionLabel}
         </h2>
         {/* While autoRechargeLoading, we genuinely don't know the tenant's
             auto-recharge state yet, so this branch must not assert either
@@ -77,26 +77,26 @@ export default function InsufficientCreditsModal({
             flip a moment later once the fetch resolves. */}
         {autoRechargeLoading ? (
           <p style={{ fontSize: 13, color: "rgba(237,236,234,0.55)", margin: 0 }}>
-            Checking your workspace&apos;s credit balance…
+            正在检查你工作区的积分余额…
           </p>
         ) : autoRecharge?.enabled && autoRecharge.lastError ? (
           <p style={{ fontSize: 13, color: "#FCA5A5", margin: 0 }}>
-            Auto recharge is on but the last automatic charge failed: {autoRecharge.lastError} Add
-            credits manually or update your card on the billing page.
+            自动充值已开启，但上次自动扣费失败：{autoRecharge.lastError} 请手动添加
+            积分，或在账单页面更新你的银行卡。
           </p>
         ) : autoRecharge?.enabled ? (
           <p style={{ fontSize: 13, color: "rgba(237,236,234,0.55)", margin: 0 }}>
-            Auto recharge is on — a top-up may take a couple of minutes. Retry shortly, or add
-            credits on the billing page to continue right away.
+            自动充值已开启 — 充值可能需要几分钟。请稍后重试，或在账单页面添加
+            积分以立即继续。
           </p>
         ) : (
           <p style={{ fontSize: 13, color: "rgba(237,236,234,0.55)", margin: 0 }}>
-            Your workspace doesn&apos;t have enough credits left. Add credits on the billing page to continue.
+            你的工作区剩余积分不足。请在账单页面添加积分以继续。
           </p>
         )}
 
         <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "10px 12px", borderRadius: 8, border: "1px solid rgba(101,16,244,0.45)", background: "rgba(101,16,244,0.08)" }}>
-          <span style={{ fontSize: 12, color: "rgba(237,236,234,0.55)" }}>Current balance</span>
+          <span style={{ fontSize: 12, color: "rgba(237,236,234,0.55)" }}>当前余额</span>
           <span style={{ flex: 1, textAlign: "right", fontSize: 15, fontWeight: 700, color: "#EDECEA", fontVariantNumeric: "tabular-nums" }}>
             {isLoadingBalance ? <Loader size={14} color="#EDECEA" /> : remainingUsd !== null ? `$${remainingUsd.toFixed(2)}` : "—"}
           </span>
@@ -108,14 +108,14 @@ export default function InsufficientCreditsModal({
             className="cursor-pointer"
             style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 8, padding: "8px 16px", fontSize: 13, fontWeight: 500, color: "rgba(237,236,234,0.7)", fontFamily: "inherit" }}
           >
-            Dismiss
+            关闭
           </button>
           <button
             onClick={goToBilling}
             className="cursor-pointer"
             style={{ background: "#6510F4", border: "none", borderRadius: 8, padding: "8px 16px", fontSize: 13, fontWeight: 500, color: "#fff", fontFamily: "inherit" }}
           >
-            Go to billing
+            前往账单
           </button>
         </div>
       </div>

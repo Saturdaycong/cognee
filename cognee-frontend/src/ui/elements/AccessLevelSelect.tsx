@@ -25,7 +25,7 @@ export default function AccessLevelSelect({ value, disabled, label, onChange }: 
       style={{ ...selectStyle, width: 132, cursor: disabled ? "default" : "pointer" }}
       onChange={(event) => { if (isAccessLevel(event.target.value)) onChange(event.target.value); }}
     >
-      {value === null && <option value="" disabled>Custom</option>}
+      {value === null && <option value="" disabled>自定义</option>}
       {ACCESS_LEVELS.map((option) => (
         <option key={option.value} value={option.value}>{option.label}</option>
       ))}

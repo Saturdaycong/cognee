@@ -47,7 +47,7 @@ export default function ActivityLog({ ref }: ActivityLogProps) {
             <span className="flex-2/3 text-white  whitespace-normal">{activity.activity}</span>
           </div>
         ))}
-        {!activityLog.length && <span className="text-white">No activity logged.</span>}
+        {!activityLog.length && <span className="text-white">暂无活动记录。</span>}
       </div>
     </div>
   );

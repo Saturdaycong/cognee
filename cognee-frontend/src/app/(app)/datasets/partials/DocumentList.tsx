@@ -50,9 +50,9 @@ export default function DocumentList<T extends DocRow>({
               <button
                 onClick={() => onDelete(doc)}
                 style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 6, padding: "3px 10px", fontSize: 11, fontWeight: 500, color: "rgba(237,236,234,0.7)", cursor: "pointer", flexShrink: 0 }}
-                title="Delete file"
+                title="删除文件"
               >
-                Delete
+                删除
               </button>
             </div>
           </div>
@@ -60,7 +60,7 @@ export default function DocumentList<T extends DocRow>({
       })}
       {hidden > 0 && (
         <div style={{ padding: "8px 16px", fontSize: 11, color: "rgba(237,236,234,0.35)", textAlign: "center" }}>
-          Showing {fmtCount(MAX_RENDERED_ROWS)} of {fmtCount(docs.length)} documents
+          显示 {fmtCount(MAX_RENDERED_ROWS)} / {fmtCount(docs.length)} 个文档
         </div>
       )}
     </>

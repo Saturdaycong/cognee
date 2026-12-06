@@ -32,7 +32,7 @@ export default function NavbarNavItem({ item, pathname, railed, isLocked }: Navb
   if (isLocked(item.link)) {
     return (
       <div
-        title={railed ? `${item.text} — available once your workspace is ready` : "Available once your workspace is ready"}
+        title={railed ? `${item.text} — 工作区就绪后可用` : "工作区就绪后可用"}
         className={`flex items-center gap-[10px] rounded-[6px] px-3 py-2 text-[14px] ${railed ? "justify-center" : ""}`}
         style={{ color: "rgba(237,236,234,0.3)", cursor: "not-allowed", userSelect: "none" }}
         aria-disabled="true"

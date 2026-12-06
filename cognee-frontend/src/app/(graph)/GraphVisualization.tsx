@@ -265,8 +265,8 @@ export default function GraphVisualization({ ref, data, graphControls, className
           dagMode={graphShape as unknown as undefined}
           dagLevelDistance={100}
           graphData={{
-            nodes: [{ id: 1, label: "Add" }, { id: 2, label: "Cognify" }, { id: 3, label: "Search" }],
-            links: [{ source: 1, target: 2, label: "but don't forget to" }, { source: 2, target: 3, label: "and after that you can" }],
+            nodes: [{ id: 1, label: "添加" }, { id: 2, label: "认知化" }, { id: 3, label: "搜索" }],
+            links: [{ source: 1, target: 2, label: "但别忘了" }, { source: 2, target: 3, label: "之后你可以" }],
           }}
 
           nodeLabel="label"

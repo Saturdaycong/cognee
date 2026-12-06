@@ -84,7 +84,7 @@ export default function DatasetsPage() {
 
   if (isLoading) {
     return (
-      <><TrackPageView page="Brains" /><PageLoading name="Datasets" /></>
+      <><TrackPageView page="Brains" /><PageLoading name="数据集" /></>
     );
   }
 
@@ -117,8 +117,8 @@ export default function DatasetsPage() {
 
       {deleteDocTarget && (
         <DeleteConfirmModal
-          title="Delete document"
-          message={<>Are you sure you want to delete <strong>{decodeFilename(deleteDocTarget.name)}</strong>? This action cannot be undone.</>}
+          title="删除文档"
+          message={<>确定要删除 <strong>{decodeFilename(deleteDocTarget.name)}</strong> 吗？此操作无法撤销。</>}
           onConfirm={() => handleDeleteFile(deleteDocTarget.id)}
           onCancel={() => setDeleteDocTarget(null)}
           busy={deletingDocId === deleteDocTarget.id}
@@ -137,8 +137,8 @@ export default function DatasetsPage() {
 
       {deleteTarget && (
         <DeleteConfirmModal
-          title="Delete dataset"
-          message={<>Are you sure you want to delete <strong>{deleteTarget.name}</strong>? This will permanently remove the dataset and all its files.</>}
+          title="删除数据集"
+          message={<>确定要删除 <strong>{deleteTarget.name}</strong> 吗？这将永久移除该数据集及其所有文件。</>}
           onConfirm={() => handleDelete(deleteTarget)}
           onCancel={() => setDeleteTarget(null)}
         />
@@ -159,13 +159,13 @@ export default function DatasetsPage() {
       {/* ── Header ── */}
       <div style={{ padding: "24px 32px 16px", display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexShrink: 0 }}>
         <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-          <h1 style={{ fontSize: 20, fontWeight: 300, color: "#EDECEA", margin: 0, fontFamily: '"TWKLausanne", sans-serif' }}>Datasets</h1>
-          <p style={{ fontSize: 14, color: "rgba(237,236,234,0.55)", margin: 0 }}>{showGroups ? "Upload documents to build searchable knowledge graphs and share them with the teams that need them." : "Upload documents to build searchable knowledge graphs."}</p>
+          <h1 style={{ fontSize: 20, fontWeight: 300, color: "#EDECEA", margin: 0, fontFamily: '"TWKLausanne", sans-serif' }}>数据集</h1>
+          <p style={{ fontSize: 14, color: "rgba(237,236,234,0.55)", margin: 0 }}>{showGroups ? "上传文档以构建可搜索的知识图谱，并与需要的团队共享。" : "上传文档以构建可搜索的知识图谱。"}</p>
         </div>
         <button onClick={handleRefresh} disabled={refreshing}
           className="hover:bg-white/10 cursor-pointer"
           style={{ background: "rgba(255,255,255,0.06)", color: "rgba(237,236,234,0.7)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 8, padding: "8px 12px", fontSize: 13, fontWeight: 500, display: "flex", alignItems: "center", gap: 4 }}
-          title="Refresh">
+          title="刷新">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(237,236,234,0.7)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
             style={refreshing ? { animation: "spin 1s linear infinite" } : undefined}>
             <path d="M21 2v6h-6" /><path d="M3 12a9 9 0 0115.36-6.36L21 8" /><path d="M3 22v-6h6" /><path d="M21 12a9 9 0 01-15.36 6.36L3 16" />
@@ -186,7 +186,7 @@ export default function DatasetsPage() {
             selectedId={selectedId}
             outdatedIds={outdatedDatasets}
             toolbar={<DatasetListFilters search={finder.search} status={finder.statusFilter} onSearch={finder.setSearch} onStatus={finder.setStatusFilter} />}
-            emptyLabel={finder.narrowed ? "No datasets match this filter" : null}
+            emptyLabel={finder.narrowed ? "没有符合此筛选条件的数据集" : null}
             onSelect={handleSelectDataset}
             onCreate={() => { trackEvent({ pageName: "Brains", eventName: "dataset_create_modal_opened" }); setShowCreate(true); }}
             onDelete={(ds) => setDeleteTarget(ds)}
@@ -227,14 +227,14 @@ export default function DatasetsPage() {
         /* ── Load-error state — never render "no datasets" for a failed fetch ── */
         <div style={{ flex: 1, display: "flex", flexDirection: "column", paddingInline: 32, paddingBottom: 32 }}>
           <div style={{ flex: 1, background: "rgba(255,255,255,0.06)", backdropFilter: "blur(12px)", border: "1px solid rgba(239,68,68,0.3)", borderRadius: 12, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 10, padding: 48 }}>
-            <span style={{ fontSize: 16, fontWeight: 700, color: "#F87171" }}>Couldn&rsquo;t load your datasets</span>
+            <span style={{ fontSize: 16, fontWeight: 700, color: "#F87171" }}>无法加载你的数据集</span>
             <p style={{ fontSize: 14, color: "rgba(237,236,234,0.35)", margin: 0, maxWidth: 340, textAlign: "center" }}>
-              Your datasets are safe — we just couldn&rsquo;t reach the server. This can happen while a large upload is still processing.
+              你的数据集安然无恙 —— 只是暂时无法连接服务器。在大量上传仍在处理时可能会出现这种情况。
             </p>
             <button onClick={handleRefresh} disabled={refreshing}
               className="cursor-pointer hover:bg-white/10"
               style={{ background: "rgba(255,255,255,0.06)", color: "#EDECEA", border: "1px solid rgba(255,255,255,0.15)", borderRadius: 8, padding: "8px 20px", fontSize: 14, fontWeight: 500, marginTop: 8 }}>
-              {refreshing ? "Retrying…" : "Retry"}
+              {refreshing ? "重试中…" : "重试"}
             </button>
           </div>
         </div>
@@ -245,14 +245,14 @@ export default function DatasetsPage() {
             <div style={{ width: 56, height: 56, background: "rgba(188,155,255,0.20)", border: "1px solid rgba(188,155,255,0.35)", borderRadius: 12, display: "flex", alignItems: "center", justifyContent: "center" }}>
               <EmptyDocIcon />
             </div>
-            <span style={{ fontSize: 16, fontWeight: 700, color: "#EDECEA" }}>No datasets yet</span>
+            <span style={{ fontSize: 16, fontWeight: 700, color: "#EDECEA" }}>还没有数据集</span>
             <p style={{ fontSize: 14, color: "rgba(237,236,234,0.35)", margin: 0, maxWidth: 340, textAlign: "center" }}>
-              A dataset turns the documents you upload into a searchable knowledge graph — Cognee extracts entities and relationships so you can query them later. Create your first one to get started.
+              数据集会把你上传的文档转化为可搜索的知识图谱 —— Cognee 会提取实体和关系，方便你之后查询。创建你的第一个数据集即可开始。
             </p>
             <button onClick={() => { trackEvent({ pageName: "Brains", eventName: "dataset_create_modal_opened" }); setShowCreate(true); }}
               className="hover:bg-[#5A0ED6] cursor-pointer"
               style={{ background: "#6510F4", color: "#fff", border: "none", borderRadius: 8, padding: "8px 20px", fontSize: 14, fontWeight: 500, display: "flex", alignItems: "center", gap: 6, marginTop: 12 }}>
-              <PlusIcon /> Create dataset
+              <PlusIcon /> 创建数据集
             </button>
           </div>
         </div>

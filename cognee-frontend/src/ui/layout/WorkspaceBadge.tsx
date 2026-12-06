@@ -15,10 +15,10 @@ const FOREGROUND = "#EDECEA";
 const HOLLOW_MIX_PERCENT = 55;
 
 const STATE_LABEL: Record<WorkspaceBadgeState, string> = {
-  active: "running",
-  asleep: "asleep",
-  waking: "waking up",
-  blocked: "no active subscription",
+  active: "运行中",
+  asleep: "休眠中",
+  waking: "正在唤醒",
+  blocked: "无有效订阅",
 };
 
 function hollowColor(color: string): string {
@@ -54,7 +54,7 @@ export default function WorkspaceBadge({
       // The badge is the only place the state is shown once the picker closes,
       // and a dashed border says nothing to a screen reader.
       role="img"
-      aria-label={`${initial} workspace, ${STATE_LABEL[state]}`}
+      aria-label={`${initial} 工作区，${STATE_LABEL[state]}`}
       style={{
         width: size,
         height: size,

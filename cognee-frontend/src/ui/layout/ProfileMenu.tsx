@@ -42,7 +42,7 @@ export default function ProfileMenu({ userName, userEmail, profileHref = "/setti
     <div ref={containerRef} className="relative">
       <button
         onClick={toggle}
-        aria-label="Account menu"
+        aria-label="账户菜单"
         aria-expanded={isOpen}
         className="flex items-center justify-center rounded-full cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#BC9BFF]"
         style={{ width: 28, height: 28, background: "#6C47FF", border: "none" }}
@@ -91,7 +91,7 @@ export default function ProfileMenu({ userName, userEmail, profileHref = "/setti
             style={{ fontSize: 13, color: "#EDECEA", textDecoration: "none" }}
           >
             <PersonIcon />
-            Profile
+            个人资料
           </Link>
 
           <div style={{ height: 1, background: "rgba(255,255,255,0.08)", margin: "2px -6px" }} />
@@ -103,7 +103,7 @@ export default function ProfileMenu({ userName, userEmail, profileHref = "/setti
             style={{ fontSize: 13, color: "#FF8A80", textDecoration: "none" }}
           >
             <LogoutIcon />
-            Log out
+            退出登录
           </a>
         </div>
       )}

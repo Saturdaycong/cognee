@@ -68,8 +68,8 @@ export default function NameFields({
       <TextInput
         id={`${idPrefix}-first-name`}
         ref={inputRefs?.firstName}
-        label="First name"
-        placeholder="First name"
+        label="名"
+        placeholder="名"
         autoComplete="given-name"
         value={value.firstName}
         onChange={(event) => onChange({ ...value, firstName: event.currentTarget.value })}
@@ -85,8 +85,8 @@ export default function NameFields({
       <TextInput
         id={`${idPrefix}-last-name`}
         ref={inputRefs?.lastName}
-        label="Last name"
-        placeholder="Last name"
+        label="姓"
+        placeholder="姓"
         autoComplete="family-name"
         value={value.lastName}
         onChange={(event) => onChange({ ...value, lastName: event.currentTarget.value })}

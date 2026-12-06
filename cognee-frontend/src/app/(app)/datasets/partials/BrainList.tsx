@@ -39,31 +39,31 @@ const STATUS_DOT: Record<BrainStatus, string> = {
 };
 
 const STATUS_LABEL: Record<BrainStatus, string> = {
-  pending: "Pending",
-  running: "Processing",
-  completed: "Ready",
-  failed: "Failed",
-  failed_insufficient_credits: "Failed — insufficient credits",
-  empty: "Empty",
-  loading: "Loading",
+  pending: "待处理",
+  running: "处理中",
+  completed: "就绪",
+  failed: "失败",
+  failed_insufficient_credits: "失败 —— 积分不足",
+  empty: "空",
+  loading: "加载中",
 };
 
 const STATUS_HINT: Record<BrainStatus, string> = {
-  pending: "Queued, not started yet",
-  running: "Building the knowledge graph",
-  completed: "Processed and ready to query",
-  failed: "Processing failed",
-  failed_insufficient_credits: "Your workspace ran out of credits mid-run — top up on the billing page",
-  empty: "No documents added yet",
-  loading: "Loading",
+  pending: "已排队，尚未开始",
+  running: "正在构建知识图谱",
+  completed: "已处理，可以查询",
+  failed: "处理失败",
+  failed_insufficient_credits: "你的工作区在运行中途积分耗尽 —— 请在账单页面充值",
+  empty: "尚未添加文档",
+  loading: "加载中",
 };
 
 const OUTDATED_DOT = "#F97316";
-const OUTDATED_LABEL = "Outdated";
-const OUTDATED_HINT = "Config changed — needs rebuilding";
+const OUTDATED_LABEL = "已过时";
+const OUTDATED_HINT = "配置已变更 —— 需要重新构建";
 const INCOMPLETE_DOT = "#F59E0B";
-const INCOMPLETE_LABEL = "Partially processed";
-const INCOMPLETE_HINT = "Some imported items are not ready to search";
+const INCOMPLETE_LABEL = "部分已处理";
+const INCOMPLETE_HINT = "部分已导入项尚未准备好用于搜索";
 
 export default function BrainList<T extends BrainListItem>({
   brains,
@@ -89,9 +89,9 @@ export default function BrainList<T extends BrainListItem>({
   return (
     <div style={{ width: 312, flexShrink: 0, borderRight: "1px solid rgba(255,255,255,0.1)", display: "flex", flexDirection: "column", overflow: "hidden" }}>
       <div style={{ height: 44, padding: "0 14px", borderBottom: "1px solid rgba(255,255,255,0.1)", flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-        <span style={{ fontSize: 11, fontWeight: 700, color: "rgba(237,236,234,0.55)", letterSpacing: "0.08em", textTransform: "uppercase" }}>Datasets</span>
+        <span style={{ fontSize: 11, fontWeight: 700, color: "rgba(237,236,234,0.55)", letterSpacing: "0.08em", textTransform: "uppercase" }}>数据集</span>
         <button onClick={onCreate} className="hover:bg-[#5A0ED6] cursor-pointer" style={{ background: "#6510F4", color: "#fff", border: "none", borderRadius: 6, padding: "3px 10px", fontSize: 11, fontWeight: 500, display: "flex", alignItems: "center", gap: 4 }}>
-          <PlusIcon /> New dataset
+          <PlusIcon /> 新建数据集
         </button>
       </div>
       {toolbar}
@@ -148,20 +148,20 @@ export default function BrainList<T extends BrainListItem>({
                 <span title={ds.name}>{ds.name}</span>
                 {ds.processingCounts && (
                   <span style={{ display: "block", fontSize: 11, fontWeight: 400, color: "rgba(237,236,234,0.6)", marginTop: 4 }}>
-                    {ds.processingCounts.completed} / {ds.processingCounts.total} ready · {ds.processingCounts.pending} remaining
+                    {ds.processingCounts.completed} / {ds.processingCounts.total} 就绪 · {ds.processingCounts.pending} 剩余
                   </span>
                 )}
               </span>
               <span style={{ fontSize: 11, color: "rgba(237,236,234,0.35)", flexShrink: 0, minWidth: 16, textAlign: "right" }}>
-                {docsLoadingRow ? <SkeletonBar width={14} height={8} /> : processing ? "processing" : docsUnknown ? "N/A" : ds.documents}
+                {docsLoadingRow ? <SkeletonBar width={14} height={8} /> : processing ? "处理中" : docsUnknown ? "N/A" : ds.documents}
               </span>
               {ds.name !== "default_dataset" && !isPendingDataset(ds.id) && (
                 <button
                   onClick={(e) => { e.stopPropagation(); onDelete(ds); }}
                   style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 6, padding: "3px 10px", fontSize: 11, fontWeight: 500, color: "rgba(237,236,234,0.7)", cursor: "pointer", flexShrink: 0 }}
-                  title="Delete dataset"
+                  title="删除数据集"
                 >
-                  Delete
+                  删除
                 </button>
               )}
             </div>

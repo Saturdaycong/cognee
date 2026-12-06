@@ -107,29 +107,29 @@ interface NavSection {
 
 const NAV_SECTIONS: NavSection[] = [
   {
-    label: "General",
+    label: "通用",
     items: [
-      { text: "Overview", link: "/dashboard", icon: HouseIcon },
+      { text: "概览", link: "/dashboard", icon: HouseIcon },
       {
-        text: "Datasets",
+        text: "数据集",
         link: "/datasets",
         icon: DatabaseIcon,
         // Both live inside datasets: skills are scoped to one, and sessions
         // become dataset data. The submenu only unfolds inside the subtree.
         children: [
-          { text: "Sessions", link: "/sessions", icon: SessionsIcon },
-          { text: "Skills", link: "/skills", icon: SkillsIcon },
+          { text: "会话", link: "/sessions", icon: SessionsIcon },
+          { text: "技能", link: "/skills", icon: SkillsIcon },
         ],
       },
-      { text: "Graph", link: "/knowledge-graph", icon: GraphIcon },
-      { text: "Search", link: "/search", icon: SearchIcon },
+      { text: "知识图谱", link: "/knowledge-graph", icon: GraphIcon },
+      { text: "搜索", link: "/search", icon: SearchIcon },
     ],
   },
   {
-    label: "Connect",
+    label: "连接",
     items: [
-      { text: "Integrations", link: "/integrations", icon: IntegrationsIcon },
-      { text: "API Keys", link: "/api-keys", icon: KeyIcon },
+      { text: "集成", link: "/integrations", icon: IntegrationsIcon },
+      { text: "API密钥", link: "/api-keys", icon: KeyIcon },
     ],
   },
 ];
@@ -169,8 +169,8 @@ export default function CustomAppShellNavbar() {
             edge that fades in on hover (Notion-style). No dedicated header row. */}
         <button
           onClick={toggleCollapsed}
-          aria-label={railed ? "Expand sidebar" : "Collapse sidebar"}
-          title={railed ? "Expand sidebar" : "Collapse sidebar"}
+          aria-label={railed ? "展开侧边栏" : "折叠侧边栏"}
+          title={railed ? "展开侧边栏" : "折叠侧边栏"}
           className="cursor-pointer hidden sm:flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
           style={{ position: "absolute", top: 8, right: 6, width: 18, height: 44, borderRadius: 6, background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.08)", zIndex: 10 }}
           onMouseEnter={e => ((e.currentTarget as HTMLElement).style.background = "rgba(255,255,255,0.12)")}
@@ -186,7 +186,7 @@ export default function CustomAppShellNavbar() {
         <div className="flex sm:hidden items-center justify-end flex-shrink-0 px-3" style={{ height: 40 }}>
           <button
             onClick={close}
-            aria-label="Close navigation"
+            aria-label="关闭导航"
             className="cursor-pointer"
             style={{ background: "none", border: "none", fontSize: 20, color: "rgba(255,255,255,0.6)", padding: 4 }}
           >

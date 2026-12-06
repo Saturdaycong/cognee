@@ -60,23 +60,23 @@ export default function MemoryCustomizationBar({
 }): ReactElement {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-      <span style={{ fontSize: 12, fontWeight: 700, color: "rgba(237,236,234,0.35)", letterSpacing: 0.3, textTransform: "uppercase" }}>Memory customization</span>
+      <span style={{ fontSize: 12, fontWeight: 700, color: "rgba(237,236,234,0.35)", letterSpacing: 0.3, textTransform: "uppercase" }}>记忆定制</span>
       <div style={{ display: "flex", gap: 16 }}>
         {/* Graph model dropdown */}
         <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-          <span style={labelStyle}>Graph Model <Tooltip label="Define entity types and relationships to control how Cognee structures your knowledge graph." withArrow multiline w={240} position="top"><span style={{ display: "inline-flex" }}><InfoIcon /></span></Tooltip></span>
+          <span style={labelStyle}>图谱模型 <Tooltip label="定义实体类型和关系，以控制 Cognee 如何构建你的知识图谱。" withArrow multiline w={240} position="top"><span style={{ display: "inline-flex" }}><InfoIcon /></span></Tooltip></span>
           <Menu shadow="md" width={220} position="bottom-start" withinPortal>
             <Menu.Target>
               <button className="cursor-pointer hover:bg-white/10" style={triggerStyle}>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(237,236,234,0.7)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="6" cy="6" r="3" /><circle cx="18" cy="6" r="3" /><circle cx="12" cy="18" r="3" /><line x1="8.5" y1="7.5" x2="10.5" y2="16" /><line x1="15.5" y1="7.5" x2="13.5" y2="16" /></svg>
-                {selectedModelId ? (graphModels.find((m) => m.id === selectedModelId)?.name ?? "Automatic") : "Automatic"}
+                {selectedModelId ? (graphModels.find((m) => m.id === selectedModelId)?.name ?? "自动") : "自动"}
                 {chevron}
               </button>
             </Menu.Target>
             <Menu.Dropdown style={dropdownStyle}>
-              <Menu.Label style={labelStyle}>Graph Model</Menu.Label>
-              <Menu.Item style={itemStyle} onClick={() => onSelectModel(null)} leftSection={checkOrBlank(selectedModelId === null)} rightSection={<span style={{ fontSize: 11, color: "rgba(237,236,234,0.35)" }}>Default</span>}>
-                Automatic
+              <Menu.Label style={labelStyle}>图谱模型</Menu.Label>
+              <Menu.Item style={itemStyle} onClick={() => onSelectModel(null)} leftSection={checkOrBlank(selectedModelId === null)} rightSection={<span style={{ fontSize: 11, color: "rgba(237,236,234,0.35)" }}>默认</span>}>
+                自动
               </Menu.Item>
               {graphModels.length > 0 && <Menu.Divider style={{ borderColor: "rgba(255,255,255,0.08)" }} />}
               {graphModels.map((model) => (
@@ -86,7 +86,7 @@ export default function MemoryCustomizationBar({
                   onClick={() => onSelectModel(model.id)}
                   leftSection={checkOrBlank(selectedModelId === model.id)}
                   rightSection={
-                    <button onClick={(e) => { e.stopPropagation(); onEditModel(model.id); }} className="cursor-pointer hover:opacity-100" style={{ background: "none", border: "none", padding: 2, opacity: 0.4, transition: "opacity 150ms" }} title="Edit model">{editIcon}</button>
+                    <button onClick={(e) => { e.stopPropagation(); onEditModel(model.id); }} className="cursor-pointer hover:opacity-100" style={{ background: "none", border: "none", padding: 2, opacity: 0.4, transition: "opacity 150ms" }} title="编辑模型">{editIcon}</button>
                   }
                 >
                   {model.name}
@@ -94,7 +94,7 @@ export default function MemoryCustomizationBar({
               ))}
               <Menu.Divider style={{ borderColor: "rgba(255,255,255,0.08)" }} />
               <Menu.Item style={{ ...itemStyle, color: "#6510F4", fontWeight: 500 }} onClick={onCreateModel} leftSection={<span style={{ width: 16, textAlign: "center" }}>+</span>}>
-                Create new
+                新建
               </Menu.Item>
             </Menu.Dropdown>
           </Menu>
@@ -102,19 +102,19 @@ export default function MemoryCustomizationBar({
 
         {/* Custom prompt dropdown */}
         <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-          <span style={labelStyle}>Prompt <Tooltip label="Custom instructions that guide how Cognee extracts entities and relationships from your data." withArrow multiline w={240} position="top"><span style={{ display: "inline-flex" }}><InfoIcon /></span></Tooltip></span>
+          <span style={labelStyle}>提示词 <Tooltip label="指导 Cognee 如何从你的数据中提取实体和关系的自定义指令。" withArrow multiline w={240} position="top"><span style={{ display: "inline-flex" }}><InfoIcon /></span></Tooltip></span>
           <Menu shadow="md" width={220} position="bottom-start" withinPortal>
             <Menu.Target>
               <button className="cursor-pointer hover:bg-white/10" style={triggerStyle}>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(237,236,234,0.7)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" /></svg>
-                {selectedPromptName ?? "Automatic"}
+                {selectedPromptName ?? "自动"}
                 {chevron}
               </button>
             </Menu.Target>
             <Menu.Dropdown style={dropdownStyle}>
-              <Menu.Label style={labelStyle}>Custom Prompt</Menu.Label>
-              <Menu.Item style={itemStyle} onClick={() => onSelectPrompt(null)} leftSection={checkOrBlank(selectedPromptName === null)} rightSection={<span style={{ fontSize: 11, color: "rgba(237,236,234,0.35)" }}>Default</span>}>
-                Automatic
+              <Menu.Label style={labelStyle}>自定义提示词</Menu.Label>
+              <Menu.Item style={itemStyle} onClick={() => onSelectPrompt(null)} leftSection={checkOrBlank(selectedPromptName === null)} rightSection={<span style={{ fontSize: 11, color: "rgba(237,236,234,0.35)" }}>默认</span>}>
+                自动
               </Menu.Item>
               {Object.keys(customPrompts).length > 0 && <Menu.Divider style={{ borderColor: "rgba(255,255,255,0.08)" }} />}
               {Object.entries(customPrompts).map(([name, text]) => (
@@ -124,7 +124,7 @@ export default function MemoryCustomizationBar({
                   onClick={() => onSelectPrompt(name)}
                   leftSection={checkOrBlank(selectedPromptName === name)}
                   rightSection={
-                    <button onClick={(e) => { e.stopPropagation(); onEditPrompt(name, text); }} className="cursor-pointer hover:opacity-100" style={{ background: "none", border: "none", padding: 2, opacity: 0.4, transition: "opacity 150ms" }} title="Edit prompt">{editIcon}</button>
+                    <button onClick={(e) => { e.stopPropagation(); onEditPrompt(name, text); }} className="cursor-pointer hover:opacity-100" style={{ background: "none", border: "none", padding: 2, opacity: 0.4, transition: "opacity 150ms" }} title="编辑提示词">{editIcon}</button>
                   }
                 >
                   {name}
@@ -132,7 +132,7 @@ export default function MemoryCustomizationBar({
               ))}
               <Menu.Divider style={{ borderColor: "rgba(255,255,255,0.08)" }} />
               <Menu.Item style={{ ...itemStyle, color: "#6510F4", fontWeight: 500 }} onClick={onCreatePrompt} leftSection={<span style={{ width: 16, textAlign: "center" }}>+</span>}>
-                Create new
+                新建
               </Menu.Item>
             </Menu.Dropdown>
           </Menu>
@@ -140,19 +140,19 @@ export default function MemoryCustomizationBar({
 
         {/* Ontology dropdown */}
         <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-          <span style={labelStyle}>Ontology <Tooltip label="Upload a formal ontology (OWL/RDF) to enforce domain-specific vocabulary and relationships in your knowledge graph." withArrow multiline w={240} position="top"><span style={{ display: "inline-flex" }}><InfoIcon /></span></Tooltip></span>
+          <span style={labelStyle}>本体 <Tooltip label="上传正式本体（OWL/RDF），以在知识图谱中强制使用领域特定词汇和关系。" withArrow multiline w={240} position="top"><span style={{ display: "inline-flex" }}><InfoIcon /></span></Tooltip></span>
           <Menu shadow="md" width={260} position="bottom-start" withinPortal>
             <Menu.Target>
               <button className="cursor-pointer hover:bg-white/10" style={triggerStyle}>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(237,236,234,0.7)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z" /></svg>
-                {selectedOntologyKey ?? "Automatic"}
+                {selectedOntologyKey ?? "自动"}
                 {chevron}
               </button>
             </Menu.Target>
             <Menu.Dropdown style={dropdownStyle}>
-              <Menu.Label style={labelStyle}>Ontology</Menu.Label>
+              <Menu.Label style={labelStyle}>本体</Menu.Label>
               <Menu.Item style={itemStyle} onClick={() => onSelectOntology(null)} leftSection={checkOrBlank(selectedOntologyKey === null)}>
-                Automatic
+                自动
               </Menu.Item>
               {Object.keys(ontologies).length > 0 && <Menu.Divider style={{ borderColor: "rgba(255,255,255,0.08)" }} />}
               {Object.entries(ontologies).map(([key, meta]) => (
@@ -162,7 +162,7 @@ export default function MemoryCustomizationBar({
                   onClick={() => onSelectOntology(key)}
                   leftSection={checkOrBlank(selectedOntologyKey === key)}
                   rightSection={
-                    <button onClick={(e) => { e.stopPropagation(); onDeleteOntology(key); }} className="cursor-pointer hover:opacity-100" style={{ background: "none", border: "none", padding: 4, opacity: 0.5, transition: "opacity 150ms", minWidth: 20, minHeight: 20, display: "flex", alignItems: "center", justifyContent: "center" }} title="Delete ontology">{trashIcon}</button>
+                    <button onClick={(e) => { e.stopPropagation(); onDeleteOntology(key); }} className="cursor-pointer hover:opacity-100" style={{ background: "none", border: "none", padding: 4, opacity: 0.5, transition: "opacity 150ms", minWidth: 20, minHeight: 20, display: "flex", alignItems: "center", justifyContent: "center" }} title="删除本体">{trashIcon}</button>
                   }
                 >
                   <span title={meta.filename} style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", display: "block" }}>{meta.filename}</span>
@@ -170,7 +170,7 @@ export default function MemoryCustomizationBar({
               ))}
               <Menu.Divider style={{ borderColor: "rgba(255,255,255,0.08)" }} />
               <Menu.Item style={{ ...itemStyle, color: "#6510F4", fontWeight: 500 }} onClick={onUploadOntology} leftSection={<span style={{ width: 16, textAlign: "center" }}>+</span>}>
-                Upload new
+                上传新的
               </Menu.Item>
             </Menu.Dropdown>
           </Menu>

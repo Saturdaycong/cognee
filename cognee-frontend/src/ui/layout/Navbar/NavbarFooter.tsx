@@ -106,39 +106,39 @@ export default function NavbarFooter({ railed }: NavbarFooterProps): React.JSX.E
             href={BOOK_A_CALL_LINK}
             target="_blank"
             rel="noopener noreferrer"
-            title={railed ? "Book a call" : undefined}
+            title={railed ? "预约通话" : undefined}
             className="cursor-pointer"
             style={ROW_STYLE}
             onMouseEnter={hoverIn}
             onMouseLeave={hoverOut}
           >
             <CalendarIcon />
-            {!railed && "Book a call"}
+            {!railed && "预约通话"}
           </Link>
           <button
             onClick={() => setFeedbackOpen(true)}
-            title={railed ? "Feedback" : undefined}
+            title={railed ? "反馈" : undefined}
             className="cursor-pointer"
             style={ROW_STYLE}
             onMouseEnter={hoverIn}
             onMouseLeave={hoverOut}
           >
             <FeedbackIcon />
-            {!railed && "Feedback"}
+            {!railed && "反馈"}
           </button>
         </>
       )}
       {!isProductionHost && (
         <Link
           href={ONBOARDING_LINK}
-          title={railed ? "Onboarding" : undefined}
+          title={railed ? "新手引导" : undefined}
           className="cursor-pointer"
           style={ROW_STYLE}
           onMouseEnter={hoverIn}
           onMouseLeave={hoverOut}
         >
           <OnboardingIcon />
-          {!railed && "Onboarding"}
+          {!railed && "新手引导"}
         </Link>
       )}
       {feedbackOpen && <FeedbackModal onClose={() => setFeedbackOpen(false)} />}

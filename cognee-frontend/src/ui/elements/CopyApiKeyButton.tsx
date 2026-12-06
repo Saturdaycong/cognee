@@ -14,7 +14,7 @@ export default function CopyApiKeyButton({
     navigator.clipboard.writeText(apiKey.key);
     trackEvent({ pageName: "API Keys", eventName: "api_key_copied" });
     notifications.show({
-      title: "Copied API key to clipboard",
+      title: "已将 API 密钥复制到剪贴板",
       message: "",
       color: "primary2.6",
     });
@@ -26,7 +26,7 @@ export default function CopyApiKeyButton({
         width={28}
         height={28}
         src={"/images/icons/copy.svg"}
-        alt={"Copy"}
+        alt={"复制"}
       />
     </IconButton>
   );

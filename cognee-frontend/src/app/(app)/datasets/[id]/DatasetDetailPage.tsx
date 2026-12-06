@@ -117,11 +117,11 @@ Adhere to the rules strictly. Non-compliance will result in termination.`;
  * was reading the settings, so the user is only told it could not be checked.
  */
 function ontologyDeletedNotice(key: string, unassigned: boolean, knownInUse: boolean): NotificationData {
-  if (unassigned) return { title: "Ontology deleted", message: `"${key}" removed.`, color: "green", autoClose: 4000 };
+  if (unassigned) return { title: "本体已删除", message: `"${key}" 已移除。`, color: "green", autoClose: 4000 };
   if (knownInUse) {
-    return { title: "Ontology deleted, not unassigned", message: `"${key}" is gone, but the datasets that used it could not be updated and still have it selected. Choose another ontology for each of them.`, color: "yellow" };
+    return { title: "本体已删除，但未取消分配", message: `"${key}" 已删除，但使用它的数据集无法更新，仍然选中着它。请为每个数据集另选一个本体。`, color: "yellow" };
   }
-  return { title: "Ontology deleted", message: `"${key}" removed, but the dataset settings could not be checked for it. If a dataset still has it selected, choose another ontology there.`, color: "yellow" };
+  return { title: "本体已删除", message: `"${key}" 已移除，但无法检查数据集的设置。如果某个数据集仍选中着它，请在那里另选一个本体。`, color: "yellow" };
 }
 
 // ── Main Page ──
@@ -239,17 +239,17 @@ export default function DatasetDetailPage({ datasetId }: { datasetId: string }) 
   const assignmentOptions = { datasetId, datasetName, onChanged: noteStoredChange };
   const storeWith = (assign: (instance: CogneeInstance, datasetId: string, choice: string | null) => Promise<void>) =>
     async (choice: string | null): Promise<void> => {
-      if (!cogniInstance) throw new Error("Not connected to a workspace");
+      if (!cogniInstance) throw new Error("未连接到工作区");
       await assign(cogniInstance, datasetId, choice);
     };
   const modelChoice = useAssignmentChoice({
     ...assignmentOptions,
-    label: "Graph model",
-    describe: (id) => (id ? graphModels.find((m) => m.id === id)?.name ?? "Unknown" : "Automatic"),
+    label: "图谱模型",
+    describe: (id) => (id ? graphModels.find((m) => m.id === id)?.name ?? "未知" : "自动"),
     save: storeWith(assignGraphModelToDataset),
   });
-  const promptChoice = useAssignmentChoice({ ...assignmentOptions, label: "Prompt", save: storeWith(assignPromptToDataset) });
-  const ontologyChoice = useAssignmentChoice({ ...assignmentOptions, label: "Ontology", save: storeWith(assignOntologyToDataset) });
+  const promptChoice = useAssignmentChoice({ ...assignmentOptions, label: "提示词", save: storeWith(assignPromptToDataset) });
+  const ontologyChoice = useAssignmentChoice({ ...assignmentOptions, label: "本体", save: storeWith(assignOntologyToDataset) });
   const selectedModelId = modelChoice.selected;
   const selectedPromptName = promptChoice.selected;
   const selectedOntologyKey = ontologyChoice.selected;
@@ -262,7 +262,7 @@ export default function DatasetDetailPage({ datasetId }: { datasetId: string }) 
   const alsoUsedElsewhere = (assignments: Record<string, string>, value: string, what: string): string => {
     const others = datasetsAssignedTo(assignments, value).filter((id) => id !== datasetId).length;
     if (others === 0) return "";
-    return ` ${others} other ${others === 1 ? "dataset uses" : "datasets use"} this ${what}; they go back to the default ${what} and their graphs need a rebuild.`;
+    return `另有 ${others} 个数据集使用了此${what}；它们将恢复为默认${what}，其知识图谱需要重建。`;
   };
   const { load: loadModel } = modelChoice;
   const { load: loadPrompt } = promptChoice;
@@ -328,7 +328,7 @@ export default function DatasetDetailPage({ datasetId }: { datasetId: string }) 
       const knownInUse = selectedOntologyKey === key || datasetsAssignedTo(storedAssignments.ontologies, key).length > 0;
       notifications.show(ontologyDeletedNotice(key, unassigned, knownInUse));
     } catch (err) {
-      notifications.show({ title: "Delete failed", message: err instanceof Error ? err.message : String(err), color: "red" });
+      notifications.show({ title: "删除失败", message: err instanceof Error ? err.message : String(err), color: "red" });
     } finally {
       setDeletingOntology(false);
     }
@@ -349,22 +349,22 @@ export default function DatasetDetailPage({ datasetId }: { datasetId: string }) 
         const cleanSchema = toCleanSchema(model.schema);
         const graphModelSchema = toGraphModelSchema(cleanSchema);
         const result = await generateCustomPrompt(cogniInstance, graphModelSchema);
-        setEditingPromptName(`${datasetName} Prompt`);
+        setEditingPromptName(`${datasetName} 提示词`);
         setEditingPromptText(result.customPrompt);
         setShowCreatePromptModal(false);
         setShowPromptEditor(true);
-        notifications.show({ title: "Prompt generated", message: "Review and edit the prompt below.", color: "green", autoClose: 4000 });
+        notifications.show({ title: "提示词已生成", message: "请查看并编辑下方的提示词。", color: "green", autoClose: 4000 });
       }
     } catch (err) {
       console.error("Generate prompt failed:", err);
-      notifications.show({ title: "Generation failed", message: err instanceof Error ? err.message : String(err), color: "red" });
+      notifications.show({ title: "生成失败", message: err instanceof Error ? err.message : String(err), color: "red" });
     } finally {
       setInferringPrompt(false);
     }
   }
 
   function handleStartBlankPrompt() {
-    setEditingPromptName(`${datasetName} Prompt`);
+    setEditingPromptName(`${datasetName} 提示词`);
     setEditingPromptText(DEFAULT_EXTRACTION_PROMPT);
     setShowCreatePromptModal(false);
     setShowPromptEditor(true);
@@ -384,9 +384,9 @@ export default function DatasetDetailPage({ datasetId }: { datasetId: string }) 
       }
       setConfirmDeletePrompt(false);
       setShowPromptEditor(false);
-      notifications.show({ title: "Prompt deleted", message: `"${name}" removed.`, color: "green", autoClose: 4000 });
+      notifications.show({ title: "提示词已删除", message: `"${name}" 已移除。`, color: "green", autoClose: 4000 });
     } catch (err) {
-      notifications.show({ title: "Delete failed", message: err instanceof Error ? err.message : String(err), color: "red" });
+      notifications.show({ title: "删除失败", message: err instanceof Error ? err.message : String(err), color: "red" });
     } finally {
       setDeletingPrompt(false);
     }
@@ -396,7 +396,7 @@ export default function DatasetDetailPage({ datasetId }: { datasetId: string }) 
     if (!cogniInstance) return;
     const name = editingPromptName.trim();
     if (!name) {
-      notifications.show({ title: "Name required", message: "Please enter a prompt name.", color: "yellow" });
+      notifications.show({ title: "需要名称", message: "请输入提示词名称。", color: "yellow" });
       return;
     }
     setSavingPrompt(true);
@@ -410,10 +410,10 @@ export default function DatasetDetailPage({ datasetId }: { datasetId: string }) 
       if (wordingChanged && name === selectedPromptName) noteStoredChange();
       // Saving the text does not assign it to this dataset; selecting does.
       promptChoice.select(name);
-      notifications.show({ title: "Prompt saved", message: `"${name}" saved.`, color: "green", autoClose: 4000 });
+      notifications.show({ title: "提示词已保存", message: `"${name}" 已保存。`, color: "green", autoClose: 4000 });
     } catch (err) {
       console.error("Failed to save prompt:", err);
-      notifications.show({ title: "Failed", message: "Could not save prompt.", color: "red" });
+      notifications.show({ title: "失败", message: "无法保存提示词。", color: "red" });
     } finally {
       setSavingPrompt(false);
     }
@@ -435,9 +435,9 @@ export default function DatasetDetailPage({ datasetId }: { datasetId: string }) 
       const updated = await listOntologies(cogniInstance);
       setOntologies(updated);
       setShowUploadOntologyModal(false);
-      notifications.show({ title: "Ontology uploaded", message: `"${key}" is ready to use.`, color: "green", autoClose: 4000 });
+      notifications.show({ title: "本体已上传", message: `"${key}" 已可使用。`, color: "green", autoClose: 4000 });
     } catch (err) {
-      notifications.show({ title: "Upload failed", message: err instanceof Error ? err.message : String(err), color: "red" });
+      notifications.show({ title: "上传失败", message: err instanceof Error ? err.message : String(err), color: "red" });
       throw err;
     }
   }
@@ -480,11 +480,11 @@ export default function DatasetDetailPage({ datasetId }: { datasetId: string }) 
             // Convert the JSON Schema from the LLM into our internal format
             // Store as-is for now — the editor can display it
             modelSchema = mapInferredSchema(result.graphSchema);
-            notifications.show({ title: "Schema inferred", message: `Detected ${modelSchema.entities.length} entity types from your data.`, color: "green", autoClose: 4000 });
+            notifications.show({ title: "模式已推断", message: `从你的数据中检测到 ${modelSchema.entities.length} 个实体类型。`, color: "green", autoClose: 4000 });
           }
       } catch (err) {
         console.error("Infer schema failed:", err);
-        notifications.show({ title: "Inference failed", message: "Could not infer schema. Starting with blank model.", color: "yellow", autoClose: 4000 });
+        notifications.show({ title: "推断失败", message: "无法推断模式。将从空白模型开始。", color: "yellow", autoClose: 4000 });
       } finally {
         setInferring(false);
       }
@@ -494,7 +494,7 @@ export default function DatasetDetailPage({ datasetId }: { datasetId: string }) 
     try {
       const newModel: GraphModel = {
         id: newModelId,
-        name: `${datasetName} Schema`,
+        name: `${datasetName} 模式`,
         schema: modelSchema,
         createdAt: now,
         updatedAt: now,
@@ -509,7 +509,7 @@ export default function DatasetDetailPage({ datasetId }: { datasetId: string }) 
       if (isMounted()) router.push(`/graph-models/${newModelId}`);
     } catch (err) {
       console.error("Failed to create model:", err);
-      notifications.show({ title: "Failed", message: "Could not create graph model.", color: "red" });
+      notifications.show({ title: "失败", message: "无法创建图谱模型。", color: "red" });
     }
   }
 
@@ -568,16 +568,16 @@ export default function DatasetDetailPage({ datasetId }: { datasetId: string }) 
     if (!cogniInstance) return;
     if (choicesNotReady) {
       notifications.show(configStatus === "failed"
-        ? { title: "Settings not loaded", message: "This dataset's model, prompt and ontology could not be read, so nothing is built or uploaded with them. Try again.", color: "red" }
-        : { title: "Saving your settings", message: "Try again in a moment.", color: "yellow" });
+        ? { title: "设置未加载", message: "无法读取此数据集的模型、提示词和本体，因此不会使用它们进行构建或上传。请重试。", color: "red" }
+        : { title: "正在保存你的设置", message: "请稍后重试。", color: "yellow" });
       return;
     }
     const filesArray = Array.from(newFiles);
 
     if (filesArray.length > MAX_FILES_PER_UPLOAD) {
       notifications.show({
-        title: "Too many files",
-        message: `You selected ${filesArray.length} files. Please upload ${MAX_FILES_PER_UPLOAD} or fewer at a time.`,
+        title: "文件过多",
+        message: `你选择了 ${filesArray.length} 个文件。每次最多上传 ${MAX_FILES_PER_UPLOAD} 个文件。`,
         color: "red",
       });
       return;
@@ -608,8 +608,8 @@ export default function DatasetDetailPage({ datasetId }: { datasetId: string }) 
       // surface an error instead of silently no-opping.
       onLimitExceeded: (selected) => {
         notifications.show({
-          title: "Too many files",
-          message: `You selected ${selected.length} files. Please upload ${MAX_FILES_PER_UPLOAD} or fewer at a time.`,
+          title: "文件过多",
+          message: `你选择了 ${selected.length} 个文件。每次最多上传 ${MAX_FILES_PER_UPLOAD} 个文件。`,
           color: "red",
         });
       },
@@ -643,18 +643,18 @@ export default function DatasetDetailPage({ datasetId }: { datasetId: string }) 
           // The pending files live in the upload session, so a reload is what
           // actually finishes them.
           notifications.show({
-            title: "Upload stalled",
+            title: "上传已停滞",
             message:
               ctx.filesUploaded > 0
-                ? `Uploaded ${ctx.filesUploaded} of ${filesArray.length} files before the connection stalled. The rest haven't been sent — reload the page to pick up where this left off.`
-                : "The upload stalled before any files were sent. Reload the page to resume it, or try again.",
+                ? `连接中断前已上传 ${ctx.filesUploaded}/${filesArray.length} 个文件。其余文件尚未发送——请重新加载页面以从中断处继续。`
+                : "上传在任何文件发送前就已停滞。请重新加载页面以继续，或重试。",
             color: "red",
             autoClose: false,
           });
         } else {
           captureException(error, { datasetId, fileCount: filesArray.length, totalBytes, durationMs: ctx.durationMs });
           notifications.show({
-            title: "Upload failed",
+            title: "上传失败",
             message: errorMessage,
             color: "red",
           });
@@ -758,7 +758,7 @@ export default function DatasetDetailPage({ datasetId }: { datasetId: string }) 
       refetchStatuses();
     } catch (err) {
       console.error("Re-cognify failed:", err);
-      notifications.show({ title: "Rebuild failed", message: err instanceof Error ? err.message : String(err), color: "red" });
+      notifications.show({ title: "重建失败", message: err instanceof Error ? err.message : String(err), color: "red" });
       onError();
     }
   }
@@ -782,7 +782,7 @@ export default function DatasetDetailPage({ datasetId }: { datasetId: string }) 
     : files;
 
   if ((loading && files.length === 0) || isInitializing) {
-    return <><TrackPageView page="Dataset Detail" additionalProperties={{ dataset_id: datasetId }} /><PageLoading name="Files" /></>;
+    return <><TrackPageView page="Dataset Detail" additionalProperties={{ dataset_id: datasetId }} /><PageLoading name="文件" /></>;
   }
 
   return (
@@ -807,30 +807,30 @@ export default function DatasetDetailPage({ datasetId }: { datasetId: string }) 
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
             <span style={{ fontSize: 22, fontWeight: 700, color: "#EDECEA" }}>{datasetName}</span>
             {datasetName === "default_dataset" && (
-              <span style={{ background: "rgba(188,155,255,0.20)", color: "#BC9BFF", border: "1px solid rgba(188,155,255,0.35)", fontSize: 11, fontWeight: 500, padding: "2px 8px", borderRadius: 4 }}>Default</span>
+              <span style={{ background: "rgba(188,155,255,0.20)", color: "#BC9BFF", border: "1px solid rgba(188,155,255,0.35)", fontSize: 11, fontWeight: 500, padding: "2px 8px", borderRadius: 4 }}>默认</span>
             )}
           </div>
           <span style={{ fontSize: 14, color: "rgba(237,236,234,0.55)", display: "flex", alignItems: "center", gap: 6 }}>
-            {filesTotal === null ? `${fmtCount(files.length)} loaded` : fmtCount(filesTotal)} documents
+            {filesTotal === null ? `已加载 ${fmtCount(files.length)}` : fmtCount(filesTotal)} 个文档
             {datasetStatus === "processing" || processing ? (
               <span style={{ display: "inline-flex", alignItems: "center", gap: 4, color: "#6510F4", fontWeight: 500 }}>
                 · <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#6510F4" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ animation: "spin 1s linear infinite" }}><path d="M21 12a9 9 0 11-6.219-8.56" /></svg>
-                Processing
+                处理中
               </span>
             ) : datasetStatus === "failed_insufficient_credits" ? (
-              <Link href="/billing" style={{ color: "#BC9BFF", fontWeight: 500, textDecoration: "underline", textUnderlineOffset: 2 }}>· Failed — insufficient credits</Link>
+              <Link href="/billing" style={{ color: "#BC9BFF", fontWeight: 500, textDecoration: "underline", textUnderlineOffset: 2 }}>· 失败 — 额度不足</Link>
             ) : datasetStatus === "failed" ? (
-              <span style={{ color: "#EF4444", fontWeight: 500 }}>· Failed</span>
+              <span style={{ color: "#EF4444", fontWeight: 500 }}>· 失败</span>
             ) : graphOutdated || datasetStatus === "outdated" ? (
               <span style={{ display: "inline-flex", alignItems: "center", gap: 4, color: "#D97706", fontWeight: 500 }}>
-                · <span style={{ width: 6, height: 6, borderRadius: "50%", background: "#F59E0B", display: "inline-block" }} /> Outdated
+                · <span style={{ width: 6, height: 6, borderRadius: "50%", background: "#F59E0B", display: "inline-block" }} /> 已过时
               </span>
             ) : datasetStatus === "ready" ? (
               <span style={{ display: "inline-flex", alignItems: "center", gap: 4, color: "#22C55E", fontWeight: 500 }}>
-                · <span style={{ width: 6, height: 6, borderRadius: "50%", background: "#22C55E", display: "inline-block" }} /> Ready
+                · <span style={{ width: 6, height: 6, borderRadius: "50%", background: "#22C55E", display: "inline-block" }} /> 就绪
               </span>
             ) : files.length === 0 ? (
-              <span style={{ color: "rgba(237,236,234,0.35)" }}>· Empty</span>
+              <span style={{ color: "rgba(237,236,234,0.35)" }}>· 空</span>
             ) : null}
           </span>
         </div>
@@ -847,7 +847,7 @@ export default function DatasetDetailPage({ datasetId }: { datasetId: string }) 
               ) : (
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(237,236,234,0.7)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 2v6h-6" /><path d="M3 12a9 9 0 0115.36-6.36L21 8" /><path d="M3 22v-6h6" /><path d="M21 12a9 9 0 01-15.36 6.36L3 16" /></svg>
               )}
-              {syncing ? "Syncing..." : "Sync"}
+              {syncing ? "同步中..." : "同步"}
             </button>
           )}
           {datasetName !== "default_dataset" && (
@@ -857,7 +857,7 @@ export default function DatasetDetailPage({ datasetId }: { datasetId: string }) 
               style={{ background: "rgba(255,255,255,0.06)", backdropFilter: "blur(12px)", color: "#EF4444", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 6, padding: "8px 16px", fontSize: 13, fontWeight: 500, display: "flex", alignItems: "center", gap: 6 }}
             >
               <TrashIcon />
-              Delete
+              删除
             </button>
           )}
           <button
@@ -866,7 +866,7 @@ export default function DatasetDetailPage({ datasetId }: { datasetId: string }) 
             style={{ background: "rgba(255,255,255,0.06)", backdropFilter: "blur(12px)", color: "rgba(237,236,234,0.7)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 6, padding: "8px 16px", fontSize: 13, fontWeight: 500, display: "flex", alignItems: "center", gap: 6 }}
           >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(237,236,234,0.7)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><line x1="8.59" y1="13.51" x2="15.42" y2="17.49" /><line x1="15.41" y1="6.51" x2="8.59" y2="10.49" /></svg>
-            Share
+            共享
           </button>
           <button
             onClick={() => fileInputRef.current?.click()}
@@ -880,12 +880,12 @@ export default function DatasetDetailPage({ datasetId }: { datasetId: string }) 
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" /><polyline points="17 8 12 3 7 8" /><line x1="12" y1="3" x2="12" y2="15" /></svg>
           )}
           {combinedUploadProgress.stage === "idle"
-            ? "Upload files"
+            ? "上传文件"
             : combinedUploadProgress.stage === "estimating"
-              ? "Estimating cost..."
+              ? "正在估算费用..."
               : uploadStage === "processing"
-                ? "Building knowledge graph..."
-                : `Uploading ${uploadProgress.filesTotal} ${uploadProgress.filesTotal === 1 ? "file" : "files"}...`}
+                ? "正在构建知识图谱..."
+                : `正在上传 ${uploadProgress.filesTotal} 个文件...`}
           </button>
         </div>
       </div>
@@ -914,8 +914,8 @@ export default function DatasetDetailPage({ datasetId }: { datasetId: string }) 
       {/* Delete confirmation modal */}
       {showDeleteConfirm && (
         <DeleteConfirmModal
-          title="Delete dataset"
-          message={<>Are you sure you want to delete <strong>{datasetName}</strong>? This will permanently remove the dataset and all its files. This action cannot be undone.</>}
+          title="删除数据集"
+          message={<>确定要删除 <strong>{datasetName}</strong> 吗？这将永久删除该数据集及其所有文件。此操作无法撤销。</>}
           onConfirm={handleDeleteDataset}
           onCancel={() => setShowDeleteConfirm(false)}
           busy={deleting}
@@ -961,8 +961,8 @@ export default function DatasetDetailPage({ datasetId }: { datasetId: string }) 
       {/* Delete prompt confirmation modal */}
       {confirmDeletePrompt && (
         <DeleteConfirmModal
-          title="Delete prompt"
-          message={<>Are you sure you want to delete <strong>{editingPromptName.trim() || "this prompt"}</strong>?{alsoUsedElsewhere(storedAssignments.prompts, editingPromptName.trim(), "prompt")} This action cannot be undone.</>}
+          title="删除提示词"
+          message={<>确定要删除 <strong>{editingPromptName.trim() || "此提示词"}</strong> 吗？{alsoUsedElsewhere(storedAssignments.prompts, editingPromptName.trim(), "提示词")} 此操作无法撤销。</>}
           onConfirm={handleConfirmDeletePrompt}
           onCancel={() => setConfirmDeletePrompt(false)}
           busy={deletingPrompt}
@@ -972,8 +972,8 @@ export default function DatasetDetailPage({ datasetId }: { datasetId: string }) 
       {/* Delete ontology confirmation modal */}
       {confirmDeleteOntologyKey && (
         <DeleteConfirmModal
-          title="Delete ontology"
-          message={<>Are you sure you want to delete <strong>{confirmDeleteOntologyKey}</strong>?{alsoUsedElsewhere(storedAssignments.ontologies, confirmDeleteOntologyKey, "ontology")} This action cannot be undone.</>}
+          title="删除本体"
+          message={<>确定要删除 <strong>{confirmDeleteOntologyKey}</strong> 吗？{alsoUsedElsewhere(storedAssignments.ontologies, confirmDeleteOntologyKey, "本体")} 此操作无法撤销。</>}
           onConfirm={() => handleDeleteOntology(confirmDeleteOntologyKey)}
           onCancel={() => setConfirmDeleteOntologyKey(null)}
           busy={deletingOntology}
@@ -983,8 +983,8 @@ export default function DatasetDetailPage({ datasetId }: { datasetId: string }) 
       {/* Delete file confirmation modal */}
       {deleteFileTarget && (
         <DeleteConfirmModal
-          title="Delete file"
-          message={<>Are you sure you want to delete <strong>{connectorRepository(deleteFileTarget) ?? decodeFilename(deleteFileTarget.name)}</strong>? This action cannot be undone.</>}
+          title="删除文件"
+          message={<>确定要删除 <strong>{connectorRepository(deleteFileTarget) ?? decodeFilename(deleteFileTarget.name)}</strong> 吗？此操作无法撤销。</>}
           onConfirm={() => handleDelete(deleteFileTarget.id)}
           onCancel={() => setDeleteFileTarget(null)}
           busy={deletingFileId === deleteFileTarget.id}
@@ -996,7 +996,7 @@ export default function DatasetDetailPage({ datasetId }: { datasetId: string }) 
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="4.5" stroke="rgba(237,236,234,0.35)" strokeWidth="1.5" /><path d="M10.5 10.5L14 14" stroke="rgba(237,236,234,0.35)" strokeWidth="1.5" strokeLinecap="round" /></svg>
         <input
           type="text" value={search} onChange={(e) => setSearch(e.target.value)}
-          placeholder={hasMore ? "Search loaded files..." : "Search files..."}
+          placeholder={hasMore ? "搜索已加载的文件..." : "搜索文件..."}
           style={{ flex: 1, border: "none", outline: "none", fontSize: 14, color: "#EDECEA", background: "transparent", fontFamily: "inherit" }}
         />
         {search && <button onClick={() => setSearch("")} className="cursor-pointer" style={{ background: "none", border: "none", color: "rgba(237,236,234,0.35)", fontSize: 14 }}>&#10005;</button>}
@@ -1006,14 +1006,14 @@ export default function DatasetDetailPage({ datasetId }: { datasetId: string }) 
       {configStatus === "failed" && (
         <div role="alert" style={{ background: "rgba(239,68,68,0.08)", border: "1px solid rgba(239,68,68,0.3)", borderRadius: 8, padding: "12px 16px", display: "flex", alignItems: "center", gap: 12 }}>
           <span style={{ flex: 1, fontSize: 13, color: "#F87171" }}>
-            This dataset&apos;s graph model, prompt and ontology could not be loaded. Uploads and builds are paused so they do not run without them.
+            无法加载此数据集的图谱模型、提示词和本体。上传和构建已暂停，以免在缺少它们的情况下运行。
           </span>
           <button
             onClick={() => setConfigAttempt((attempt) => attempt + 1)}
             className="cursor-pointer"
             style={{ background: "rgba(239,68,68,0.2)", border: "1px solid rgba(239,68,68,0.35)", borderRadius: 6, padding: "6px 14px", fontSize: 13, fontWeight: 500, color: "#F87171", whiteSpace: "nowrap", fontFamily: "inherit" }}
           >
-            Try again
+            重试
           </button>
         </div>
       )}
@@ -1056,7 +1056,7 @@ export default function DatasetDetailPage({ datasetId }: { datasetId: string }) 
         <div style={{ background: "rgba(245,158,11,0.1)", border: "1px solid rgba(245,158,11,0.3)", borderRadius: 8, padding: "12px 16px", display: "flex", alignItems: "center", gap: 12 }}>
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style={{ flexShrink: 0 }}><path d="M8 1L1 14h14L8 1z" fill="rgba(245,158,11,0.25)" stroke="#F59E0B" strokeWidth="1" /><text x="8" y="12" textAnchor="middle" fontSize="9" fontWeight="700" fill="#FBBF24">!</text></svg>
           <span style={{ flex: 1, fontSize: 13, color: "#FBBF24" }}>
-            Knowledge graph is outdated. The graph model, prompt or ontology was changed since the last build.
+            知识图谱已过时。自上次构建以来，图谱模型、提示词或本体已发生更改。
           </span>
           <button
             onClick={() => rebuildGraph(() => { setGraphOutdated(true); setDatasetStatus("outdated"); })}
@@ -1064,7 +1064,7 @@ export default function DatasetDetailPage({ datasetId }: { datasetId: string }) 
             className="cursor-pointer hover:bg-yellow-500/20"
             style={{ background: "rgba(245,158,11,0.2)", border: "1px solid rgba(245,158,11,0.35)", borderRadius: 6, padding: "6px 14px", fontSize: 13, fontWeight: 500, color: "#FBBF24", whiteSpace: "nowrap", fontFamily: "inherit" }}
           >
-            Rebuild graph
+            重建图谱
           </button>
         </div>
       )}
@@ -1074,14 +1074,14 @@ export default function DatasetDetailPage({ datasetId }: { datasetId: string }) 
         <div style={{ background: "rgba(101,16,244,0.1)", border: "1px solid rgba(188,155,255,0.35)", borderRadius: 8, padding: "12px 16px", display: "flex", alignItems: "center", gap: 12 }}>
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style={{ flexShrink: 0 }}><path d="M8 1L1 14h14L8 1z" fill="rgba(188,155,255,0.25)" stroke="#BC9BFF" strokeWidth="1" /><text x="8" y="12" textAnchor="middle" fontSize="9" fontWeight="700" fill="#BC9BFF">!</text></svg>
           <span style={{ flex: 1, fontSize: 13, color: "#BC9BFF" }}>
-            Building the knowledge graph failed — your workspace ran out of credits mid-run. Your files are still here.
+            构建知识图谱失败 — 你的工作区在运行途中额度耗尽。你的文件仍然保留。
           </span>
           <Link
             href="/billing"
             className="cursor-pointer hover:bg-[#6510F4]/20"
             style={{ background: "rgba(101,16,244,0.2)", border: "1px solid rgba(188,155,255,0.35)", borderRadius: 6, padding: "6px 14px", fontSize: 13, fontWeight: 500, color: "#BC9BFF", whiteSpace: "nowrap", textDecoration: "none" }}
           >
-            Go to billing
+            前往账单
           </Link>
         </div>
       )}
@@ -1091,7 +1091,7 @@ export default function DatasetDetailPage({ datasetId }: { datasetId: string }) 
         <div style={{ background: "rgba(239,68,68,0.1)", border: "1px solid rgba(239,68,68,0.3)", borderRadius: 8, padding: "12px 16px", display: "flex", alignItems: "center", gap: 12 }}>
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style={{ flexShrink: 0 }}><path d="M8 1L1 14h14L8 1z" fill="rgba(239,68,68,0.25)" stroke="#EF4444" strokeWidth="1" /><text x="8" y="12" textAnchor="middle" fontSize="9" fontWeight="700" fill="#F87171">!</text></svg>
           <span style={{ flex: 1, fontSize: 13, color: "#F87171" }}>
-            Building the knowledge graph failed. Your files are still here — you can retry the build.
+            构建知识图谱失败。你的文件仍然保留 — 你可以重试构建。
           </span>
           <button
             onClick={() => rebuildGraph(() => setDatasetStatus("failed"))}
@@ -1099,7 +1099,7 @@ export default function DatasetDetailPage({ datasetId }: { datasetId: string }) 
             className="cursor-pointer hover:bg-red-500/20"
             style={{ background: "rgba(239,68,68,0.2)", border: "1px solid rgba(239,68,68,0.35)", borderRadius: 6, padding: "6px 14px", fontSize: 13, fontWeight: 500, color: "#F87171", whiteSpace: "nowrap", fontFamily: "inherit" }}
           >
-            Retry build
+            重试构建
           </button>
         </div>
       )}
@@ -1111,7 +1111,7 @@ export default function DatasetDetailPage({ datasetId }: { datasetId: string }) 
             <div style={{ width: 52, height: 52, background: "rgba(188,155,255,0.20)", border: "1px solid rgba(188,155,255,0.35)", borderRadius: 12, display: "flex", alignItems: "center", justifyContent: "center" }}>
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 17V7M12 7L7 12M12 7L17 12" stroke="#6510F4" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
             </div>
-            <span style={{ fontSize: 15, fontWeight: 700, color: "#BC9BFF" }}>Drop files to upload</span>
+            <span style={{ fontSize: 15, fontWeight: 700, color: "#BC9BFF" }}>拖放文件以上传</span>
           </div>
         </div>
       )}

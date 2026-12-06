@@ -16,13 +16,13 @@ export default function DatasetListFilters({ search, status, onSearch, onStatus 
   return (
     <div style={{ padding: "10px 12px", borderBottom: `1px solid ${BORDER_SOFT}`, display: "flex", flexDirection: "column", gap: 8, flexShrink: 0 }}>
       <input
-        aria-label="Search datasets"
-        placeholder="Search datasets"
+        aria-label="搜索数据集"
+        placeholder="搜索数据集"
         value={search}
         onChange={(event) => onSearch(event.target.value)}
         style={{ ...inputStyle, height: 32, fontSize: 13 }}
       />
-      <div role="group" aria-label="Filter by status" className="flex" style={{ gap: 4 }}>
+      <div role="group" aria-label="按状态筛选" className="flex" style={{ gap: 4 }}>
         {STATUS_FILTERS.map((filter) => {
           const active = filter.value === status;
           return (

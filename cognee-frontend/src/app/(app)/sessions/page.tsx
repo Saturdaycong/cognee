@@ -93,16 +93,16 @@ function asQA(raw: Record<string, unknown>): QAItem {
 // gets a green "saved entry" look so the two are unmistakable side-by-side.
 const SOURCE_META = {
   recall: {
-    label: "Recall",
-    bodyLabel: "Result",
+    label: "召回",
+    bodyLabel: "结果",
     bg: "rgba(188,155,255,0.20)",
     border: "rgba(188,155,255,0.35)",
     color: "#BC9BFF",
     icon: <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>,
   },
   remember: {
-    label: "Remember",
-    bodyLabel: "Saved",
+    label: "记忆",
+    bodyLabel: "已保存",
     bg: "rgba(134,239,172,0.18)",
     border: "rgba(134,239,172,0.40)",
     color: "#86EFAC",
@@ -158,12 +158,12 @@ function MessageCard({ qa, index }: { qa: QAItem; index: number }) {
           </span>
           <span style={{ fontSize: 11, color: "rgba(237,236,234,0.45)", fontVariantNumeric: "tabular-nums" }}>{formatRelativeTime(qa.time)}</span>
           {positiveFeedback && (
-            <span title={qa.feedback_text || "Positive feedback"} style={{ display: "inline-flex", color: "#22C55E" }}>
+            <span title={qa.feedback_text || "正面反馈"} style={{ display: "inline-flex", color: "#22C55E" }}>
               <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M7 10v12"/><path d="M15 5.88L14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H7"/></svg>
             </span>
           )}
           {negativeFeedback && (
-            <span title={qa.feedback_text || "Negative feedback"} style={{ display: "inline-flex", color: "#EF4444" }}>
+            <span title={qa.feedback_text || "负面反馈"} style={{ display: "inline-flex", color: "#EF4444" }}>
               <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M17 14V2"/><path d="M9 18.12L10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H17"/></svg>
             </span>
           )}
@@ -176,7 +176,7 @@ function MessageCard({ qa, index }: { qa: QAItem; index: number }) {
           )}
         </div>
         <div style={{ fontSize: 13, lineHeight: 1.55, color: "#EDECEA", whiteSpace: "pre-wrap", wordBreak: "break-word" }}>
-          {qa.question || <span style={{ color: "rgba(237,236,234,0.35)", fontStyle: "italic" }}>(no question)</span>}
+          {qa.question || <span style={{ color: "rgba(237,236,234,0.35)", fontStyle: "italic" }}>（无问题）</span>}
         </div>
       </button>
 
@@ -201,7 +201,7 @@ function MessageCard({ qa, index }: { qa: QAItem; index: number }) {
               <button
                 onClick={doCopy}
                 className="cursor-pointer"
-                title={copied ? "Copied" : "Copy answer"}
+                title={copied ? "已复制" : "复制答案"}
                 style={{
                   display: "inline-flex", alignItems: "center", gap: 4,
                   background: "transparent", border: "1px solid rgba(255,255,255,0.12)",
@@ -213,7 +213,7 @@ function MessageCard({ qa, index }: { qa: QAItem; index: number }) {
                 {copied
                   ? <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6L9 17l-5-5" /></svg>
                   : <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>}
-                {copied ? "Copied" : "Copy"}
+                {copied ? "已复制" : "复制"}
               </button>
             </div>
             <div style={{ fontSize: 13, lineHeight: 1.55, color: "rgba(237,236,234,0.85)", whiteSpace: "pre-wrap", wordBreak: "break-word", fontVariantNumeric: "tabular-nums" }}>
@@ -275,7 +275,7 @@ function Transcript({ qas, traces, enrichmentRuns }: { qas: Record<string, unkno
     <div style={{ border: "1px solid rgba(255,255,255,0.1)", borderRadius: 10, padding: 16, display: "flex", flexDirection: "column", gap: 12, background: "rgba(255,255,255,0.06)", backdropFilter: "blur(12px)" }}>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
         <span style={{ fontSize: 11, fontWeight: 700, color: "rgba(237,236,234,0.7)", letterSpacing: "0.06em", textTransform: "uppercase" }}>
-          Transcript · {items.length} {items.length === 1 ? "turn" : "turns"}
+          对话记录 · {items.length} 轮
         </span>
         {items.length > 2 && (
           <div style={{ position: "relative", flex: "0 1 220px" }}>
@@ -284,7 +284,7 @@ function Transcript({ qas, traces, enrichmentRuns }: { qas: Record<string, unkno
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search transcript…"
+              placeholder="搜索对话记录…"
               style={{
                 width: "100%", boxSizing: "border-box",
                 background: "rgba(0,0,0,0.3)", border: "1px solid rgba(255,255,255,0.1)",
@@ -298,11 +298,11 @@ function Transcript({ qas, traces, enrichmentRuns }: { qas: Record<string, unkno
 
       {items.length === 0 && enrichmentRuns.length === 0 ? (
         <div style={{ fontSize: 12, color: "rgba(237,236,234,0.45)", textAlign: "center", padding: "16px 0" }}>
-          No transcript entries yet. Send a /remember/entry with this session_id to populate it.
+          还没有对话记录。使用此 session_id 发送 /remember/entry 即可填充。
         </div>
       ) : timeline.length === 0 ? (
         <div style={{ fontSize: 12, color: "rgba(237,236,234,0.45)", textAlign: "center", padding: "16px 0" }}>
-          No turns match &ldquo;{query}&rdquo;.
+          没有匹配 &ldquo;{query}&rdquo; 的轮次。
         </div>
       ) : (
         <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
@@ -328,7 +328,7 @@ function ToolInvocations({ traces }: { traces: TraceEntry[] }) {
   const max = Math.max(...rows.map(([, c]) => c));
   return (
     <div style={{ border: "1px solid rgba(255,255,255,0.1)", borderRadius: 10, padding: 16, display: "flex", flexDirection: "column", gap: 10, background: "rgba(255,255,255,0.06)", backdropFilter: "blur(12px)" }}>
-      <span style={{ fontSize: 11, fontWeight: 700, color: "rgba(237,236,234,0.7)", letterSpacing: "0.06em", textTransform: "uppercase" }}>Tool invocations</span>
+      <span style={{ fontSize: 11, fontWeight: 700, color: "rgba(237,236,234,0.7)", letterSpacing: "0.06em", textTransform: "uppercase" }}>工具调用</span>
       <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
         {rows.map(([name, count]) => (
           <div key={name} style={{ display: "flex", alignItems: "center", gap: 12 }}>
@@ -352,7 +352,7 @@ function CopyableId({ value, label }: { value: string; label?: string }) {
       className="cursor-pointer"
       title={value}
       style={{ background: "none", border: "none", padding: 0, color: copied ? "#22C55E" : "rgba(237,236,234,0.45)", display: "inline-flex", alignItems: "center" }}
-      aria-label={label ? `Copy ${label}` : "Copy"}
+      aria-label={label ? `复制 ${label}` : "复制"}
     >
       {copied
         ? <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6L9 17l-5-5" /></svg>
@@ -388,22 +388,22 @@ function SessionDetailPanel({ detail, refreshNonce }: { detail: SessionDetail; r
     <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
       {/* Header */}
       <div style={{ display: "flex", flexDirection: "column", gap: 4, minWidth: 0 }}>
-        <span style={{ fontSize: 11, fontWeight: 700, color: "rgba(237,236,234,0.35)", letterSpacing: "0.08em", textTransform: "uppercase" }}>Session</span>
+        <span style={{ fontSize: 11, fontWeight: 700, color: "rgba(237,236,234,0.35)", letterSpacing: "0.08em", textTransform: "uppercase" }}>会话</span>
         <div style={{ display: "flex", alignItems: "center", gap: 8, minWidth: 0 }}>
           <span style={{ fontSize: 18, fontWeight: 700, color: "#EDECEA", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
             {detail.session_id}
           </span>
-          <CopyableId value={detail.session_id} label="session id" />
+          <CopyableId value={detail.session_id} label="会话 ID" />
         </div>
       </div>
 
       {/* Stat cards */}
       <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-        <StatCard label="Observations" value={String(detail.msg_count ?? 0)} />
-        <StatCard label="Tool calls" value={String(detail.tool_calls ?? 0)} />
+        <StatCard label="观测数" value={String(detail.msg_count ?? 0)} />
+        <StatCard label="工具调用" value={String(detail.tool_calls ?? 0)} />
         <StatCard label="Tokens" value={tokens.toLocaleString()} />
-        <StatCard label="Cost" value={`$${estimateCostUsd(detail.tokens_in ?? 0, detail.tokens_out ?? 0).toFixed(4)}`} />
-        <StatCard label="Duration" value={formatDuration(dur)} />
+        <StatCard label="成本" value={`$${estimateCostUsd(detail.tokens_in ?? 0, detail.tokens_out ?? 0).toFixed(4)}`} />
+        <StatCard label="时长" value={formatDuration(dur)} />
       </div>
 
       {/* Session→graph bridge state — the visible improve() signal */}
@@ -411,14 +411,14 @@ function SessionDetailPanel({ detail, refreshNonce }: { detail: SessionDetail; r
 
       {/* Metadata — between KPIs and transcript */}
       <div style={{ border: "1px solid rgba(255,255,255,0.1)", borderRadius: 10, padding: 16, display: "flex", flexDirection: "column", gap: 10, background: "rgba(255,255,255,0.06)", backdropFilter: "blur(12px)" }}>
-        <span style={{ fontSize: 11, fontWeight: 700, color: "rgba(237,236,234,0.7)", letterSpacing: "0.06em", textTransform: "uppercase" }}>Metadata</span>
+        <span style={{ fontSize: 11, fontWeight: 700, color: "rgba(237,236,234,0.7)", letterSpacing: "0.06em", textTransform: "uppercase" }}>元数据</span>
         <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
           {detail.dataset_id && (
-            <MetaRow label="Dataset" copyable={detail.dataset_id} value={<span style={{ fontFamily: 'ui-monospace, Menlo, Monaco, "Cascadia Mono", "Segoe UI Mono", "Roboto Mono", monospace', fontSize: 11 }}>{detail.dataset_id}</span>} />
+            <MetaRow label="数据集" copyable={detail.dataset_id} value={<span style={{ fontFamily: 'ui-monospace, Menlo, Monaco, "Cascadia Mono", "Segoe UI Mono", "Roboto Mono", monospace', fontSize: 11 }}>{detail.dataset_id}</span>} />
           )}
-          {detail.last_model && <MetaRow label="Model" value={detail.last_model} />}
-          <MetaRow label="Started" value={<span title={startedFull}>{startedFull}{startedRel ? ` · ${startedRel}` : ""}</span>} />
-          <MetaRow label={detail.ended_at ? "Ended" : "Last active"} value={<span title={lastFull}>{lastFull}{lastRel ? ` · ${lastRel}` : ""}</span>} />
+          {detail.last_model && <MetaRow label="模型" value={detail.last_model} />}
+          <MetaRow label="开始时间" value={<span title={startedFull}>{startedFull}{startedRel ? ` · ${startedRel}` : ""}</span>} />
+          <MetaRow label={detail.ended_at ? "结束时间" : "最近活动"} value={<span title={lastFull}>{lastFull}{lastRel ? ` · ${lastRel}` : ""}</span>} />
         </div>
       </div>
 
@@ -509,9 +509,9 @@ export default function SessionsPage() {
       {/* Header + range filter */}
       <div style={{ padding: "24px 32px 16px", display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexShrink: 0 }}>
         <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-          <h1 style={{ fontSize: 20, fontWeight: 300, color: "#EDECEA", margin: 0, fontFamily: '"TWKLausanne", sans-serif' }}>Sessions</h1>
+          <h1 style={{ fontSize: 20, fontWeight: 300, color: "#EDECEA", margin: 0, fontFamily: '"TWKLausanne", sans-serif' }}>会话</h1>
           <p style={{ fontSize: 14, color: "rgba(237,236,234,0.55)", margin: 0, display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
-            <span>Agent runs that wrote to your memory</span>
+            <span>写入你的记忆的智能体运行记录</span>
             {loading && !stats ? (
               <>
                 <span>·</span>
@@ -522,7 +522,7 @@ export default function SessionsPage() {
                 <SkeletonBar width={50} />
               </>
             ) : stats ? (
-              <span>{` · ${stats.sessions} sessions · ${Math.round(stats.success_rate * 100)}% success · $${estimateCostUsd(stats.tokens_in, stats.tokens_out).toFixed(2)}`}</span>
+              <span>{` · ${stats.sessions} 个会话 · ${Math.round(stats.success_rate * 100)}% 成功率 · $${estimateCostUsd(stats.tokens_in, stats.tokens_out).toFixed(2)}`}</span>
             ) : null}
           </p>
         </div>
@@ -540,7 +540,7 @@ export default function SessionsPage() {
             disabled={refreshing || isInitializing}
             className="hover:bg-white/10 cursor-pointer"
             style={{ background: "rgba(255,255,255,0.06)", color: "rgba(237,236,234,0.7)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 8, padding: "8px 12px", fontSize: 13, fontWeight: 500, display: "flex", alignItems: "center", gap: 4 }}
-            title="Refresh"
+            title="刷新"
           >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(237,236,234,0.7)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
               style={refreshing ? { animation: "spin 1s linear infinite" } : undefined}>
@@ -573,7 +573,7 @@ export default function SessionsPage() {
           </div>
           <div style={{ flex: 1, overflowY: "auto", padding: "24px 28px 24px 28px" }}>
             <div style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", height: "100%", gap: 8 }}>
-              <span style={{ fontSize: 13, color: "rgba(237,236,234,0.35)" }}>Select a session to inspect its tools, files, and metadata</span>
+              <span style={{ fontSize: 13, color: "rgba(237,236,234,0.35)" }}>选择一个会话以查看其工具、文件和元数据</span>
             </div>
           </div>
         </div>
@@ -583,9 +583,9 @@ export default function SessionsPage() {
             <div style={{ width: 56, height: 56, background: "rgba(188,155,255,0.20)", border: "1px solid rgba(188,155,255,0.35)", borderRadius: 12, display: "flex", alignItems: "center", justifyContent: "center" }}>
               <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke={ACCENT} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H8l-5 4z" /><line x1="7" y1="8" x2="15" y2="8" /><line x1="7" y1="12" x2="12" y2="12" /></svg>
             </div>
-            <span style={{ fontSize: 16, fontWeight: 700, color: "#EDECEA" }}>No sessions yet</span>
+            <span style={{ fontSize: 16, fontWeight: 700, color: "#EDECEA" }}>暂无会话</span>
             <p style={{ fontSize: 14, color: "rgba(237,236,234,0.35)", margin: 0, maxWidth: 360, textAlign: "center" }}>
-              When an agent connects to Cognee and reads or writes memory, its session will appear here with tools used, observations, and cost.
+              当智能体连接到 Cognee 并读或写记忆时，其会话将显示在这里，包含所用的工具、观测数据和成本。
             </p>
           </div>
         </div>
@@ -594,7 +594,7 @@ export default function SessionsPage() {
           {/* List */}
           <div style={{ width: 360, flexShrink: 0, borderRight: "1px solid rgba(255,255,255,0.1)", display: "flex", flexDirection: "column", overflow: "hidden" }}>
             <div style={{ height: 44, padding: "0 14px", borderBottom: "1px solid rgba(255,255,255,0.1)", flexShrink: 0, display: "flex", alignItems: "center" }}>
-              <span style={{ fontSize: 11, fontWeight: 700, color: "rgba(237,236,234,0.55)", letterSpacing: "0.08em", textTransform: "uppercase" }}>{sessions.length} sessions</span>
+              <span style={{ fontSize: 11, fontWeight: 700, color: "rgba(237,236,234,0.55)", letterSpacing: "0.08em", textTransform: "uppercase" }}>{sessions.length} 个会话</span>
             </div>
             <div style={{ flex: 1, overflowY: "auto" }}>
               {sessions.map((s, i) => {
@@ -625,17 +625,17 @@ export default function SessionsPage() {
           <div style={{ flex: 1, overflowY: "auto", padding: "24px 28px 24px 28px" }}>
             {!selectedId ? (
               <div style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", height: "100%", gap: 8 }}>
-                <span style={{ fontSize: 13, color: "rgba(237,236,234,0.35)" }}>Select a session to inspect its tools, files, and metadata</span>
+                <span style={{ fontSize: 13, color: "rgba(237,236,234,0.35)" }}>选择一个会话以查看其工具、文件和元数据</span>
               </div>
             ) : detailLoading ? (
               <div style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "100%" }}>
-                <span style={{ fontSize: 13, color: "rgba(237,236,234,0.35)" }}>Loading session…</span>
+                <span style={{ fontSize: 13, color: "rgba(237,236,234,0.35)" }}>正在加载会话…</span>
               </div>
             ) : detail ? (
               <SessionDetailPanel detail={detail} refreshNonce={refreshNonce} />
             ) : (
               <div style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "100%" }}>
-                <span style={{ fontSize: 13, color: "rgba(237,236,234,0.35)" }}>Could not load this session.</span>
+                <span style={{ fontSize: 13, color: "rgba(237,236,234,0.35)" }}>无法加载此会话。</span>
               </div>
             )}
           </div>

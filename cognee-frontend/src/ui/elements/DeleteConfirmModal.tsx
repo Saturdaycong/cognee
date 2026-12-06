@@ -26,11 +26,11 @@ export default function DeleteConfirmModal({
       <p style={{ fontSize: 13, color: "rgba(237,236,234,0.55)", margin: 0 }}>{message}</p>
       <div style={{ display: "flex", gap: 8, justifyContent: "flex-end" }}>
         <button onClick={onCancel} className="cursor-pointer"
-          style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 8, padding: "8px 16px", fontSize: 13, fontWeight: 500, color: "rgba(237,236,234,0.7)", fontFamily: "inherit" }}>Cancel</button>
+          style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 8, padding: "8px 16px", fontSize: 13, fontWeight: 500, color: "rgba(237,236,234,0.7)", fontFamily: "inherit" }}>取消</button>
         <button onClick={onConfirm} disabled={busy} className="cursor-pointer"
           style={{ display: "flex", alignItems: "center", gap: 6, background: "#EF4444", border: "none", borderRadius: 8, padding: "8px 16px", fontSize: 13, fontWeight: 500, color: "#fff", fontFamily: "inherit" }}>
           {busy && <Loader size={14} color="#fff" />}
-          {busy ? "Deleting…" : "Delete"}
+          {busy ? "删除中…" : "删除"}
         </button>
       </div>
     </ModalShell>

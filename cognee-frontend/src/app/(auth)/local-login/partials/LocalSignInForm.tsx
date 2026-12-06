@@ -46,11 +46,11 @@ export default function LocalSignInForm() {
         });
         const detail = data?.detail;
         if (detail === "LOGIN_BAD_CREDENTIALS") {
-          setError("Invalid email or password.");
+          setError("邮箱或密码无效。");
         } else if (detail === "LOGIN_USER_NOT_VERIFIED") {
-          setError("Please verify your email before signing in.");
+          setError("请先验证邮箱后再登录。");
         } else {
-          setError(typeof detail === "string" ? detail : "Login failed. Please try again.");
+          setError(typeof detail === "string" ? detail : "登录失败，请重试。");
         }
         return;
       }
@@ -59,10 +59,10 @@ export default function LocalSignInForm() {
     } catch (err) {
       if (err instanceof TypeError) {
         setError(
-          "Cannot connect to local backend at " + localApiUrl + ". Is it running?"
+          "无法连接到本地后端 " + localApiUrl + "，它是否正在运行？"
         );
       } else {
-        setError("Something went wrong. Please try again.");
+        setError("出了点问题，请重试。");
       }
     } finally {
       setIsLoading(false);
@@ -77,10 +77,10 @@ export default function LocalSignInForm() {
           className="!text-[2.5rem] !font-light !leading-[1.1] !tracking-[-0.04em] !text-[#EDECEA]"
           style={{ fontFamily: '"TWKLausanne", sans-serif' }}
         >
-          Welcome back
+          欢迎回来
         </Title>
         <Text size="sm" className="!text-[#EDECEA]/85 !font-light !text-center">
-          Sign in to your local Cognee backend
+          登录你的本地 Cognee 后端
         </Text>
       </Flex>
 
@@ -98,7 +98,7 @@ export default function LocalSignInForm() {
 
       <form onSubmit={handleSubmit} className="w-full flex flex-col gap-[0.75rem]">
         <TextInput
-          label="Email"
+          label="邮箱"
           type="email"
           value={email}
           onChange={(e) => setEmail(e.currentTarget.value)}
@@ -108,7 +108,7 @@ export default function LocalSignInForm() {
         />
 
         <PasswordInput
-          label="Password"
+          label="密码"
           value={password}
           onChange={(e) => setPassword(e.currentTarget.value)}
           required
@@ -117,7 +117,7 @@ export default function LocalSignInForm() {
         />
 
         <Text size="xs" className="!text-white/55 !font-light" mt={-4}>
-          Default credentials are pre-filled for local development
+          本地开发已预填默认凭据
         </Text>
 
         <Button
@@ -128,7 +128,7 @@ export default function LocalSignInForm() {
           className="!w-full !rounded-full !bg-[#BC9BFF] !text-[#1e1e1c] hover:!bg-[#A87CFF] !transition-colors !border-none"
           mt="xs"
         >
-          <Text size="sm" fw={500}>Sign in</Text>
+          <Text size="sm" fw={500}>登录</Text>
         </Button>
       </form>
     </Flex>

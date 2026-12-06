@@ -37,8 +37,8 @@ export default function ProvisioningBanner({ waking = false }: { waking?: boolea
       />
       <span role="status" aria-live="polite" style={{ fontSize: 13, color: "#EDECEA" }}>
         {waking
-          ? "Waking your workspace — it went to sleep after a quiet spell. Nothing was lost, and it should be back in under a minute."
-          : "Setting up your workspace — this can take a minute. Some features unlock once it's ready."}
+          ? "正在唤醒你的工作区——它在一段空闲后进入了休眠。数据没有丢失，预计不到一分钟即可恢复。"
+          : "正在设置你的工作区——可能需要一分钟。就绪后部分功能将解锁。"}
       </span>
     </div>
   );

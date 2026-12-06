@@ -9,11 +9,11 @@ interface InsufficientCreditsNoticeProps {
 }
 
 const OPERATION_LABELS: Record<string, string> = {
-  remember: "upload",
-  cognify: "processing",
-  improve: "processing",
-  search: "search",
-  recall: "search",
+  remember: "上传",
+  cognify: "处理",
+  improve: "处理",
+  search: "搜索",
+  recall: "搜索",
 };
 
 const WARN_ICON = (
@@ -45,7 +45,7 @@ export default function InsufficientCreditsNotice({
 }: InsufficientCreditsNoticeProps): React.ReactElement | null {
   if (!isVisible) return null;
 
-  const actionLabel = operation ? OPERATION_LABELS[operation] ?? operation : "last action";
+  const actionLabel = operation ? OPERATION_LABELS[operation] ?? operation : "上次操作";
 
   function handleDismiss(): void {
     trackEvent({ pageName: "Insufficient Credits Notice", eventName: "insufficient_credits_notice_dismissed", additionalProperties: { operation: operation ?? "unknown" } });
@@ -69,18 +69,18 @@ export default function InsufficientCreditsNotice({
     >
       <span style={{ color: "#fff", display: "flex", alignItems: "center" }}>{WARN_ICON}</span>
       <span style={{ fontSize: 13, color: "#fff" }}>
-        Your last {actionLabel} failed — your workspace balance is too low.
+        你上次的{actionLabel}失败了 — 你的工作区余额过低。
       </span>
       <a
         href="/billing"
         onClick={handleBillingClick}
         style={{ fontSize: 13, fontWeight: 700, color: "#fff", textDecoration: "underline", textUnderlineOffset: 3, whiteSpace: "nowrap" }}
       >
-        Top up credits →
+        充值积分 →
       </a>
       <button
         onClick={handleDismiss}
-        aria-label="Dismiss"
+        aria-label="关闭"
         className="cursor-pointer"
         style={{ background: "none", border: "none", padding: 2, color: "rgba(255,255,255,0.85)", lineHeight: 1 }}
       >

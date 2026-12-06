@@ -19,13 +19,13 @@ interface LowBalanceWarningModalProps {
 // omits a cost figure entirely — see check_credits.py's _enforce).
 function costLabel(warning: PendingLowBalanceWarning): string {
   const ceiling = warning.kind === "point" ? warning.estimatedUsd : warning.highUsd;
-  return `Up to ~$${ceiling.toFixed(2)}`;
+  return `最高约 $${ceiling.toFixed(2)}`;
 }
 
 function bodyCopy(warning: PendingLowBalanceWarning): string {
   return warning.kind === "point"
-    ? "Based on the file size, this could use more credits than your current balance — the actual cost is usually lower than this ceiling. Top up to continue with this upload."
-    : "We can't tell exactly how much text a PDF/DOCX contains before uploading, so this is a worst-case ceiling, not a prediction — the actual cost is usually well below it. Top up to continue with this upload.";
+    ? "根据文件大小，这次上传可能消耗的积分超过你当前的余额 — 实际费用通常低于这个上限。请充值后继续上传。"
+    : "上传前我们无法确切知道 PDF/DOCX 包含多少文本，所以这只是最坏情况下的上限，并非预测 — 实际费用通常远低于此。请充值后继续上传。";
 }
 
 function buildTrackingProps(warning: PendingLowBalanceWarning): { [key: string]: string } {
@@ -87,7 +87,7 @@ export default function LowBalanceWarningModal({
         style={{ background: "rgba(15,15,15,0.92)", backdropFilter: "blur(16px)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 12, padding: 24, width: 420, display: "flex", flexDirection: "column", gap: 16, boxShadow: "0 16px 48px rgba(0,0,0,0.12)" }}
       >
         <h2 style={{ fontSize: 18, fontWeight: 700, color: "#EDECEA", margin: 0 }}>
-          This upload might use more credits than you have
+          这次上传可能消耗的积分超过你的余额
         </h2>
         <p style={{ fontSize: 13, color: "rgba(237,236,234,0.55)", margin: 0 }}>
           {bodyCopy(activeWarning)}
@@ -95,11 +95,11 @@ export default function LowBalanceWarningModal({
 
         <div style={{ display: "flex", gap: 8 }}>
           <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 2, padding: "10px 12px", borderRadius: 8, border: "1px solid rgba(255,255,255,0.1)", background: "rgba(255,255,255,0.04)" }}>
-            <span style={{ fontSize: 11, color: "rgba(237,236,234,0.5)" }}>Could cost</span>
+            <span style={{ fontSize: 11, color: "rgba(237,236,234,0.5)" }}>预计费用</span>
             <span style={{ fontSize: 15, fontWeight: 700, color: "#EDECEA", fontVariantNumeric: "tabular-nums" }}>{costLabel(activeWarning)}</span>
           </div>
           <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 2, padding: "10px 12px", borderRadius: 8, border: "1px solid rgba(101,16,244,0.45)", background: "rgba(101,16,244,0.08)" }}>
-            <span style={{ fontSize: 11, color: "rgba(237,236,234,0.5)" }}>Current balance</span>
+            <span style={{ fontSize: 11, color: "rgba(237,236,234,0.5)" }}>当前余额</span>
             <span style={{ fontSize: 15, fontWeight: 700, color: "#EDECEA", fontVariantNumeric: "tabular-nums" }}>${activeWarning.remainingUsd.toFixed(2)}</span>
           </div>
         </div>
@@ -110,14 +110,14 @@ export default function LowBalanceWarningModal({
             className="cursor-pointer"
             style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 8, padding: "8px 16px", fontSize: 13, fontWeight: 500, color: "rgba(237,236,234,0.7)", fontFamily: "inherit" }}
           >
-            Cancel
+            取消
           </button>
           <button
             onClick={goToBilling}
             className="cursor-pointer"
             style={{ background: "#6510F4", border: "none", borderRadius: 8, padding: "8px 16px", fontSize: 13, fontWeight: 500, color: "#fff", fontFamily: "inherit" }}
           >
-            Top up first
+            先充值
           </button>
         </div>
       </div>

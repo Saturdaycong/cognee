@@ -74,8 +74,8 @@ function ExtractionIcon() {
 }
 
 const MENU_ITEMS = [
-  { label: "Docs", href: "https://docs.cognee.ai", external: true, icon: <DocsIcon /> },
-  { label: "Discord community", href: "https://discord.gg/m63hxKsp4p", external: true, icon: <DiscordIcon /> },
+  { label: "文档", href: "https://docs.cognee.ai", external: true, icon: <DocsIcon /> },
+  { label: "Discord 社区", href: "https://discord.gg/m63hxKsp4p", external: true, icon: <DiscordIcon /> },
 ];
 
 export default function HelpMenu() {
@@ -142,7 +142,7 @@ export default function HelpMenu() {
             onMouseLeave={e => (e.currentTarget.style.background = "none")}
           >
             <OnboardingIcon />
-            Onboarding
+            新手引导
           </button>
           )}
 
@@ -155,7 +155,7 @@ export default function HelpMenu() {
             onMouseLeave={e => (e.currentTarget.style.background = "none")}
           >
             <ExtractionIcon />
-            Extraction Settings
+            抽取设置
           </button>
 
           {/* Separator */}
@@ -188,7 +188,7 @@ export default function HelpMenu() {
           >
             <div className="flex items-center gap-[10px]">
               <KeyboardIcon />
-              Keyboard shortcuts
+              键盘快捷键
             </div>
             <kbd
               className="flex items-center justify-center rounded-none"
@@ -211,7 +211,7 @@ export default function HelpMenu() {
             style={{ fontSize: 13, color: "rgba(237,236,234,0.8)" }}
           >
             <StatusIcon />
-            System status
+            系统状态
             <span
               className="ml-auto rounded-full"
               style={{ width: 10, height: 10, background: "#22C55E", flexShrink: 0 }}
@@ -226,7 +226,7 @@ export default function HelpMenu() {
             className="flex items-center justify-between gap-[10px]"
             style={{ padding: "8px 12px 4px", fontSize: 11, fontWeight: 500, color: "rgba(237,236,234,0.35)", textTransform: "uppercase", letterSpacing: "0.05em" }}
           >
-            <span>{"What's new"}</span>
+            <span>{"最新动态"}</span>
             {latestRelease && (
               <span style={{ textTransform: "none", letterSpacing: 0 }}>
                 {displayVersion(latestRelease.version) ?? latestRelease.version} · {formatReleaseDate(latestRelease.releasedAt)}
@@ -249,7 +249,7 @@ export default function HelpMenu() {
             ))
           ) : releaseLog?.available ? (
             <div className="px-3 py-[6px] cursor-default" style={{ fontSize: 13, color: "rgba(237,236,234,0.5)" }}>
-              No release notes yet
+              暂无发布说明
             </div>
           ) : null}
           <Link
@@ -258,12 +258,12 @@ export default function HelpMenu() {
             className="block rounded-none px-3 py-[8px]"
             style={{ fontSize: 12, color: "rgba(188,155,255,0.85)", textDecoration: "none" }}
           >
-            All release notes →
+            全部发布说明 →
           </Link>
 
           {runningVersion && (
             <div className="px-3 pt-[6px] pb-[2px] cursor-default" style={{ fontSize: 11, color: "rgba(237,236,234,0.35)" }}>
-              Cloud {runningVersion}
+              云端 {runningVersion}
             </div>
           )}
         </div>

@@ -18,13 +18,13 @@ export default function PasteTextModal({
 }): ReactElement {
   return (
     <ModalShell onClose={onCancel}>
-      <h2 style={{ fontSize: 18, fontWeight: 700, color: "#EDECEA", margin: 0 }}>Paste text</h2>
-      <p style={{ fontSize: 13, color: "rgba(237,236,234,0.55)", margin: 0 }}>Paste your text below. It will be added as a document to the selected dataset.</p>
+      <h2 style={{ fontSize: 18, fontWeight: 700, color: "#EDECEA", margin: 0 }}>粘贴文本</h2>
+      <p style={{ fontSize: 13, color: "rgba(237,236,234,0.55)", margin: 0 }}>在下方粘贴你的文本。它将以文档形式添加到所选数据集。</p>
       <textarea
         autoFocus
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        placeholder="Paste your text here…"
+        placeholder="在此粘贴你的文本…"
         rows={8}
         style={{ width: "100%", background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.12)", borderRadius: 8, padding: "10px 14px", fontSize: 14, color: "#EDECEA", fontFamily: "inherit", outline: "none", resize: "vertical", boxSizing: "border-box" }}
         onFocus={(e) => { e.target.style.borderColor = "#6510F4"; e.target.style.boxShadow = "0 0 0 3px rgba(188,155,255,0.10)"; }}
@@ -32,10 +32,10 @@ export default function PasteTextModal({
       />
       <div style={{ display: "flex", gap: 8, justifyContent: "flex-end" }}>
         <button onClick={onCancel} className="cursor-pointer"
-          style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 8, padding: "8px 16px", fontSize: 13, fontWeight: 500, color: "rgba(237,236,234,0.7)", fontFamily: "inherit" }}>Cancel</button>
+          style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 8, padding: "8px 16px", fontSize: 13, fontWeight: 500, color: "rgba(237,236,234,0.7)", fontFamily: "inherit" }}>取消</button>
         <button onClick={onSubmit} disabled={!value.trim() || pasting} className="cursor-pointer"
           style={{ background: value.trim() ? "#6510F4" : "rgba(255,255,255,0.06)", border: "none", borderRadius: 8, padding: "8px 16px", fontSize: 13, fontWeight: 500, color: value.trim() ? "#fff" : "rgba(237,236,234,0.35)", fontFamily: "inherit" }}>
-          {pasting ? "Adding…" : "Add"}
+          {pasting ? "添加中…" : "添加"}
         </button>
       </div>
     </ModalShell>
